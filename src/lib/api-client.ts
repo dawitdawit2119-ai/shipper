@@ -1,4 +1,5 @@
 import { getAuthToken } from "@/lib/auth-token";
+import i18n from "@/i18n";
 
 const rawEnvApiUrl =
   process.env.NEXT_PUBLIC_API_URL ||
@@ -74,6 +75,7 @@ export async function request<T>(
 ): Promise<ApiResponse<T>> {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
+    "Accept-Language": i18n.language || "en",
     ...(options.headers as Record<string, string>),
   };
 
@@ -82,7 +84,9 @@ export async function request<T>(
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const url = `${API_URL}${endpoint.startsWith("/") ? endpoint : `/${endpoint}`}`;
+  const url = `${API_URL}${
+    endpoint.startsWith("/") ? endpoint : `/${endpoint}`
+  }`;
 
   if (process.env.NODE_ENV === "development") {
     console.log("➡️ API Request:", options.method || "GET", url);

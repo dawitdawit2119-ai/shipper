@@ -151,8 +151,12 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
   const { mutate: removeContainer } = useRemoveContainer();
   // eslint-disable-next-line @typescript-eslint/no-unused-vars -- reserved for Get price action
   const { mutate: getPrice } = useGetPrice();
-  const { mutate: requestPrice, isPending: isRequestingPrice, error: priceRequestError, reset: resetPriceRequestError } =
-    useRequestPrice();
+  const {
+    mutate: requestPrice,
+    isPending: isRequestingPrice,
+    error: priceRequestError,
+    reset: resetPriceRequestError,
+  } = useRequestPrice();
 
   // Priced shipment: fetch transporter quotes
   const { data: shipItemsData, isLoading: isLoadingQuotes } =
@@ -300,12 +304,12 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
     type === "dry"
       ? "Dry Van"
       : type === "reefer"
-        ? "Reefer"
-        : type === "open_top"
-          ? "Open Top"
-          : type === "tank"
-            ? "Tank"
-            : type;
+      ? "Reefer"
+      : type === "open_top"
+      ? "Open Top"
+      : type === "tank"
+      ? "Tank"
+      : type;
 
   const containerStatusLabel = (status: string | undefined) => {
     if (!status) return "ASSIGNED";
@@ -347,7 +351,9 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
               className="h-9 gap-1.5 text-primary hover:text-primary hover:bg-primary/10"
               asChild
             >
-              <Link href={`/dashboard/shipments/placeholder/tracking?id=${shipmentId}`}>
+              <Link
+                href={`/dashboard/shipments/placeholder/tracking?id=${shipmentId}`}
+              >
                 <Navigation className="h-4 w-4" />
                 {t("shipment:track.track")}
               </Link>
@@ -391,7 +397,8 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
             <div className="flex flex-col items-end gap-1">
               <Badge variant="secondary" className="shrink-0 font-mono text-xs">
                 {t("shipment:bol_number")}
-                {shipment.shipment_details?.bill_of_lading_number ?? shipment.id}
+                {shipment.shipment_details?.bill_of_lading_number ??
+                  shipment.id}
               </Badge>
               <span className="text-[10px] font-mono font-medium text-primary">
                 {shipment.tracking_number ?? t("shipment:no_tracking_number")}
@@ -504,8 +511,10 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
                   const isSelected = selectedTransporterIds.has(
                     group.transporter_id,
                   );
-                  const totalPrice =
-                    group.total_price != null ? Number(group.total_price) : 0;
+                  const totalPrice = group.ship_items.reduce(
+                    (sum, item) => sum + Number(item.computed_price || 0),
+                    0,
+                  );
                   const currency = group.currency ?? "ETB";
                   const containerCount = group.total_containers ?? 0;
 
@@ -518,9 +527,10 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
                       key={group.transporter_id}
                       className={`
                         rounded-xl border overflow-hidden transition-all
-                        ${isSelected
-                          ? "border-primary bg-primary/5 shadow-sm ring-1 ring-primary/30"
-                          : "border-border bg-card"
+                        ${
+                          isSelected
+                            ? "border-primary bg-primary/5 shadow-sm ring-1 ring-primary/30"
+                            : "border-border bg-card"
                         }
                       `}
                     >
@@ -547,7 +557,9 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
                                   <Truck className="h-3.5 w-3.5 text-blue-500" />
                                 </div>
                                 <span className="text-sm font-semibold text-foreground">
-                                  {t("shipment:quotes.transporter", { id: group.transporter_id })}
+                                  {t("shipment:quotes.transporter", {
+                                    id: group.transporter_id,
+                                  })}
                                 </span>
                               </div>
                               <Badge
@@ -559,7 +571,9 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
                             </div>
                             <div className="flex items-center justify-between mt-2 pt-2 border-t border-border/60">
                               <span className="text-xs text-muted-foreground">
-                                {t("shipment:quotes.containers_count", { count: containerCount })}
+                                {t("shipment:quotes.containers_count", {
+                                  count: containerCount,
+                                })}
                               </span>
                               <p className="text-base font-bold text-foreground">
                                 {totalPrice.toLocaleString(undefined, {
@@ -589,7 +603,9 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
                             }}
                           >
                             <ContainerIcon className="h-4 w-4" />
-                            {t("shipment:quotes.see_containers", { count: allContainers.length })}
+                            {t("shipment:quotes.see_containers", {
+                              count: allContainers.length,
+                            })}
                           </Button>
                         </div>
                       )}
@@ -607,7 +623,9 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
                   disabled={isAccepting}
                 >
                   <CheckCircle2 className="h-4 w-4" />
-                  {t("shipment:quotes.accept_selected", { count: selectedTransporterIds.size })}
+                  {t("shipment:quotes.accept_selected", {
+                    count: selectedTransporterIds.size,
+                  })}
                 </Button>
               )}
             </CardContent>
@@ -917,37 +935,39 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
         <Dialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
           <DialogContent>
             <DialogHeader>
-            <DialogTitle>{t("shipment:delete.title")}</DialogTitle>
-            <DialogDescription>
-              {t("shipment:delete.confirm", { id: shipment.id })}
-              {assignedContainers.length > 0 && (
-                <span className="block mt-2 text-destructive font-medium">
-                  {t("shipment:delete.warning_containers", { count: assignedContainers.length })}
-                </span>
-              )}
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button
-              variant="outline"
-              onClick={() => setShowDeleteDialog(false)}
-              disabled={isDeleting}
-            >
-              {t("common:buttons.cancel")}
-            </Button>
-            <Button
-              variant="destructive"
-              onClick={handleDelete}
-              disabled={isDeleting}
-            >
-              {isDeleting ? (
-                <>
-                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  {t("shipment:delete.deleting")}
-                </>
-              ) : (
-                t("shipment:delete.title")
-              )}
+              <DialogTitle>{t("shipment:delete.title")}</DialogTitle>
+              <DialogDescription>
+                {t("shipment:delete.confirm", { id: shipment.id })}
+                {assignedContainers.length > 0 && (
+                  <span className="block mt-2 text-destructive font-medium">
+                    {t("shipment:delete.warning_containers", {
+                      count: assignedContainers.length,
+                    })}
+                  </span>
+                )}
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <Button
+                variant="outline"
+                onClick={() => setShowDeleteDialog(false)}
+                disabled={isDeleting}
+              >
+                {t("common:buttons.cancel")}
+              </Button>
+              <Button
+                variant="destructive"
+                onClick={handleDelete}
+                disabled={isDeleting}
+              >
+                {isDeleting ? (
+                  <>
+                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                    {t("shipment:delete.deleting")}
+                  </>
+                ) : (
+                  t("shipment:delete.title")
+                )}
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -964,7 +984,10 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
                 {t("shipment:quotes.accept_quotes")}
               </SheetTitle>
               <p className="text-sm text-muted-foreground mt-1">
-                {t("shipment:quotes.accept_confirm", { count: selectedTransporterIds.size, id: shipmentId })}
+                {t("shipment:quotes.accept_confirm", {
+                  count: selectedTransporterIds.size,
+                  id: shipmentId,
+                })}
               </p>
             </SheetHeader>
             <div className="px-6 py-4 space-y-3">
@@ -978,17 +1001,21 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
                     <div className="flex items-center gap-2">
                       <Truck className="h-4 w-4 text-muted-foreground" />
                       <span className="text-sm font-medium">
-                        {t("shipment:quotes.transporter", { id: group.transporter_id })}
+                        {t("shipment:quotes.transporter", {
+                          id: group.transporter_id,
+                        })}
                       </span>
                     </div>
                     <span className="text-sm font-semibold">
-                      {Number(group.total_price ?? 0).toLocaleString(
-                        undefined,
-                        {
+                      {group.ship_items
+                        .reduce(
+                          (sum, item) => sum + Number(item.computed_price || 0),
+                          0,
+                        )
+                        .toLocaleString(undefined, {
                           minimumFractionDigits: 2,
                           maximumFractionDigits: 2,
-                        },
-                      )}{" "}
+                        })}{" "}
                       {group.currency ?? "ETB"}
                     </span>
                   </div>
@@ -1102,7 +1129,11 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
                         </p>
                         <p className="text-sm font-medium text-foreground mt-0.5">
                           {container.gross_weight
-                            ? `${Number(container.gross_weight).toLocaleString()} ${container.gross_weight_unit || "kg"}`
+                            ? `${Number(
+                                container.gross_weight,
+                              ).toLocaleString()} ${
+                                container.gross_weight_unit || "kg"
+                              }`
                             : "N/A"}
                         </p>
                       </div>
@@ -1152,17 +1183,17 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
           </span>
 
           <p className="text-sm text-muted-foreground">
-            {t("shipment:detail.created_on", { date: formatDateLong(shipment.pickup_date) })}
+            {t("shipment:detail.created_on", {
+              date: formatDateLong(shipment.pickup_date),
+            })}
           </p>
         </div>
         <div className="flex items-center gap-2">
           {/* Track Shipment button */}
-          <Button
-            variant="outline"
-            className="shrink-0 gap-2"
-            asChild
-          >
-            <Link href={`/dashboard/shipments/placeholder/tracking?id=${shipmentId}`}>
+          <Button variant="outline" className="shrink-0 gap-2" asChild>
+            <Link
+              href={`/dashboard/shipments/placeholder/tracking?id=${shipmentId}`}
+            >
               <Navigation className="h-4 w-4" />
               {t("shipment:track.track_shipment")}
             </Link>
@@ -1194,7 +1225,9 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
             className="shrink-0"
           >
             <Edit className="h-4 w-4 mr-2" />
-            {isEditMode ? t("shipment:edit.cancel_edit") : t("shipment:edit.edit_shipment")}
+            {isEditMode
+              ? t("shipment:edit.cancel_edit")
+              : t("shipment:edit.edit_shipment")}
           </Button>
           <Button
             variant="destructive"
@@ -1307,7 +1340,9 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
                 <p className="text-sm font-semibold truncate capitalize">
                   {shipment.origin.replace(/_/g, " ")}
                 </p>
-                <p className="text-xs text-muted-foreground">{t("common:labels.to")}</p>
+                <p className="text-xs text-muted-foreground">
+                  {t("common:labels.to")}
+                </p>
                 <p className="text-sm font-semibold truncate capitalize">
                   {shipment.destination.replace(/_/g, " ")}
                 </p>
@@ -1538,7 +1573,9 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
           <div className="space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">{t("shipment:detail.quick_info")}</CardTitle>
+                <CardTitle className="text-lg">
+                  {t("shipment:detail.quick_info")}
+                </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
@@ -1633,7 +1670,9 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
               {t("shipment:delete.confirm", { id: shipment.id })}
               {assignedContainers.length > 0 && (
                 <span className="block mt-2 text-destructive font-medium">
-                  {t("shipment:delete.warning_containers_full", { count: assignedContainers.length })}
+                  {t("shipment:delete.warning_containers_full", {
+                    count: assignedContainers.length,
+                  })}
                 </span>
               )}
             </DialogDescription>

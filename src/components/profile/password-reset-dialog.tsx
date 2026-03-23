@@ -26,6 +26,7 @@ import { Eye, EyeOff, Lock } from "lucide-react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { request } from "@/lib/api-client";
+import i18n from "@/i18n";
 import { useTranslation } from "react-i18next";
 
 // Validation schema
@@ -88,6 +89,7 @@ export function PasswordResetDialog({
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            "Accept-Language": i18n.language || "en",
             Authorization: `Bearer ${token}`,
           },
           credentials: "include",
@@ -145,8 +147,7 @@ export function PasswordResetDialog({
 
         // Handle validation errors
         if (status === 422) {
-          const errorMessage =
-            error || t("errors.validation_error");
+          const errorMessage = error || t("errors.validation_error");
           toast.error(t("toasts.validation_error"), {
             description: errorMessage,
           });
@@ -166,7 +167,9 @@ export function PasswordResetDialog({
     } catch (error) {
       toast.error(t("toasts.error"), {
         description:
-          error instanceof Error ? error.message : t("errors.password_reset_failed"),
+          error instanceof Error
+            ? error.message
+            : t("errors.password_reset_failed"),
       });
     }
   }
@@ -179,9 +182,7 @@ export function PasswordResetDialog({
             <Lock className="h-5 w-5" />
             {t("change_password.title")}
           </DialogTitle>
-          <DialogDescription>
-            {t("change_password.subtitle")}
-          </DialogDescription>
+          <DialogDescription>{t("change_password.subtitle")}</DialogDescription>
         </DialogHeader>
 
         <Form {...form}>
@@ -307,7 +308,9 @@ export function PasswordResetDialog({
                 {t("common:buttons.cancel")}
               </Button>
               <Button type="submit" disabled={form.formState.isSubmitting}>
-                {form.formState.isSubmitting ? t("change_password.saving") : t("change_password.save")}
+                {form.formState.isSubmitting
+                  ? t("change_password.saving")
+                  : t("change_password.save")}
               </Button>
             </DialogFooter>
           </form>

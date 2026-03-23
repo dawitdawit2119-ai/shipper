@@ -10,6 +10,7 @@ import type {
   ShipperShipItemsItem,
 } from "@/lib/zod/shipment.schema";
 import { getAuthToken } from "@/lib/auth-token";
+import i18n from "@/i18n";
 
 type ShipItemsListResponse = {
   status: boolean;
@@ -49,11 +50,10 @@ async function apiRequest<T>(
 
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
+    "Accept-Language": i18n.language || "en",
     ...(options.headers as Record<string, string>),
   };
 
-  // Add Authorization header if token is available (as fallback if cookies fail)
-  // Many backends accept both cookie-based and header-based auth
   if (token) {
     headers["Authorization"] = `Bearer ${token}`;
   }
@@ -95,7 +95,9 @@ async function apiRequest<T>(
       responseText = await response.text();
       // Debug logging in development - log as string so values are always visible
       if (process.env.NODE_ENV === "development") {
-        const errMsg = `❌ API Error [${fullUrl}]: ${response.status} ${response.statusText}${responseText ? ` | body: ${responseText}` : " (empty body)"}`;
+        const errMsg = `❌ API Error [${fullUrl}]: ${response.status} ${
+          response.statusText
+        }${responseText ? ` | body: ${responseText}` : " (empty body)"}`;
         console.error(errMsg);
       }
       // Try to parse as JSON
@@ -239,8 +241,8 @@ async function apiRequest<T>(
       errorData.message ||
       errorData.error_message ||
       (typeof errorData.detail === "object" &&
-        errorData.detail &&
-        "message" in errorData.detail
+      errorData.detail &&
+      "message" in errorData.detail
         ? (errorData.detail as { message?: string }).message
         : null) ||
       (typeof errorData.detail === "string" ? errorData.detail : null) ||

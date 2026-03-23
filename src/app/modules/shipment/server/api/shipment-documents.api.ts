@@ -1,4 +1,5 @@
 import { getAuthToken } from "@/lib/auth-token";
+import i18n from "@/i18n";
 import type { ShipmentDocument } from "../types/shipment-document";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
@@ -19,13 +20,17 @@ async function apiRequest<T>(
   endpoint: string,
   options: RequestInit = {},
 ): Promise<T> {
-  const url = `${BASE_URL.replace(/\/api\/v1\/?$/, "")}${API_PREFIX}${endpoint}`;
+  const url = `${BASE_URL.replace(
+    /\/api\/v1\/?$/,
+    "",
+  )}${API_PREFIX}${endpoint}`;
   console.log(
     `[shipmentDocumentsApi] Requesting: ${options.method || "GET"} ${url}`,
   );
 
   const token = getAuthToken();
   const headers: HeadersInit = new Headers(options.headers);
+  headers.set("Accept-Language", i18n.language || "en");
   if (token) {
     headers.set("Authorization", `Bearer ${token}`);
   }

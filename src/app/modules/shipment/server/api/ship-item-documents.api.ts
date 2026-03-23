@@ -1,4 +1,5 @@
 import { getAuthToken } from "@/lib/auth-token";
+import i18n from "@/i18n";
 import type { ShipItemDocument } from "../types/ship-item-document";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
@@ -11,15 +12,18 @@ async function apiRequest<T>(
 ): Promise<T> {
   const token = getAuthToken();
   const headers: HeadersInit = {
+    "Accept-Language": i18n.language || "en",
     ...(options.headers as Record<string, string>),
   };
 
-  // Add Authorization header if token is available
   if (token) {
     (headers as Record<string, string>)["Authorization"] = `Bearer ${token}`;
   }
 
-  const url = `${BASE_URL.replace(/\/api\/v1\/?$/, "")}${API_PREFIX}${endpoint}`;
+  const url = `${BASE_URL.replace(
+    /\/api\/v1\/?$/,
+    "",
+  )}${API_PREFIX}${endpoint}`;
   console.log(
     `[shipItemDocumentsApi] Requesting: ${options.method || "GET"} ${url}`,
   );
