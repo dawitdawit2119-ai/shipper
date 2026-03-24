@@ -20,6 +20,7 @@ import { useTranslation } from "react-i18next";
 const DOCUMENT_TYPE_LABELS: Record<string, string> = {
   proof_of_delivery: "Proof of Delivery (POD)",
   container_return_receipt: "Interchange Document (Return)",
+  proof_of_payment: "Proof of Payment",
 };
 
 function getDocumentTypeLabel(type: string): string {
@@ -120,7 +121,7 @@ function UploadedDocumentsModal({
               {t("shipment:uploaded_docs.no_docs")}
             </div>
           ) : (
-            documents.map(({ shipItemId, document: doc }) => {
+            documents.map(({ shipItemId, document: doc }: DocumentWithShipItem) => {
               const key = `${shipItemId}-${doc.id}`;
               const isPreviewLoading = previewLoadingId === key;
               const isDownloadLoading = downloadLoadingId === key;
@@ -226,15 +227,18 @@ export function UploadedDocsCell({
   );
   const documentsByShipItem = documentQueries.map((q) => q.data ?? []);
   const totalCount = documentsByShipItem.reduce(
-    (sum, docs) => sum + docs.length,
+    (sum, docs) => sum + docs.filter(doc => doc.document_type !== "proof_of_payment").length,
     0,
   );
 
+  // Filter out proof of payment documents since they're shown in dedicated section
   const flatDocuments: DocumentWithShipItem[] = shipItems.flatMap((si, i) =>
-    (documentsByShipItem[i] ?? []).map((document: ShipItemDocument) => ({
-      shipItemId: si.id,
-      document,
-    })),
+    (documentsByShipItem[i] ?? [])
+      .filter((document: ShipItemDocument) => document.document_type !== "proof_of_payment")
+      .map((document: ShipItemDocument) => ({
+        shipItemId: si.id,
+        document,
+      })),
   );
 
   if (!allLoaded) {

@@ -205,7 +205,7 @@ export function DocumentPreviewModal({
     return () => {
       cancelled = true;
     };
-  }, [isOpen, documentType]);
+  }, [isOpen, documentType, t]);
 
   // Fetch PDF bytes via CapacitorHttp on native, fetch on web
   useEffect(() => {
@@ -218,11 +218,15 @@ export function DocumentPreviewModal({
       if (data && data.length > 0) {
         setPdfData(data);
       } else {
-        setUseIframe(true);
-        setLoading(false);
+        setError(t("container:document_preview.pdf_load_failed"));
       }
+      setLoading(false);
+    }).catch(() => {
+      if (id !== fetchIdRef.current) return;
+      setError(t("container:document_preview.pdf_load_failed"));
+      setLoading(false);
     });
-  }, [isOpen, url, documentType]);
+  }, [isOpen, url, documentType, t]);
 
   // Use full screen width for pages (no gap on mobile)
   useEffect(() => {

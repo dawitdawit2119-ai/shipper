@@ -38,6 +38,7 @@ const DOCUMENT_TYPE_KEYS: Record<string, string> = {
   CUSTOMS_DECLARATION: "common:document_types.customs_declaration",
   LICENSE: "common:document_types.license",
   PERMIT: "common:document_types.permit",
+  PROOF_OF_PAYMENT: "common:document_types.proof_of_payment",
   OTHER: "common:document_types.other",
 };
 export function ShipmentDocumentRow({

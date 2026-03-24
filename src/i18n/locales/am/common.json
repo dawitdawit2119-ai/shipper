@@ -144,6 +144,7 @@
     "packing_list": "የማሸጊያ ዝርዝር",
     "commercial_invoice": "የንግድ ደረሰኝ",
     "proof_of_delivery": "የማድረስ ማረጋገጫ",
+    "proof_of_payment": "የክፍያ ማረጋገጫ",
     "interchange_document": "የመመለሻ ሰነድ",
     "container_return_receipt": "የኮንቴይነር መመለሻ ደረሰኝ",
     "trade_licence": "የንግድ ፈቃድ",

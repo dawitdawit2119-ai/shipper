@@ -20,6 +20,8 @@ import { Badge } from "@/components/ui/badge";
 import { Package, Plus, Truck, Calendar, ChevronRight } from "lucide-react";
 import { PricedShipItemsTable } from "@/app/modules/shipment/ui/components/priced-ship-items-table";
 import { AcceptedShipItemsTable } from "@/app/modules/shipment/ui/components/accepted-ship-items-table";
+import { ProofOfPaymentSection } from "@/app/modules/shipment/ui/components/proof-of-payment-section";
+import { useAcceptedShipItems } from "@/app/modules/shipment/server/hooks/use-accepted-ship-items";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
@@ -63,6 +65,9 @@ export function ShipmentsView() {
     () => allShipmentsResponse?.items || [],
     [allShipmentsResponse?.items],
   );
+
+  // Fetch accepted ship items for proof of payment section
+  const { data: acceptedShipItems = [], isLoading: acceptedItemsLoading } = useAcceptedShipItems(activeShipmentId);
 
   // Get priced shipments count
   const pricedShipmentsCount = useMemo(
@@ -565,13 +570,29 @@ export function ShipmentsView() {
                       </CardContent>
                     </Card>
                   ) : activeTab === "accepted_by_shipper" ? (
-                    <Card className="border shadow-sm overflow-hidden">
-                      <CardContent className="p-0">
-                        <AcceptedShipItemsTable
+                    <>
+                      {/* Proof of Payment Section */}
+                      {acceptedItemsLoading ? (
+                        <Card className="mb-6">
+                          <CardContent className="p-6">
+                            <Skeleton className="h-20 w-full" />
+                          </CardContent>
+                        </Card>
+                      ) : (
+                        <ProofOfPaymentSection
                           activeShipmentId={activeShipmentId}
+                          shipItems={acceptedShipItems}
                         />
-                      </CardContent>
-                    </Card>
+                      )}
+                      
+                      <Card className="border shadow-sm overflow-hidden">
+                        <CardContent className="p-0">
+                          <AcceptedShipItemsTable
+                            activeShipmentId={activeShipmentId}
+                          />
+                        </CardContent>
+                      </Card>
+                    </>
                   ) : (
                     <Card className="border shadow-sm overflow-hidden">
                       <CardContent className="p-0">

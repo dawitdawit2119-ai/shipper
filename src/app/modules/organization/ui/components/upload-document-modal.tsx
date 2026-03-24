@@ -33,7 +33,7 @@ import { useTranslation } from "react-i18next";
 interface UploadDocumentModalProps {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
-  onUpload: (file: File, documentType: string) => Promise<void>;
+  onUpload: (file: File, documentType: string) => Promise<void> | void;
   isUploading: boolean;
 }
 
@@ -55,14 +55,7 @@ export function UploadDocumentModal({
     fileInputRef.current?.click();
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      validateAndSetFile(file);
-    }
-  };
-
-  const validateAndSetFile = (file: File) => {
+  const validateAndSetFile = useCallback((file: File) => {
     const validTypes = [
       "application/pdf",
       "application/msword",
@@ -87,7 +80,17 @@ export function UploadDocumentModal({
 
     setSelectedFile(file);
     setError(null);
-  };
+  }, [t]);
+
+  const handleFileChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      if (file) {
+        validateAndSetFile(file);
+      }
+    },
+    [validateAndSetFile],
+  );
 
   const handleDragOver = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -110,9 +113,9 @@ export function UploadDocumentModal({
     if (file) {
       validateAndSetFile(file);
     }
-  }, []);
+  }, [validateAndSetFile]);
 
-  const handleUpload = async () => {
+  const handleUpload = useCallback(async () => {
     if (!selectedFile) {
       setError(t("organization:upload_modal.select_file_error"));
       return;
@@ -124,14 +127,8 @@ export function UploadDocumentModal({
     }
 
     setError(null);
-    setSelectedFile(null);
-    setDocumentType("");
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
-    }
-    onOpenChange(false);
-    onUpload(selectedFile, documentType.trim());
-  };
+    await onUpload(selectedFile, documentType);
+  }, [documentType, onUpload, selectedFile, t]);
 
   const handleClose = () => {
     if (!isUploading) {

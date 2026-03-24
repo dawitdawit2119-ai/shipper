@@ -162,13 +162,17 @@ export function AcceptedShipItemsTable({
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Package className="h-5 w-5" />
-            {t("shipment:accepted.title")}
-          </CardTitle>
-          <CardDescription>
-            {t("shipment:accepted.subtitle")}
-          </CardDescription>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <CardTitle className="flex items-center gap-2">
+                <Package className="h-5 w-5" />
+                {t("shipment:accepted.title")}
+              </CardTitle>
+              <CardDescription>
+                {t("shipment:accepted.subtitle")}
+              </CardDescription>
+            </div>
+          </div>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground text-center py-8">
@@ -181,22 +185,25 @@ export function AcceptedShipItemsTable({
 
   if (shipItemsList.length === 0) {
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Package className="h-5 w-5" />
-            {t("shipment:accepted.title")}
-          </CardTitle>
-          <CardDescription>
-            {t("shipment:accepted.subtitle")}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <p className="text-sm text-muted-foreground text-center py-8">
-            {t("shipment:accepted.no_found")}
-          </p>
-        </CardContent>
-      </Card>
+      <>
+        <Card>
+          <CardHeader>
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <CardTitle>{t("shipment:accepted.title")}</CardTitle>
+                <CardDescription>
+                  {t("shipment:accepted.subtitle")}
+                </CardDescription>
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-muted-foreground text-center py-8">
+              {t("shipment:accepted.no_found")}
+            </p>
+          </CardContent>
+        </Card>
+      </>
     );
   }
 
@@ -214,21 +221,23 @@ export function AcceptedShipItemsTable({
                 {t("shipment:accepted.items_for", { count: shipItemsList.length, id: activeShipmentId })}
               </CardDescription>
             </div>
-            {selectedShipItemIds.length > 0 && (
-              <Button
-                onClick={handleCompleteSelected}
-                disabled={completeMutation.isPending}
-              >
-                {completeMutation.isPending ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    {t("shipment:accepted.completing")}
-                  </>
-                ) : (
-                  t("shipment:accepted.complete")
-                )}
-              </Button>
-            )}
+            <div className="flex items-center gap-2 flex-wrap">
+              {selectedShipItemIds.length > 0 && (
+                <Button
+                  onClick={handleCompleteSelected}
+                  disabled={completeMutation.isPending}
+                >
+                  {completeMutation.isPending ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      {t("shipment:accepted.completing")}
+                    </>
+                  ) : (
+                    t("shipment:accepted.complete")
+                  )}
+                </Button>
+              )}
+            </div>
           </div>
         </CardHeader>
         <CardContent>

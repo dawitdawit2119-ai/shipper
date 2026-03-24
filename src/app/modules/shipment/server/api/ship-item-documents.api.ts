@@ -77,7 +77,8 @@ export const shipItemDocumentsApi = {
     formData.append("document_type", payload.document_type);
     formData.append("file", payload.file);
 
-    return apiRequest(`${API_PATH}/${shipItemId}/documents`, {
+    // Use the shipper-scoped endpoint (matches list permissions)
+    return apiRequest(`${API_PATH}/${shipItemId}/documents/shipper`, {
       method: "POST",
       body: formData,
     });
@@ -139,6 +140,30 @@ export const shipItemDocumentsApi = {
   delete(shipItemId: number, documentId: number): Promise<void> {
     return apiRequest(`${API_PATH}/${shipItemId}/documents/${documentId}`, {
       method: "DELETE",
+    });
+  },
+
+  /**
+   * Upload a Proof of Payment that covers one or more ship items.
+   * Upload endpoint is bulk (ship item ids in form-data):
+   * POST /api/v1/ship-item/documents/
+   *
+   * (Note: list/get also use singular /ship-item/... in this codebase.)
+   */
+  uploadProofOfPayment(payload: {
+    shipItemIds: number[];
+    file: File;
+  }): Promise<ShipItemDocument> {
+    const formData = new FormData();
+    payload.shipItemIds.forEach((id) => {
+      formData.append("ship_item_ids", id.toString());
+    });
+    formData.append("document_type", "proof_of_payment");
+    formData.append("file", payload.file);
+
+    return apiRequest<ShipItemDocument>(`/ship-item/documents/`, {
+      method: "POST",
+      body: formData,
     });
   },
 };

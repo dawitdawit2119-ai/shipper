@@ -205,6 +205,23 @@
     "no_docs": "ገና ምንም ሰነዶች አልተሰቀሉም።",
     "download_document": "ሰነድ ያውርዱ"
   },
+  "proof_of_payment": {
+    "title": "የክፍያ ማረጋገጫ ስቀል",
+    "subtitle": "አንድ ሰነድ ብዙ ንጥሎችን ሊሸፍን ይችላል",
+    "upload_button": "የክፍያ ማረጋገጫ ስቀል",
+    "upload_button_short": "የክፍያ ማረጋገጫ",
+    "select_items": "ንጥሎች ይምረጡ",
+    "selected": "ተመርጧል",
+    "select_all": "ሁሉንም ምረጥ",
+    "no_items": "ተቀባይነት ያገኙ ንጥሎች አልተገኙም።",
+    "ship_item_id": "ንጥል #{{id}}",
+    "choose_file": "ፋይል ይምረጡ (JPG, PNG ወይም PDF — ከፍ. 10MB)",
+    "invalid_type": "JPG, PNG እና PDF ፋይሎች ብቻ ተፈቅደዋል።",
+    "file_too_large": "ፋይሉ ከ{{max}}MB መሆን አለበት።",
+    "uploading": "በመስቀል ላይ...",
+    "upload_success": "የክፍያ ማረጋገጫ በተሳካ ሁኔታ ተሰቅሏል",
+    "upload_failed": "መስቀል አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
+  },
   "priced": {
     "title": "ዋጋ የተሰጣቸው ጭነቶች",
     "subtitle": "ሁሉም ዋጋ ከአጓጓዥ ዋጋ ጋር የተሰጣቸው ጭነቶች",

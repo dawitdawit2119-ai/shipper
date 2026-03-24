@@ -2,9 +2,13 @@
  * Generates public/favicon.ico from public/icon.png so browsers that request
  * /favicon.ico get the WeTruck icon instead of a default (e.g. Vercel).
  */
-const path = require("path");
-const fs = require("fs");
+import path from "path";
+import fs from "fs";
+import sharp from "sharp";
+import pngToIco from "png-to-ico";
+import { fileURLToPath } from "url";
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.join(__dirname, "..");
 const iconPath = path.join(projectRoot, "public", "icon.png");
 const faviconPath = path.join(projectRoot, "public", "favicon.ico");
@@ -16,8 +20,6 @@ async function main() {
     );
     process.exit(1);
   }
-  const sharp = require("sharp");
-  const pngToIco = require("png-to-ico");
   // png-to-ico requires a square PNG; resize to 256x256 (contain = fit inside, no crop)
   const squarePng = await sharp(iconPath)
     .resize(256, 256, {

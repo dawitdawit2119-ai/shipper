@@ -83,7 +83,7 @@ export const SignInView = () => {
     } else {
       setError(msg);
     }
-  }, []);
+  }, [t]);
 
   const onSubmit = async (data: z.infer<typeof formSchema>) => {
     try {

@@ -205,6 +205,23 @@
     "no_docs": "No documents uploaded yet.",
     "download_document": "Download document"
   },
+  "proof_of_payment": {
+    "title": "Upload Proof of Payment",
+    "subtitle": "One document can cover multiple ship items",
+    "upload_button": "Upload Proof of Payment",
+    "upload_button_short": "Proof of Payment",
+    "select_items": "Select Ship Items",
+    "selected": "selected",
+    "select_all": "Select all",
+    "no_items": "No accepted ship items found.",
+    "ship_item_id": "Ship Item #{{id}}",
+    "choose_file": "Choose File (JPG, PNG or PDF — max 10MB)",
+    "invalid_type": "Only JPG, PNG, and PDF files are allowed.",
+    "file_too_large": "File must be smaller than {{max}}MB.",
+    "uploading": "Uploading...",
+    "upload_success": "Proof of payment uploaded successfully",
+    "upload_failed": "Upload failed. Please try again."
+  },
   "priced": {
     "title": "Priced Shipments",
     "subtitle": "All priced shipments with transporter quotes",

@@ -144,6 +144,7 @@
     "packing_list": "Packing List",
     "commercial_invoice": "Commercial Invoice",
     "proof_of_delivery": "Proof of Delivery (POD)",
+    "proof_of_payment": "Proof of Payment",
     "interchange_document": "Interchange Document (Return)",
     "container_return_receipt": "Container Return Receipt",
     "trade_licence": "Trade Licence",
