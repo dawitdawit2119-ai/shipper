@@ -5,5 +5,6 @@ export function useShipItemDocuments(shipItemId: number, containerId?: number) {
   return useQuery({
     queryKey: ["ship-item-documents", shipItemId, containerId],
     queryFn: () => shipItemDocumentsApi.list(shipItemId, containerId),
+    enabled: shipItemId > 0,
   });
 }

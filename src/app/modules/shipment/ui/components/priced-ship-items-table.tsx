@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import {
   Table,
   TableBody,
@@ -31,6 +31,7 @@ import {
 import { useShipperShipItems } from "@/app/modules/shipment/server/hooks/use-transporter-shipments";
 import { useAcceptShip } from "@/app/modules/shipment/server/hooks/use-accept-ship";
 import { useShipments } from "@/app/modules/shipment/server/hooks/use-shipments";
+import { useRejectedShipItems } from "@/app/modules/shipment/server/hooks/use-rejected-ship-items";
 import {
   Package,
   CheckCircle2,
@@ -38,7 +39,9 @@ import {
   ChevronRight,
   ChevronsLeft,
   ChevronsRight,
+  ChevronDown,
   Info,
+  XCircle,
 } from "lucide-react";
 import {
   Select,
@@ -62,7 +65,6 @@ interface PricedShipItemsTableProps {
   activeShipmentId: number | null;
 }
 
-// Helper function to format numbers with 2 decimal places
 const formatPrice = (value: number): string => {
   return value.toLocaleString(undefined, {
     minimumFractionDigits: 2,
@@ -83,152 +85,110 @@ export function PricedShipItemsTable({
   });
   const { data: shipmentsData } = useShipments();
   const { mutate: acceptShip, isPending: isAccepting } = useAcceptShip();
-  const [selectedTransporterIds, setSelectedTransporterIds] = useState<
-    Set<number>
-  >(new Set());
+  const [selectedShipItemIds, setSelectedShipItemIds] = useState<Set<number>>(
+    new Set(),
+  );
   const [acceptDialogOpen, setAcceptDialogOpen] = useState(false);
   const [containersModalOpen, setContainersModalOpen] = useState(false);
-  const [selectedTransporterGroup, setSelectedTransporterGroup] = useState<
-    (typeof filteredTransporterGroups)[0] | null
-  >(null);
-  // Track accepted shipments (for immediate UI feedback) - must be before early returns
+  const [selectedShipItem, setSelectedShipItem] = useState<ShipItem | null>(
+    null,
+  );
   const [acceptedShipIds, setAcceptedShipIds] = useState<Set<number>>(
     new Set(),
   );
+  const [rejectedOpen, setRejectedOpen] = useState(true);
 
-  // Create a map of accepted shipment IDs
+  const { data: rejectedData } = useRejectedShipItems({
+    page: 1,
+    per_page: 100,
+    ship_id: activeShipmentId || undefined,
+  });
+  const rejectedItems = rejectedData?.items ?? [];
+
   const acceptedShipmentIds = new Set(
     shipmentsData?.items
       .filter((shipment) => shipment.status === "accepted_by_shipper")
       .map((shipment) => shipment.id) || [],
   );
 
-  // Clear selections when active shipment changes
   useEffect(() => {
-    setSelectedTransporterIds(new Set());
+    setSelectedShipItemIds(new Set());
   }, [activeShipmentId]);
 
-  const handleSelectTransporter = (transporterId: number) => {
-    setSelectedTransporterIds((prev) => {
-      const newSet = new Set(prev);
-      if (newSet.has(transporterId)) {
-        newSet.delete(transporterId);
-      } else {
-        newSet.add(transporterId);
-      }
-      return newSet;
-    });
-  };
-
-  // Get transporter groups data (defined early for use in handlers)
   const transporterGroups = data?.items || [];
 
-  // Filter transporter groups by activeShipmentId (already filtered by API, but double-check)
-  const filteredTransporterGroups = transporterGroups.filter(
-    (group: ShipperShipItemsItem) => {
-      if (!activeShipmentId) return true;
-      return group.ship_items.some(
-        (item: ShipItem) => item.ship_id === activeShipmentId,
-      );
-    },
-  );
-
-  // Helper function to check if transporter has any returning containers
-  const hasReturningContainers = (group: ShipperShipItemsItem): boolean => {
-    return group.ship_items.some((shipItem: ShipItem) =>
-      shipItem.containers?.some(
-        (container: Container) => container.is_returning === true,
-      ),
-    );
-  };
-
-  // Handle opening containers modal
-  const handleOpenContainersModal = (
-    group: (typeof filteredTransporterGroups)[0],
-  ) => {
-    setSelectedTransporterGroup(group);
-    setContainersModalOpen(true);
-  };
-
-  // Get all containers from a transporter group
-  const getAllContainersFromGroup = (
-    group: (typeof filteredTransporterGroups)[0],
-  ) => {
-    const containers: Array<{
-      id: number;
-      container_number?: string;
-      container_size?: string;
-      container_type?: string;
-      gross_weight?: number;
-      gross_weight_unit?: string;
-      is_returning?: boolean;
-      status?: string;
-      ship_item_id: number; // Add this to track which item it belongs to
-    }> = [];
-    group.ship_items.forEach((shipItem: ShipItem) => {
-      if (Array.isArray(shipItem.containers)) {
-        shipItem.containers.forEach(container => {
-          containers.push({
-            ...container,
-            ship_item_id: shipItem.id
-          });
+  // Flatten: one row per ship item instead of one row per transporter
+  const flatShipItems = useMemo(() => {
+    const items: ShipItem[] = [];
+    transporterGroups.forEach((group: ShipperShipItemsItem) => {
+      if (
+        !activeShipmentId ||
+        group.ship_items.some((si) => si.ship_id === activeShipmentId)
+      ) {
+        group.ship_items.forEach((si: ShipItem) => {
+          if (!activeShipmentId || si.ship_id === activeShipmentId) {
+            items.push(si);
+          }
         });
       }
     });
+    return items;
+  }, [transporterGroups, activeShipmentId]);
 
-    return containers;
+  const isShipmentAccepted =
+    acceptedShipIds.has(activeShipmentId ?? 0) ||
+    acceptedShipmentIds.has(activeShipmentId ?? 0);
+
+  const hasReturningContainers = (item: ShipItem): boolean => {
+    return (
+      item.containers?.some(
+        (container: Container) => container.is_returning === true,
+      ) ?? false
+    );
+  };
+
+  const handleOpenContainersModal = (item: ShipItem) => {
+    setSelectedShipItem(item);
+    setContainersModalOpen(true);
+  };
+
+  const handleToggleSelect = (shipItemId: number) => {
+    setSelectedShipItemIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(shipItemId)) {
+        next.delete(shipItemId);
+      } else {
+        next.add(shipItemId);
+      }
+      return next;
+    });
   };
 
   const handleSelectAll = () => {
-    // Only select transporters that are not already accepted
-    const selectableTransporters = filteredTransporterGroups.filter(
-      () =>
-        !acceptedShipIds.has(activeShipmentId ?? 0) &&
-        !acceptedShipmentIds.has(activeShipmentId ?? 0),
-    );
-
-    if (selectedTransporterIds.size === selectableTransporters.length) {
-      setSelectedTransporterIds(new Set());
+    if (isShipmentAccepted) return;
+    if (selectedShipItemIds.size === flatShipItems.length) {
+      setSelectedShipItemIds(new Set());
     } else {
-      setSelectedTransporterIds(
-        new Set(
-          selectableTransporters.map(
-            (group: ShipperShipItemsItem) => group.transporter_id,
-          ),
-        ),
-      );
+      setSelectedShipItemIds(new Set(flatShipItems.map((si) => si.id)));
     }
   };
 
   const handleAcceptSelected = () => {
-    if (selectedTransporterIds.size > 0) {
+    if (selectedShipItemIds.size > 0) {
       setAcceptDialogOpen(true);
     }
   };
 
   const confirmAccept = () => {
-    if (selectedTransporterIds.size > 0 && activeShipmentId) {
-      // Get all ship_item_ids from selected transporters
-      const shipItemIds: number[] = [];
-      filteredTransporterGroups.forEach((group: ShipperShipItemsItem) => {
-        if (selectedTransporterIds.has(group.transporter_id)) {
-          group.ship_items.forEach((item: ShipItem) => {
-            shipItemIds.push(item.id);
-          });
-        }
-      });
+    if (selectedShipItemIds.size > 0 && activeShipmentId) {
+      const shipItemIds = Array.from(selectedShipItemIds);
 
-      // Close dialog optimistically
       setAcceptDialogOpen(false);
-
-      // Mark this shipment as accepted optimistically
       setAcceptedShipIds((prev) => new Set(prev).add(activeShipmentId));
 
-      // Clear selections
-      const selectedIdsBackup = new Set(selectedTransporterIds);
-      setSelectedTransporterIds(new Set());
+      const selectedIdsBackup = new Set(selectedShipItemIds);
+      setSelectedShipItemIds(new Set());
 
-      // Trigger the mutation with error handling
       acceptShip(
         {
           shipId: activeShipmentId,
@@ -236,9 +196,8 @@ export function PricedShipItemsTable({
         },
         {
           onError: () => {
-            // Rollback: restore dialog and remove from accepted set
             setAcceptDialogOpen(true);
-            setSelectedTransporterIds(selectedIdsBackup);
+            setSelectedShipItemIds(selectedIdsBackup);
             setAcceptedShipIds((prev) => {
               const newSet = new Set(prev);
               newSet.delete(activeShipmentId);
@@ -258,9 +217,7 @@ export function PricedShipItemsTable({
             <Package className="h-5 w-5" />
             {t("shipment:priced.title")}
           </CardTitle>
-          <CardDescription>
-            {t("shipment:priced.subtitle")}
-          </CardDescription>
+          <CardDescription>{t("shipment:priced.subtitle")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
@@ -281,24 +238,21 @@ export function PricedShipItemsTable({
             <Package className="h-5 w-5" />
             {t("shipment:priced.title")}
           </CardTitle>
-          <CardDescription>
-            {t("shipment:priced.subtitle")}
-          </CardDescription>
+          <CardDescription>{t("shipment:priced.subtitle")}</CardDescription>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-destructive">
             {t("shipment:priced.error_loading")}{" "}
-            {error instanceof Error ? error.message : t("common:errors.unknown")}
+            {error instanceof Error
+              ? error.message
+              : t("common:errors.unknown")}
           </p>
         </CardContent>
       </Card>
     );
   }
 
-  // Calculate totals
-  const totalTransporters = filteredTransporterGroups.length;
-
-  if (filteredTransporterGroups.length === 0) {
+  if (flatShipItems.length === 0 && rejectedItems.length === 0) {
     return (
       <Card>
         <CardHeader>
@@ -306,9 +260,7 @@ export function PricedShipItemsTable({
             <Package className="h-5 w-5" />
             {t("shipment:priced.title")}
           </CardTitle>
-          <CardDescription>
-            {t("shipment:priced.subtitle")}
-          </CardDescription>
+          <CardDescription>{t("shipment:priced.subtitle")}</CardDescription>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground text-center py-8">
@@ -319,6 +271,8 @@ export function PricedShipItemsTable({
     );
   }
 
+  const selectedContainers = selectedShipItem?.containers ?? [];
+
   return (
     <>
       <Card>
@@ -328,7 +282,10 @@ export function PricedShipItemsTable({
             {t("shipment:priced.quotes_title")}
           </CardTitle>
           <CardDescription>
-            {t("shipment:priced.quotes_for", { count: totalTransporters, id: activeShipmentId })}
+            {t("shipment:priced.quotes_for", {
+              count: flatShipItems.length,
+              id: activeShipmentId,
+            })}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -339,152 +296,117 @@ export function PricedShipItemsTable({
                   <TableHead className="w-[50px]">
                     <Checkbox
                       checked={
-                        selectedTransporterIds.size > 0 &&
-                        selectedTransporterIds.size ===
-                        filteredTransporterGroups.filter(
-                          () =>
-                            !acceptedShipIds.has(activeShipmentId ?? 0) &&
-                            !acceptedShipmentIds.has(activeShipmentId ?? 0),
-                        ).length
+                        selectedShipItemIds.size > 0 &&
+                        selectedShipItemIds.size === flatShipItems.length
                       }
                       onCheckedChange={handleSelectAll}
+                      disabled={isShipmentAccepted}
                     />
                   </TableHead>
                   <TableHead>{t("shipment:priced.num_containers")}</TableHead>
                   <TableHead>{t("shipment:priced.return_status")}</TableHead>
-                  <TableHead className="text-right">{t("shipment:priced.total_price")}</TableHead>
+                  <TableHead className="text-right">
+                    {t("shipment:priced.total_price")}
+                  </TableHead>
                   <TableHead>{t("common:labels.currency")}</TableHead>
-                  <TableHead className="text-right">{t("common:labels.status")}</TableHead>
+                  <TableHead className="text-right">
+                    {t("common:labels.status")}
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {filteredTransporterGroups.length > 0 ? (
-                  filteredTransporterGroups.map(
-                    (group: ShipperShipItemsItem) => {
-                      const rowKey = `transporter-${group.transporter_id}`;
+                {flatShipItems.map((item: ShipItem) => {
+                  const containerCount = Array.isArray(item.containers)
+                    ? item.containers.length
+                    : 0;
+                  const price = Number(item.computed_price) || 0;
+                  const currency = item.currency || "ETB";
+                  const hasReturning = hasReturningContainers(item);
+                  const isSelected = selectedShipItemIds.has(item.id);
 
-                      const isAccepted =
-                        acceptedShipIds.has(activeShipmentId ?? 0) ||
-                        acceptedShipmentIds.has(activeShipmentId ?? 0);
+                  return (
+                    <TableRow key={`ship-item-${item.id}`}>
+                      <TableCell>
+                        {isShipmentAccepted ? (
+                          <Checkbox checked={false} disabled />
+                        ) : (
+                          <Checkbox
+                            checked={isSelected}
+                            onCheckedChange={() => handleToggleSelect(item.id)}
+                          />
+                        )}
+                      </TableCell>
 
-                      const isSelected = selectedTransporterIds.has(
-                        group.transporter_id,
-                      );
-                      const hasReturning = hasReturningContainers(group);
-                      // Note: Return fee calculation removed as it's not displayed
+                      <TableCell>
+                        <button
+                          onClick={() => handleOpenContainersModal(item)}
+                          className="text-sm font-medium text-primary hover:underline cursor-pointer"
+                        >
+                          {containerCount} container
+                          {containerCount !== 1 ? "s" : ""}
+                        </button>
+                      </TableCell>
 
-                      const containerCount = group.total_containers ?? 0;
-                      const totalPrice = group.ship_items.reduce(
-                        (sum, item) => sum + Number(item.computed_price || 0),
-                        0,
-                      );
-
-                      const currency = group.currency ?? "ETB";
-
-                      return (
-                        <TableRow key={rowKey}>
-                          {/* Checkbox */}
-                          <TableCell>
-                            {isAccepted ? (
-                              <Checkbox checked={false} disabled />
-                            ) : (
-                              <Checkbox
-                                checked={isSelected}
-                                onCheckedChange={() =>
-                                  handleSelectTransporter(group.transporter_id)
-                                }
-                              />
-                            )}
-                          </TableCell>
-
-                          {/* Number of Containers */}
-                          <TableCell>
-                            <button
-                              onClick={() => handleOpenContainersModal(group)}
-                              className="text-sm font-medium text-primary hover:underline cursor-pointer"
+                      <TableCell>
+                        {hasReturning ? (
+                          <div className="flex items-center gap-1.5">
+                            <Badge
+                              variant="secondary"
+                              className="w-fit text-xs"
                             >
-                              {containerCount} container
-                              {containerCount !== 1 ? "s" : ""}
-                            </button>
-                          </TableCell>
-
-                          {/* Return Status */}
-                          <TableCell>
-                            {hasReturning ? (
-                              <div className="flex items-center gap-1.5">
-                                <Badge
-                                  variant="secondary"
-                                  className="w-fit text-xs"
+                              {t("common:status.returning")}
+                            </Badge>
+                            <TooltipProvider>
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <Info className="h-3.5 w-3.5 text-muted-foreground hover:text-foreground cursor-help" />
+                                </TooltipTrigger>
+                                <TooltipContent
+                                  side="left"
+                                  className="max-w-xs"
                                 >
-                                  Returning
-                                </Badge>
-                                <TooltipProvider>
-                                  <Tooltip>
-                                    <TooltipTrigger asChild>
-                                      <Info className="h-3.5 w-3.5 text-muted-foreground hover:text-foreground cursor-help" />
-                                    </TooltipTrigger>
-                                    <TooltipContent
-                                      side="left"
-                                      className="max-w-xs"
-                                    >
-                                      <p className="text-sm">
-                                        {t("shipment:priced.returning_fee")}
-                                      </p>
-                                    </TooltipContent>
-                                  </Tooltip>
-                                </TooltipProvider>
-                              </div>
-                            ) : (
-                              <Badge
-                                variant="outline"
-                                className="w-fit text-xs"
-                              >
-                                One-way
-                              </Badge>
-                            )}
-                          </TableCell>
+                                  <p className="text-sm">
+                                    {t("shipment:priced.returning_fee")}
+                                  </p>
+                                </TooltipContent>
+                              </Tooltip>
+                            </TooltipProvider>
+                          </div>
+                        ) : (
+                          <Badge variant="outline" className="w-fit text-xs">
+                            {t("common:status.one_way")}
+                          </Badge>
+                        )}
+                      </TableCell>
 
-                          {/* Total Price */}
-                          <TableCell className="text-right">
-                            <span className="font-semibold">
-                              {formatPrice(totalPrice)}
-                            </span>
-                          </TableCell>
+                      <TableCell className="text-right">
+                        <span className="font-semibold">
+                          {formatPrice(price)}
+                        </span>
+                      </TableCell>
 
-                          {/* Currency */}
-                          <TableCell>{currency}</TableCell>
+                      <TableCell>{currency}</TableCell>
 
-                          {/* Status */}
-                          <TableCell className="text-right">
-                            {isAccepted ? (
-                              <Badge variant="secondary" className="gap-1">
-                                <CheckCircle2 className="h-3 w-3" />
-                                {t("common:status.accepted")}
-                              </Badge>
-                            ) : (
-                              <Badge variant="outline">{t("common:status.pending")}</Badge>
-                            )}
-                          </TableCell>
-                        </TableRow>
-                      );
-                    },
-                  )
-                ) : (
-                  <TableRow>
-                    <TableCell
-                      colSpan={6}
-                      className="h-24 text-center text-muted-foreground"
-                    >
-                      {t("shipment:priced.no_quotes")}
-                    </TableCell>
-                  </TableRow>
-                )}
+                      <TableCell className="text-right">
+                        {isShipmentAccepted ? (
+                          <Badge variant="secondary" className="gap-1">
+                            <CheckCircle2 className="h-3 w-3" />
+                            {t("common:status.accepted")}
+                          </Badge>
+                        ) : (
+                          <Badge variant="outline">
+                            {t("common:status.pending")}
+                          </Badge>
+                        )}
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
               </TableBody>
             </Table>
           </div>
 
-          {/* Accept Selected Button */}
-          {selectedTransporterIds.size > 0 && (
+          {selectedShipItemIds.size > 0 && (
             <div className="flex justify-end mt-4">
               <Button
                 onClick={handleAcceptSelected}
@@ -492,17 +414,22 @@ export function PricedShipItemsTable({
                 className="gap-2"
               >
                 <CheckCircle2 className="h-4 w-4" />
-                {t("shipment:priced.accept_selected", { count: selectedTransporterIds.size })}
+                {t("shipment:priced.accept_selected", {
+                  count: selectedShipItemIds.size,
+                })}
               </Button>
             </div>
           )}
 
-          {/* Pagination */}
           {data && data.pages > 1 && (
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t mt-4">
               <div className="flex items-center gap-2">
                 <p className="text-xs sm:text-sm text-muted-foreground">
-                  {t("common:pagination.showing_results", { from: (page - 1) * perPage + 1, to: Math.min(page * perPage, data.total), total: data.total })}
+                  {t("common:pagination.showing_results", {
+                    from: (page - 1) * perPage + 1,
+                    to: Math.min(page * perPage, data.total),
+                    total: data.total,
+                  })}
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -527,7 +454,10 @@ export function PricedShipItemsTable({
                   </Button>
                   <div className="flex items-center gap-1 px-2">
                     <span className="text-xs sm:text-sm text-muted-foreground">
-                      {t("common:pagination.page_of", { page, totalPages: data.pages || 1 })}
+                      {t("common:pagination.page_of", {
+                        page,
+                        totalPages: data.pages || 1,
+                      })}
                     </span>
                   </div>
                   <Button
@@ -573,18 +503,146 @@ export function PricedShipItemsTable({
         </CardContent>
       </Card>
 
+      {/* Rejected Quotes Section */}
+      {rejectedItems.length > 0 && (
+        <Card className="mt-4 border-dashed">
+          <button
+            type="button"
+            onClick={() => setRejectedOpen((prev) => !prev)}
+            className="w-full text-left"
+          >
+            <CardHeader className="cursor-pointer hover:bg-muted/50 transition-colors">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <XCircle className="h-5 w-5 text-muted-foreground" />
+                  <div>
+                    <CardTitle className="text-base">
+                      {t("shipment:rejected.title")}
+                    </CardTitle>
+                    <CardDescription>
+                      {t("shipment:rejected.subtitle", {
+                        count: rejectedItems.length,
+                      })}
+                    </CardDescription>
+                  </div>
+                </div>
+                <ChevronDown
+                  className={`h-5 w-5 text-muted-foreground transition-transform ${
+                    rejectedOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </div>
+            </CardHeader>
+          </button>
+          {rejectedOpen && (
+            <CardContent className="pt-0">
+              <div className="rounded-md border">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>
+                        {t("shipment:priced.num_containers")}
+                      </TableHead>
+                      <TableHead>
+                        {t("shipment:priced.return_status")}
+                      </TableHead>
+                      <TableHead className="text-right">
+                        {t("shipment:priced.total_price")}
+                      </TableHead>
+                      <TableHead>{t("common:labels.currency")}</TableHead>
+                      <TableHead className="text-right">
+                        {t("common:labels.status")}
+                      </TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {rejectedItems.map((item: ShipItem) => {
+                      const containerCount = Array.isArray(item.containers)
+                        ? item.containers.length
+                        : 0;
+                      const price = Number(item.computed_price) || 0;
+                      const currency = item.currency || "ETB";
+                      const hasReturning = hasReturningContainers(item);
+
+                      return (
+                        <TableRow
+                          key={`rejected-${item.id}`}
+                          className="opacity-60"
+                        >
+                          <TableCell>
+                            <button
+                              onClick={() => handleOpenContainersModal(item)}
+                              className="text-sm font-medium text-primary hover:underline cursor-pointer"
+                            >
+                              {containerCount} container
+                              {containerCount !== 1 ? "s" : ""}
+                            </button>
+                          </TableCell>
+
+                          <TableCell>
+                            {hasReturning ? (
+                              <Badge
+                                variant="secondary"
+                                className="w-fit text-xs"
+                              >
+                                {t("common:status.returning")}
+                              </Badge>
+                            ) : (
+                              <Badge
+                                variant="outline"
+                                className="w-fit text-xs"
+                              >
+                                {t("common:status.one_way")}
+                              </Badge>
+                            )}
+                          </TableCell>
+
+                          <TableCell className="text-right">
+                            <span className="font-semibold line-through text-muted-foreground">
+                              {formatPrice(price)}
+                            </span>
+                          </TableCell>
+
+                          <TableCell>{currency}</TableCell>
+
+                          <TableCell className="text-right">
+                            <Badge
+                              variant="destructive"
+                              className="gap-1 text-xs"
+                            >
+                              <XCircle className="h-3 w-3" />
+                              {t("common:status.rejected")}
+                            </Badge>
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
+                  </TableBody>
+                </Table>
+              </div>
+            </CardContent>
+          )}
+        </Card>
+      )}
+
       {/* Accept Confirmation Dialog */}
       <Dialog open={acceptDialogOpen} onOpenChange={setAcceptDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{t("shipment:priced.accept_dialog_title")}</DialogTitle>
+            <DialogTitle>
+              {t("shipment:priced.accept_dialog_title")}
+            </DialogTitle>
             <DialogDescription>
-              {t("shipment:priced.accept_dialog_message", { count: selectedTransporterIds.size })}
+              {t("shipment:priced.accept_dialog_message", {
+                count: selectedShipItemIds.size,
+              })}
             </DialogDescription>
           </DialogHeader>
           <div className="py-4">
             <p className="text-sm text-muted-foreground">
-              {t("shipment:priced.accept_dialog_detail", { id: activeShipmentId })}
+              {t("shipment:priced.accept_dialog_detail", {
+                id: activeShipmentId,
+              })}
             </p>
           </div>
           <DialogFooter>
@@ -624,90 +682,93 @@ export function PricedShipItemsTable({
           <DialogHeader>
             <DialogTitle>{t("shipment:priced.container_details")}</DialogTitle>
             <DialogDescription>
-              {selectedTransporterGroup && (
+              {selectedShipItem && (
                 <>
-                  {t("shipment:priced.showing_containers", { count: getAllContainersFromGroup(selectedTransporterGroup).length })}
+                  {t("shipment:priced.showing_containers", {
+                    count: selectedContainers.length,
+                  })}
                 </>
               )}
             </DialogDescription>
           </DialogHeader>
           <div className="py-4">
-            {selectedTransporterGroup && (
+            {selectedShipItem && (
               <div className="space-y-4">
                 <div className="rounded-md border">
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead>{t("shipment:priced.container_number")}</TableHead>
+                        <TableHead>
+                          {t("shipment:priced.container_number")}
+                        </TableHead>
                         <TableHead>{t("common:labels.size")}</TableHead>
                         <TableHead>{t("common:labels.type")}</TableHead>
                         <TableHead>{t("common:labels.weight")}</TableHead>
-                        <TableHead>{t("shipment:priced.return_status")}</TableHead>
+                        <TableHead>
+                          {t("shipment:priced.return_status")}
+                        </TableHead>
                         <TableHead>{t("common:labels.status")}</TableHead>
                         <TableHead>{t("common:labels.documents")}</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {getAllContainersFromGroup(selectedTransporterGroup).map(
-                        (container, index) => (
-                          <TableRow key={container.id || index}>
-                            <TableCell className="font-medium">
-                              {container.container_number || "-"}
-                            </TableCell>
-                            <TableCell>
-                              {container.container_size === "twenty_feet"
-                                ? "20ft"
-                                : container.container_size === "forty_feet"
-                                  ? "40ft"
-                                  : container.container_size || "-"}
-                            </TableCell>
-                            <TableCell>
-                              {container.container_type
-                                ? container.container_type
+                      {selectedContainers.map((container, index) => (
+                        <TableRow key={container.id || index}>
+                          <TableCell className="font-medium">
+                            {container.container_number || "-"}
+                          </TableCell>
+                          <TableCell>
+                            {container.container_size === "twenty_feet"
+                              ? "20ft"
+                              : container.container_size === "forty_feet"
+                              ? "40ft"
+                              : container.container_size || "-"}
+                          </TableCell>
+                          <TableCell>
+                            {container.container_type
+                              ? container.container_type
                                   .charAt(0)
                                   .toUpperCase() +
                                 container.container_type.slice(1)
-                                : "-"}
-                            </TableCell>
-                            <TableCell>
-                              {container.gross_weight
-                                ? `${container.gross_weight} ${container.gross_weight_unit || "kg"}`
-                                : "-"}
-                            </TableCell>
-                            <TableCell>
-                              {container.is_returning ? (
-                                <Badge
-                                  variant="secondary"
-                                  className="w-fit text-xs"
-                                >
-                                  {t("common:status.returning")}
-                                </Badge>
-                              ) : (
-                                <Badge
-                                  variant="outline"
-                                  className="w-fit text-xs"
-                                >
-                                  {t("common:status.one_way")}
-                                </Badge>
-                              )}
-                            </TableCell>
-                            <TableCell>
+                              : "-"}
+                          </TableCell>
+                          <TableCell>
+                            {container.gross_weight
+                              ? `${container.gross_weight} ${
+                                  container.gross_weight_unit || "kg"
+                                }`
+                              : "-"}
+                          </TableCell>
+                          <TableCell>
+                            {container.is_returning ? (
+                              <Badge
+                                variant="secondary"
+                                className="w-fit text-xs"
+                              >
+                                {t("common:status.returning")}
+                              </Badge>
+                            ) : (
                               <Badge
                                 variant="outline"
                                 className="w-fit text-xs"
                               >
-                                {container.status || t("common:na")}
+                                {t("common:status.one_way")}
                               </Badge>
-                            </TableCell>
-                            <TableCell>
-                              <UploadedDocsCell
-                                shipItems={[{ id: container.ship_item_id }]}
-                                containerId={container.id}
-                              />
-                            </TableCell>
-                          </TableRow>
-                        ),
-                      )}
+                            )}
+                          </TableCell>
+                          <TableCell>
+                            <Badge variant="outline" className="w-fit text-xs">
+                              {container.status || t("common:na")}
+                            </Badge>
+                          </TableCell>
+                          <TableCell>
+                            <UploadedDocsCell
+                              shipItems={[{ id: selectedShipItem.id }]}
+                              containerId={container.id}
+                            />
+                          </TableCell>
+                        </TableRow>
+                      ))}
                     </TableBody>
                   </Table>
                 </div>

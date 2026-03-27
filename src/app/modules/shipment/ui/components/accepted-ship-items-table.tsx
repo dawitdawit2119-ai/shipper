@@ -29,10 +29,18 @@ import {
 } from "@/components/ui/dialog";
 import { useAcceptedShipItems } from "@/app/modules/shipment/server/hooks/use-accepted-ship-items";
 import { useCompleteShipItem } from "@/app/modules/shipment/server/hooks/use-complete-ship-item";
+import { useRejectedShipItems } from "@/app/modules/shipment/server/hooks/use-rejected-ship-items";
 import { UploadedDocsCell } from "@/app/modules/shipment/ui/components/uploaded-docs-cell";
 import type { ShipItem } from "@/lib/zod/shipment.schema";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Package, Info, CheckCircle2, Loader2 } from "lucide-react";
+import {
+  Package,
+  Info,
+  CheckCircle2,
+  Loader2,
+  XCircle,
+  ChevronDown,
+} from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
@@ -69,6 +77,14 @@ export function AcceptedShipItemsTable({
   const [selectedRowIds, setSelectedRowIds] = useState<Set<number>>(new Set());
 
   const completeMutation = useCompleteShipItem(activeShipmentId);
+  const [rejectedOpen, setRejectedOpen] = useState(true);
+
+  const { data: rejectedData } = useRejectedShipItems({
+    page: 1,
+    per_page: 100,
+    ship_id: activeShipmentId || undefined,
+  });
+  const rejectedItems = rejectedData?.items ?? [];
 
   const shipItemsList = acceptedShipItems ?? [];
 
@@ -76,7 +92,9 @@ export function AcceptedShipItemsTable({
     item.containers?.some((c) => c.is_returning === true) ?? false;
 
   const handleOpenContainersModal = (item: ShipItem) => {
-    console.log(`[AcceptedShipItemsTable] Opening containers modal for shipItem: ${item.id}`);
+    console.log(
+      `[AcceptedShipItemsTable] Opening containers modal for shipItem: ${item.id}`,
+    );
     setSelectedShipItem(item);
     setContainersModalOpen(true);
   };
@@ -121,9 +139,7 @@ export function AcceptedShipItemsTable({
             <Package className="h-5 w-5" />
             {t("shipment:accepted.title")}
           </CardTitle>
-          <CardDescription>
-            {t("shipment:accepted.subtitle")}
-          </CardDescription>
+          <CardDescription>{t("shipment:accepted.subtitle")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
@@ -144,14 +160,14 @@ export function AcceptedShipItemsTable({
             <Package className="h-5 w-5" />
             {t("shipment:accepted.title")}
           </CardTitle>
-          <CardDescription>
-            {t("shipment:accepted.subtitle")}
-          </CardDescription>
+          <CardDescription>{t("shipment:accepted.subtitle")}</CardDescription>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-destructive">
             {t("shipment:accepted.error_loading")}{" "}
-            {error instanceof Error ? error.message : t("common:errors.unknown")}
+            {error instanceof Error
+              ? error.message
+              : t("common:errors.unknown")}
           </p>
         </CardContent>
       </Card>
@@ -218,7 +234,10 @@ export function AcceptedShipItemsTable({
                 {t("shipment:accepted.title")}
               </CardTitle>
               <CardDescription>
-                {t("shipment:accepted.items_for", { count: shipItemsList.length, id: activeShipmentId })}
+                {t("shipment:accepted.items_for", {
+                  count: shipItemsList.length,
+                  id: activeShipmentId,
+                })}
               </CardDescription>
             </div>
             <div className="flex items-center gap-2 flex-wrap">
@@ -254,10 +273,14 @@ export function AcceptedShipItemsTable({
                   </TableHead>
                   <TableHead>{t("shipment:containers.title")}</TableHead>
                   <TableHead>{t("shipment:priced.return_status")}</TableHead>
-                  <TableHead className="text-right">{t("common:labels.price")}</TableHead>
+                  <TableHead className="text-right">
+                    {t("common:labels.price")}
+                  </TableHead>
                   <TableHead>{t("common:labels.currency")}</TableHead>
                   <TableHead>{t("shipment:accepted.uploaded_docs")}</TableHead>
-                  <TableHead className="text-right">{t("common:labels.status")}</TableHead>
+                  <TableHead className="text-right">
+                    {t("common:labels.status")}
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -341,15 +364,135 @@ export function AcceptedShipItemsTable({
         </CardContent>
       </Card>
 
+      {/* Rejected Quotes Section */}
+      {rejectedItems.length > 0 && (
+        <Card className="mt-4 border-dashed">
+          <button
+            type="button"
+            onClick={() => setRejectedOpen((prev) => !prev)}
+            className="w-full text-left"
+          >
+            <CardHeader className="cursor-pointer hover:bg-muted/50 transition-colors">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <XCircle className="h-5 w-5 text-muted-foreground" />
+                  <div>
+                    <CardTitle className="text-base">
+                      {t("shipment:rejected.title")}
+                    </CardTitle>
+                    <CardDescription>
+                      {t("shipment:rejected.subtitle", {
+                        count: rejectedItems.length,
+                      })}
+                    </CardDescription>
+                  </div>
+                </div>
+                <ChevronDown
+                  className={`h-5 w-5 text-muted-foreground transition-transform ${
+                    rejectedOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </div>
+            </CardHeader>
+          </button>
+          {rejectedOpen && (
+            <CardContent className="pt-0">
+              <div className="rounded-md border">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>{t("shipment:containers.title")}</TableHead>
+                      <TableHead>
+                        {t("shipment:priced.return_status")}
+                      </TableHead>
+                      <TableHead className="text-right">
+                        {t("common:labels.price")}
+                      </TableHead>
+                      <TableHead>{t("common:labels.currency")}</TableHead>
+                      <TableHead className="text-right">
+                        {t("common:labels.status")}
+                      </TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {rejectedItems.map((item: ShipItem) => {
+                      const containerCount = Array.isArray(item.containers)
+                        ? item.containers.length
+                        : 0;
+                      const price = Number(item.computed_price) || 0;
+                      const currency = item.currency || "ETB";
+                      const hasReturning = hasReturningContainers(item);
+
+                      return (
+                        <TableRow
+                          key={`rejected-${item.id}`}
+                          className="opacity-60"
+                        >
+                          <TableCell>
+                            <button
+                              onClick={() => handleOpenContainersModal(item)}
+                              className="text-sm font-medium text-primary hover:underline cursor-pointer"
+                            >
+                              {containerCount} container
+                              {containerCount !== 1 ? "s" : ""}
+                            </button>
+                          </TableCell>
+                          <TableCell>
+                            {hasReturning ? (
+                              <Badge
+                                variant="secondary"
+                                className="w-fit text-xs"
+                              >
+                                {t("common:status.returning")}
+                              </Badge>
+                            ) : (
+                              <Badge
+                                variant="outline"
+                                className="w-fit text-xs"
+                              >
+                                {t("common:status.one_way")}
+                              </Badge>
+                            )}
+                          </TableCell>
+                          <TableCell className="text-right">
+                            <span className="font-semibold line-through text-muted-foreground">
+                              {formatPrice(price)}
+                            </span>
+                          </TableCell>
+                          <TableCell>{currency}</TableCell>
+                          <TableCell className="text-right">
+                            <Badge
+                              variant="destructive"
+                              className="gap-1 text-xs"
+                            >
+                              <XCircle className="h-3 w-3" />
+                              {t("common:status.rejected")}
+                            </Badge>
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
+                  </TableBody>
+                </Table>
+              </div>
+            </CardContent>
+          )}
+        </Card>
+      )}
+
       {/* Containers Detail Modal */}
       <Dialog open={containersModalOpen} onOpenChange={setContainersModalOpen}>
         <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>{t("shipment:accepted.container_details")}</DialogTitle>
+            <DialogTitle>
+              {t("shipment:accepted.container_details")}
+            </DialogTitle>
             <DialogDescription>
               {selectedShipItem && (
                 <>
-                  {t("shipment:accepted.showing_containers", { count: selectedContainers.length })}
+                  {t("shipment:accepted.showing_containers", {
+                    count: selectedContainers.length,
+                  })}
                 </>
               )}
             </DialogDescription>
@@ -361,11 +504,15 @@ export function AcceptedShipItemsTable({
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead>{t("shipment:priced.container_number")}</TableHead>
+                        <TableHead>
+                          {t("shipment:priced.container_number")}
+                        </TableHead>
                         <TableHead>{t("common:labels.size")}</TableHead>
                         <TableHead>{t("common:labels.type")}</TableHead>
                         <TableHead>{t("common:labels.weight")}</TableHead>
-                        <TableHead>{t("shipment:priced.return_status")}</TableHead>
+                        <TableHead>
+                          {t("shipment:priced.return_status")}
+                        </TableHead>
                         <TableHead>{t("common:labels.status")}</TableHead>
                         <TableHead>{t("common:labels.documents")}</TableHead>
                       </TableRow>
@@ -380,20 +527,22 @@ export function AcceptedShipItemsTable({
                             {container.container_size === "twenty_feet"
                               ? "20ft"
                               : container.container_size === "forty_feet"
-                                ? "40ft"
-                                : container.container_size || "-"}
+                              ? "40ft"
+                              : container.container_size || "-"}
                           </TableCell>
                           <TableCell>
                             {container.container_type
                               ? container.container_type
-                                .charAt(0)
-                                .toUpperCase() +
-                              container.container_type.slice(1)
+                                  .charAt(0)
+                                  .toUpperCase() +
+                                container.container_type.slice(1)
                               : "-"}
                           </TableCell>
                           <TableCell>
                             {container.gross_weight
-                              ? `${container.gross_weight} ${container.gross_weight_unit || "kg"}`
+                              ? `${container.gross_weight} ${
+                                  container.gross_weight_unit || "kg"
+                                }`
                               : "-"}
                           </TableCell>
                           <TableCell>
@@ -415,9 +564,14 @@ export function AcceptedShipItemsTable({
                           </TableCell>
                           <TableCell>
                             {(() => {
-                              console.log(`[AcceptedShipItemsTable] Rendering row for container: ${container.id} (shipItem: ${selectedShipItem.id})`);
+                              console.log(
+                                `[AcceptedShipItemsTable] Rendering row for container: ${container.id} (shipItem: ${selectedShipItem.id})`,
+                              );
                               return (
-                                <Badge variant="outline" className="w-fit text-xs">
+                                <Badge
+                                  variant="outline"
+                                  className="w-fit text-xs"
+                                >
                                   {container.status || t("common:na")}
                                 </Badge>
                               );

@@ -67,7 +67,8 @@ export function ShipmentsView() {
   );
 
   // Fetch accepted ship items for proof of payment section
-  const { data: acceptedShipItems = [], isLoading: acceptedItemsLoading } = useAcceptedShipItems(activeShipmentId);
+  const { data: acceptedShipItems = [], isLoading: acceptedItemsLoading } =
+    useAcceptedShipItems(activeShipmentId);
 
   // Get priced shipments count
   const pricedShipmentsCount = useMemo(
@@ -139,8 +140,12 @@ export function ShipmentsView() {
   // Mutations
   const { mutate: assignContainers } = useAssignContainers();
   const { mutate: removeContainer } = useRemoveContainer();
-  const { mutate: requestPrice, isPending: isRequestingPrice, error: priceRequestError, reset: resetPriceRequestError } =
-    useRequestPrice();
+  const {
+    mutate: requestPrice,
+    isPending: isRequestingPrice,
+    error: priceRequestError,
+    reset: resetPriceRequestError,
+  } = useRequestPrice();
 
   // Get active shipment status
   const activeShipment = allShipments.find((s) => s.id === activeShipmentId);
@@ -180,7 +185,6 @@ export function ShipmentsView() {
   const handleSelectShipment = (shipmentId: number) => {
     setActiveShipmentId(shipmentId);
   };
-
 
   const handleRequestPrice = (shipmentId: number) => {
     resetPriceRequestError();
@@ -270,10 +274,11 @@ export function ShipmentsView() {
                 className={`
                     relative min-w-0 rounded-lg border p-2 text-center transition-colors
                     focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2
-                    ${isActive
-                    ? "border-primary bg-primary/10 shadow-sm"
-                    : "border-border bg-card hover:bg-muted/30 active:bg-muted/50"
-                  }
+                    ${
+                      isActive
+                        ? "border-primary bg-primary/10 shadow-sm"
+                        : "border-border bg-card hover:bg-muted/30 active:bg-muted/50"
+                    }
                   `}
               >
                 {showNotification && (
@@ -317,12 +322,13 @@ export function ShipmentsView() {
                         <div className="flex items-center gap-2 flex-wrap">
                           <div className="flex flex-col gap-1">
                             <span className="text-[10px] font-mono font-medium text-primary">
-                              {shipment.tracking_number ?? t("shipment:no_tracking_number")}
+                              {shipment.tracking_number ??
+                                t("shipment:no_tracking_number")}
                             </span>
                             <span className="text-xs font-mono font-medium text-muted-foreground">
                               {t("shipment:bol_number")}
-                              {shipment.shipment_details?.bill_of_lading_number ??
-                                shipment.id}
+                              {shipment.shipment_details
+                                ?.bill_of_lading_number ?? shipment.id}
                             </span>
                           </div>
                           <Badge
@@ -387,7 +393,9 @@ export function ShipmentsView() {
             className="sm:w-auto w-full"
           >
             {!showCreateForm && <Plus className="h-4 w-4 mr-2" />}
-            {showCreateForm ? t("common:buttons.cancel") : t("shipment:create_shipment")}
+            {showCreateForm
+              ? t("common:buttons.cancel")
+              : t("shipment:create_shipment")}
           </Button>
         </div>
 
@@ -404,15 +412,20 @@ export function ShipmentsView() {
       </div>
 
       {/* Main Content Area - Shipments Sidebar + Tabs */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:h-[calc(100vh-220px)]">
         {/* Shipments Sidebar - Takes 1/4 width on desktop, full width on mobile */}
-        <div className="lg:col-span-1">
+        <div className="lg:col-span-1 lg:overflow-y-auto">
           <Card className="border shadow-sm h-full">
             <CardContent className="p-0">
               <div className="p-4 border-b">
-                <h2 className="text-lg font-semibold">{t("shipment:active_shipments")}</h2>
+                <h2 className="text-lg font-semibold">
+                  {t("shipment:active_shipments")}
+                </h2>
                 <p className="text-sm text-muted-foreground mt-1">
-                  {t("shipment:shipment_count", { count: paginatedShipments.length, status: activeTab })}
+                  {t("shipment:shipment_count", {
+                    count: paginatedShipments.length,
+                    status: activeTab,
+                  })}
                 </p>
               </div>
               <ShipmentSidebar
@@ -429,7 +442,7 @@ export function ShipmentsView() {
         </div>
 
         {/* Right side: Tabs + Content Area - Takes 3/4 width on desktop, full width on mobile */}
-        <div className="lg:col-span-3">
+        <div className="lg:col-span-3 lg:overflow-y-auto">
           <div className="bg-card rounded-xl border p-1 shadow-sm">
             <Tabs
               defaultValue="created"
@@ -437,13 +450,17 @@ export function ShipmentsView() {
               className="w-full"
             >
               <div className="px-2 sm:px-4 py-3">
-                <h2 className="text-lg font-semibold mb-3">{t("shipment:shipment_status")}</h2>
+                <h2 className="text-lg font-semibold mb-3">
+                  {t("shipment:shipment_status")}
+                </h2>
                 <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4 h-auto p-1 gap-1 bg-muted/30 border">
                   <TabsTrigger
                     value="created"
                     className="flex items-center justify-center gap-2 py-2.5 px-3 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:border data-[state=active]:border-border rounded-md transition-all duration-200"
                   >
-                    <span className="font-medium text-sm">{t("shipment:tabs.created")}</span>
+                    <span className="font-medium text-sm">
+                      {t("shipment:tabs.created")}
+                    </span>
                     <Badge
                       variant="secondary"
                       className="ml-1 h-6 min-w-6 justify-center px-1.5 font-medium"
@@ -458,7 +475,9 @@ export function ShipmentsView() {
                     value="price_requested"
                     className="flex items-center justify-center gap-2 py-2.5 px-3 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:border data-[state=active]:border-border rounded-md transition-all duration-200"
                   >
-                    <span className="font-medium text-sm">{t("shipment:tabs.price_requested")}</span>
+                    <span className="font-medium text-sm">
+                      {t("shipment:tabs.price_requested")}
+                    </span>
                     <Badge
                       variant="secondary"
                       className="ml-1 h-6 min-w-6 justify-center px-1.5 font-medium"
@@ -474,14 +493,16 @@ export function ShipmentsView() {
                     value="priced"
                     className="flex items-center justify-center gap-2 py-2.5 px-3 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:border data-[state=active]:border-border rounded-md transition-all duration-200 relative"
                   >
-                    <span className="font-medium text-sm">{t("shipment:tabs.priced")}</span>
+                    <span className="font-medium text-sm">
+                      {t("shipment:tabs.priced")}
+                    </span>
                     <div className="relative ml-1">
                       <Badge
                         variant="secondary"
                         className={cn(
                           "h-6 min-w-6 justify-center px-1.5 font-medium",
                           pricedShipmentsCount > 0 &&
-                          "bg-red-50 text-red-600 border border-red-200",
+                            "bg-red-50 text-red-600 border border-red-200",
                         )}
                       >
                         {pricedShipmentsCount}
@@ -495,7 +516,9 @@ export function ShipmentsView() {
                     value="accepted_by_shipper"
                     className="flex items-center justify-center gap-2 py-2.5 px-3 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:border data-[state=active]:border-border rounded-md transition-all duration-200"
                   >
-                    <span className="font-medium text-sm">{t("shipment:tabs.accepted")}</span>
+                    <span className="font-medium text-sm">
+                      {t("shipment:tabs.accepted")}
+                    </span>
                     <Badge
                       variant="secondary"
                       className="ml-1 h-6 min-w-6 justify-center px-1.5 font-medium"
@@ -534,19 +557,19 @@ export function ShipmentsView() {
                             {activeTab === "created"
                               ? t("shipment:empty.no_created")
                               : activeTab === "price_requested"
-                                ? t("shipment:empty.no_price_requests")
-                                : activeTab === "priced"
-                                  ? t("shipment:empty.no_quotes")
-                                  : t("shipment:empty.no_accepted")}
+                              ? t("shipment:empty.no_price_requests")
+                              : activeTab === "priced"
+                              ? t("shipment:empty.no_quotes")
+                              : t("shipment:empty.no_accepted")}
                           </h3>
                           <p className="text-muted-foreground max-w-sm text-sm sm:text-base mb-6">
                             {activeTab === "created"
                               ? t("shipment:empty.created_hint")
                               : activeTab === "price_requested"
-                                ? t("shipment:empty.price_requested_hint")
-                                : activeTab === "priced"
-                                  ? t("shipment:empty.priced_hint")
-                                  : t("shipment:empty.accepted_hint")}
+                              ? t("shipment:empty.price_requested_hint")
+                              : activeTab === "priced"
+                              ? t("shipment:empty.priced_hint")
+                              : t("shipment:empty.accepted_hint")}
                           </p>
                           {activeTab === "created" && (
                             <Button
@@ -584,7 +607,7 @@ export function ShipmentsView() {
                           shipItems={acceptedShipItems}
                         />
                       )}
-                      
+
                       <Card className="border shadow-sm overflow-hidden">
                         <CardContent className="p-0">
                           <AcceptedShipItemsTable

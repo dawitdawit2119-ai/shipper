@@ -499,6 +499,26 @@ export const shipmentApi = {
     );
   },
 
+  // Get rejected ship items for a specific shipment
+  async getRejectedShipItems(params?: {
+    page?: number;
+    per_page?: number;
+    ship_id?: number;
+  }): Promise<ShipItemsListResponse> {
+    const searchParams = new URLSearchParams();
+    if (params?.page) searchParams.append("page", params.page.toString());
+    if (params?.per_page)
+      searchParams.append("per_page", params.per_page.toString());
+    if (params?.ship_id)
+      searchParams.append("ship_id", params.ship_id.toString());
+
+    const query = searchParams.toString();
+    const endpoint = query
+      ? `/ship-item/rejected-items-for-shipper?${query}`
+      : "/ship-item/rejected-items-for-shipper";
+    return apiRequest<ShipItemsListResponse>(endpoint);
+  },
+
   // Get single ship item by ID for shipper (with full container details)
   async getShipItemByIdForShipper(shipItemId: number): Promise<ShipItem> {
     return apiRequest<ShipItem>(`/ship-item/${shipItemId}/shipper`);

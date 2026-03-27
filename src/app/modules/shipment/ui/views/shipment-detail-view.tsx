@@ -44,6 +44,7 @@ import {
   ArrowRight,
   Plus,
   AlertTriangle,
+  XCircle,
 } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useShipment } from "@/app/modules/shipment/server/hooks/use-shipment";
@@ -60,6 +61,9 @@ import { useGetPrice } from "@/app/modules/shipment/server/hooks/use-get-price";
 import { useRequestPrice } from "@/app/modules/shipment/server/hooks/use-request-price";
 import { useShipperShipItems } from "@/app/modules/shipment/server/hooks/use-transporter-shipments";
 import { useAcceptShip } from "@/app/modules/shipment/server/hooks/use-accept-ship";
+import { useAcceptedShipItems } from "@/app/modules/shipment/server/hooks/use-accepted-ship-items";
+import { useRejectedShipItems } from "@/app/modules/shipment/server/hooks/use-rejected-ship-items";
+import { ProofOfPaymentSection } from "../components/proof-of-payment-section";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -166,6 +170,21 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
   const { mutate: acceptShip, isPending: isAccepting } = useAcceptShip();
 
   const transporterGroups: ShipperShipItemsItem[] = shipItemsData?.items ?? [];
+
+  // Accepted & rejected items for mobile
+  const { data: acceptedShipItems = [] } = useAcceptedShipItems(
+    shipment?.status === "accepted_by_shipper" ? shipmentId : null,
+  );
+  const { data: rejectedData } = useRejectedShipItems({
+    page: 1,
+    per_page: 100,
+    ship_id:
+      shipment?.status === "priced" ||
+      shipment?.status === "accepted_by_shipper"
+        ? shipmentId
+        : undefined,
+  });
+  const rejectedItems = rejectedData?.items ?? [];
 
   const handleToggleTransporter = (transporterId: number) => {
     setSelectedTransporterIds((prev) => {
@@ -632,16 +651,116 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
           </Card>
         )}
 
+        {/* Proof of Payment — only for accepted shipments */}
+        {shipment.status === "accepted_by_shipper" && (
+          <ProofOfPaymentSection
+            activeShipmentId={shipmentId}
+            shipItems={acceptedShipItems}
+          />
+        )}
+
+        {/* Rejected Quotes — for priced and accepted shipments */}
+        {rejectedItems.length > 0 && (
+          <Card>
+            <CardHeader className="pb-3">
+              <div className="flex items-center justify-between gap-2">
+                <CardTitle className="flex items-center gap-2 text-base font-semibold">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-destructive/10">
+                    <XCircle className="h-4 w-4 text-destructive" />
+                  </div>
+                  {t("shipment:rejected.title")}
+                  <span className="text-sm font-normal text-muted-foreground">
+                    ({rejectedItems.length})
+                  </span>
+                </CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-2 px-4 pt-0">
+              {rejectedItems.map((item: ShipItem) => {
+                const containers = Array.isArray(item.containers)
+                  ? item.containers
+                  : [];
+                const price = Number(item.computed_price) || 0;
+                const currency = item.currency || "ETB";
+
+                return (
+                  <div
+                    key={`rejected-${item.id}`}
+                    className="rounded-xl border bg-card p-4 shadow-sm transition-shadow hover:shadow"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                          {t("shipment:detail.container_name")}
+                        </p>
+                        <p className="font-semibold text-foreground truncate mt-0.5">
+                          {containers[0]?.container_number || "N/A"}
+                        </p>
+                      </div>
+                      <Badge
+                        variant="destructive"
+                        className="text-[10px] uppercase font-medium shrink-0"
+                      >
+                        {t("common:status.rejected")}
+                      </Badge>
+                    </div>
+                    <div className="grid grid-cols-2 gap-x-4 gap-y-2 mt-3 pt-3 border-t border-border">
+                      <div>
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                          {t("shipment:detail.size_type")}
+                        </p>
+                        <p className="text-sm text-foreground">
+                          {containers[0]
+                            ? `${containerSizeLabel(
+                                containers[0].container_size,
+                              )} / ${containerTypeLabel(
+                                containers[0].container_type,
+                              )}`
+                            : "—"}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                          {t("shipment:priced.total_price")}
+                        </p>
+                        <p className="text-sm font-semibold line-through text-muted-foreground">
+                          {price.toLocaleString(undefined, {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                          })}{" "}
+                          {currency}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </CardContent>
+          </Card>
+        )}
+
         {/* Containers — hidden for priced shipments (shown inside quotes) */}
         {shipment.status !== "priced" && (
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between gap-2">
                 <CardTitle className="flex items-center gap-2 text-base font-semibold">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                    <ContainerIcon className="h-4 w-4 text-primary" />
+                  <div
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
+                      shipment.status === "accepted_by_shipper"
+                        ? "bg-emerald-500/10"
+                        : "bg-primary/10"
+                    }`}
+                  >
+                    {shipment.status === "accepted_by_shipper" ? (
+                      <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                    ) : (
+                      <ContainerIcon className="h-4 w-4 text-primary" />
+                    )}
                   </div>
-                  {t("shipment:containers.title")}
+                  {shipment.status === "accepted_by_shipper"
+                    ? t("shipment:accepted.title")
+                    : t("shipment:containers.title")}
                   {assignedContainers.length > 0 && (
                     <span className="text-sm font-normal text-muted-foreground">
                       ({assignedContainers.length})
@@ -700,13 +819,21 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
                       <div className="flex items-center gap-2 shrink-0">
                         <Badge
                           variant={
-                            isContainerInTransit(c.status)
+                            shipment.status === "accepted_by_shipper"
+                              ? "default"
+                              : isContainerInTransit(c.status)
                               ? "secondary"
                               : "default"
                           }
-                          className="text-[10px] uppercase font-medium"
+                          className={`text-[10px] uppercase font-medium ${
+                            shipment.status === "accepted_by_shipper"
+                              ? "bg-emerald-500 text-white"
+                              : ""
+                          }`}
                         >
-                          {containerStatusLabel(c.status)}
+                          {shipment.status === "accepted_by_shipper"
+                            ? t("common:status.accepted")
+                            : containerStatusLabel(c.status)}
                         </Badge>
                         {shipment.status === "created" && (
                           <Button
@@ -1384,7 +1511,7 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
           }}
         />
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
           {/* Main Details - Takes 2/3 width */}
           <div className="lg:col-span-2 space-y-6">
             {/* Route Information */}
@@ -1570,7 +1697,7 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
           </div>
 
           {/* Sidebar - Takes 1/3 width */}
-          <div className="space-y-6">
+          <div className="space-y-6 lg:sticky lg:top-4 lg:self-start">
             <Card>
               <CardHeader>
                 <CardTitle className="text-lg">
