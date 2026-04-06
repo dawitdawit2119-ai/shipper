@@ -14,6 +14,8 @@
     "priced": "Priced",
     "accepted": "Accepted",
     "rejected": "Rejected"
+    "accepted": "Accepted",
+    "rejected": "Rejected"
   },
   "empty": {
     "no_shipments_tab": "No shipments in this tab",
@@ -25,6 +27,9 @@
     "created_hint": "Get started by creating your first shipment using the form above.",
     "price_requested_hint": "Once you request pricing for a shipment, it will appear here.",
     "priced_hint": "Shipments awaiting transporter quotes will appear here once priced.",
+    "accepted_hint": "Your accepted shipments and their final quotes will be listed here.",
+    "no_rejected": "No rejected ship items",
+    "rejected_hint": "Ship items rejected by transporters or by you will appear here."
     "accepted_hint": "Your accepted shipments and their final quotes will be listed here.",
     "no_rejected": "No rejected ship items",
     "rejected_hint": "Ship items rejected by transporters or by you will appear here."
@@ -250,6 +255,15 @@
   "rejected": {
     "title": "Rejected Quotes",
     "subtitle": "{{count}} quote(s) were not accepted"
+  },
+  "rejected_tab": {
+    "title": "Rejected Ship Items",
+    "subtitle": "All rejected transporter quotes across your shipments",
+    "error_loading": "Error loading rejected ship items:",
+    "no_items": "No rejected ship items found.",
+    "items_count": "{{count}} rejected ship item(s)",
+    "shipment": "Shipment",
+    "transporter": "Transporter"
   },
   "rejected_tab": {
     "title": "Rejected Ship Items",
