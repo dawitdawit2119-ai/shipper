@@ -21,10 +21,8 @@ import { Package, Plus, Truck, Calendar, ChevronRight } from "lucide-react";
 import { PricedShipItemsTable } from "@/app/modules/shipment/ui/components/priced-ship-items-table";
 import { AcceptedShipItemsTable } from "@/app/modules/shipment/ui/components/accepted-ship-items-table";
 import { RejectedShipItemsTable } from "@/app/modules/shipment/ui/components/rejected-ship-items-table";
-import { RejectedShipItemsTable } from "@/app/modules/shipment/ui/components/rejected-ship-items-table";
 import { ProofOfPaymentSection } from "@/app/modules/shipment/ui/components/proof-of-payment-section";
 import { useAcceptedShipItems } from "@/app/modules/shipment/server/hooks/use-accepted-ship-items";
-import { useRejectedShipItems } from "@/app/modules/shipment/server/hooks/use-rejected-ship-items";
 import { useRejectedShipItems } from "@/app/modules/shipment/server/hooks/use-rejected-ship-items";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -121,9 +119,7 @@ export function ShipmentsView() {
         (s) => s.status === "accepted_by_shipper",
       ).length,
       rejected: rejectedItemsCount,
-      rejected: rejectedItemsCount,
     }),
-    [allShipments, rejectedItemsCount],
     [allShipments, rejectedItemsCount],
   );
 
@@ -260,7 +256,6 @@ export function ShipmentsView() {
     priced: t("shipment:tabs.priced"),
     accepted_by_shipper: t("shipment:tabs.accepted"),
     rejected: t("shipment:tabs.rejected"),
-    rejected: t("shipment:tabs.rejected"),
   };
 
   if (isMobile) {
@@ -286,14 +281,12 @@ export function ShipmentsView() {
           onCancel={() => setShowCreateForm(false)}
         />
         <div className="grid grid-cols-5 gap-1.5">
-        <div className="grid grid-cols-5 gap-1.5">
           {(
             [
               "created",
               "price_requested",
               "priced",
               "accepted_by_shipper",
-              "rejected",
               "rejected",
             ] as const
           ).map((tab) => {
@@ -491,7 +484,6 @@ export function ShipmentsView() {
                   {t("shipment:shipment_status")}
                 </h2>
                 <TabsList className="grid w-full grid-cols-3 lg:grid-cols-5 h-auto p-1 gap-1 bg-muted/30 border">
-                <TabsList className="grid w-full grid-cols-3 lg:grid-cols-5 h-auto p-1 gap-1 bg-muted/30 border">
                   <TabsTrigger
                     value="created"
                     className="flex items-center justify-center gap-2 py-2.5 px-3 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:border data-[state=active]:border-border rounded-md transition-all duration-200"
@@ -586,31 +578,11 @@ export function ShipmentsView() {
                       {rejectedItemsCount}
                     </Badge>
                   </TabsTrigger>
-                  <TabsTrigger
-                    value="rejected"
-                    className="flex items-center justify-center gap-2 py-2.5 px-3 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:border data-[state=active]:border-border rounded-md transition-all duration-200"
-                  >
-                    <span className="font-medium text-sm">
-                      {t("shipment:tabs.rejected")}
-                    </span>
-                    <Badge
-                      variant="secondary"
-                      className={cn(
-                        "ml-1 h-6 min-w-6 justify-center px-1.5 font-medium",
-                        rejectedItemsCount > 0 &&
-                          "bg-red-50 text-red-600 border border-red-200",
-                      )}
-                    >
-                      {rejectedItemsCount}
-                    </Badge>
-                  </TabsTrigger>
                 </TabsList>
               </div>
 
               {/* Content Area Below Tabs */}
               <div className="mt-4 px-2 sm:px-4 pb-2">
-                {/* Shipment Documents Card - Only show when there's an active shipment and not on rejected tab */}
-                {activeShipmentId && activeTab !== "rejected" && (
                 {/* Shipment Documents Card - Only show when there's an active shipment and not on rejected tab */}
                 {activeShipmentId && activeTab !== "rejected" && (
                   <Card className="mb-4 border shadow-sm">

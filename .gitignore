@@ -47,4 +47,4 @@ config.bat
 *.keystore
 *.jks
 keystore.properties
-.env.example
+.env.local
