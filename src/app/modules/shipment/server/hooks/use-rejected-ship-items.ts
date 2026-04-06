@@ -22,7 +22,6 @@ export function useRejectedShipItems(params?: {
   return useQuery<RejectedShipItemsResponse>({
     queryKey: ["rejected-ship-items", params],
     queryFn: () => shipmentApi.getRejectedShipItems(params),
-    enabled: !!params?.ship_id,
     staleTime: 30000,
     refetchOnWindowFocus: false,
   });

@@ -20,8 +20,10 @@ import { Badge } from "@/components/ui/badge";
 import { Package, Plus, Truck, Calendar, ChevronRight } from "lucide-react";
 import { PricedShipItemsTable } from "@/app/modules/shipment/ui/components/priced-ship-items-table";
 import { AcceptedShipItemsTable } from "@/app/modules/shipment/ui/components/accepted-ship-items-table";
+import { RejectedShipItemsTable } from "@/app/modules/shipment/ui/components/rejected-ship-items-table";
 import { ProofOfPaymentSection } from "@/app/modules/shipment/ui/components/proof-of-payment-section";
 import { useAcceptedShipItems } from "@/app/modules/shipment/server/hooks/use-accepted-ship-items";
+import { useRejectedShipItems } from "@/app/modules/shipment/server/hooks/use-rejected-ship-items";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
@@ -70,6 +72,13 @@ export function ShipmentsView() {
   const { data: acceptedShipItems = [], isLoading: acceptedItemsLoading } =
     useAcceptedShipItems(activeShipmentId);
 
+  // Fetch rejected ship items count for the tab badge
+  const { data: rejectedShipItemsData } = useRejectedShipItems({
+    page: 1,
+    per_page: 1,
+  });
+  const rejectedItemsCount = rejectedShipItemsData?.total ?? 0;
+
   // Get priced shipments count
   const pricedShipmentsCount = useMemo(
     () => allShipments.filter((s) => s.status === "priced").length,
@@ -93,8 +102,9 @@ export function ShipmentsView() {
       accepted_by_shipper: allShipments.filter(
         (s) => s.status === "accepted_by_shipper",
       ).length,
+      rejected: rejectedItemsCount,
     }),
-    [allShipments],
+    [allShipments, rejectedItemsCount],
   );
 
   // Auto-select first shipment when filtered list changes
@@ -229,6 +239,7 @@ export function ShipmentsView() {
     price_requested: t("shipment:tabs.price_requested"),
     priced: t("shipment:tabs.priced"),
     accepted_by_shipper: t("shipment:tabs.accepted"),
+    rejected: t("shipment:tabs.rejected"),
   };
 
   if (isMobile) {
@@ -253,13 +264,14 @@ export function ShipmentsView() {
           onSuccess={handleShipmentCreated}
           onCancel={() => setShowCreateForm(false)}
         />
-        <div className="grid grid-cols-4 gap-1.5">
+        <div className="grid grid-cols-5 gap-1.5">
           {(
             [
               "created",
               "price_requested",
               "priced",
               "accepted_by_shipper",
+              "rejected",
             ] as const
           ).map((tab) => {
             const isActive = activeTab === tab;
@@ -298,7 +310,9 @@ export function ShipmentsView() {
           })}
         </div>
         <div className="space-y-2">
-          {filteredShipments.length === 0 ? (
+          {activeTab === "rejected" ? (
+            <RejectedShipItemsTable />
+          ) : filteredShipments.length === 0 ? (
             <div className="rounded-xl border border-dashed border-muted-foreground/30 bg-muted/20 py-12 px-4 text-center">
               <Truck className="mx-auto h-12 w-12 text-muted-foreground/50 mb-3" />
               <p className="text-sm font-medium text-foreground mb-1">
@@ -453,7 +467,7 @@ export function ShipmentsView() {
                 <h2 className="text-lg font-semibold mb-3">
                   {t("shipment:shipment_status")}
                 </h2>
-                <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4 h-auto p-1 gap-1 bg-muted/30 border">
+                <TabsList className="grid w-full grid-cols-3 lg:grid-cols-5 h-auto p-1 gap-1 bg-muted/30 border">
                   <TabsTrigger
                     value="created"
                     className="flex items-center justify-center gap-2 py-2.5 px-3 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:border data-[state=active]:border-border rounded-md transition-all duration-200"
@@ -530,13 +544,31 @@ export function ShipmentsView() {
                       }
                     </Badge>
                   </TabsTrigger>
+                  <TabsTrigger
+                    value="rejected"
+                    className="flex items-center justify-center gap-2 py-2.5 px-3 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:border data-[state=active]:border-border rounded-md transition-all duration-200"
+                  >
+                    <span className="font-medium text-sm">
+                      {t("shipment:tabs.rejected")}
+                    </span>
+                    <Badge
+                      variant="secondary"
+                      className={cn(
+                        "ml-1 h-6 min-w-6 justify-center px-1.5 font-medium",
+                        rejectedItemsCount > 0 &&
+                          "bg-red-50 text-red-600 border border-red-200",
+                      )}
+                    >
+                      {rejectedItemsCount}
+                    </Badge>
+                  </TabsTrigger>
                 </TabsList>
               </div>
 
               {/* Content Area Below Tabs */}
               <div className="mt-4 px-2 sm:px-4 pb-2">
-                {/* Shipment Documents Card - Only show when there's an active shipment */}
-                {activeShipmentId && (
+                {/* Shipment Documents Card - Only show when there's an active shipment and not on rejected tab */}
+                {activeShipmentId && activeTab !== "rejected" && (
                   <Card className="mb-4 border shadow-sm">
                     <CardContent className="p-4 sm:p-6">
                       <ShipmentDocumentsCard shipId={activeShipmentId} />
@@ -546,7 +578,13 @@ export function ShipmentsView() {
 
                 {/* Main Content */}
                 <div className="w-full">
-                  {paginatedShipments.length === 0 ? (
+                  {activeTab === "rejected" ? (
+                    <Card className="border shadow-sm overflow-hidden">
+                      <CardContent className="p-0">
+                        <RejectedShipItemsTable />
+                      </CardContent>
+                    </Card>
+                  ) : paginatedShipments.length === 0 ? (
                     <Card className="border shadow-sm h-full">
                       <CardContent className="p-8 sm:p-12">
                         <div className="flex flex-col items-center justify-center text-center">
