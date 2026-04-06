@@ -49,35 +49,51 @@ export function ShipmentsView() {
   const SIDEBAR_PER_PAGE = 10;
 
   // Fetch data with server-side pagination and status filtering
+  // For the rejected tab, show all shipments since "rejected" isn't a shipment status
   const { data: shipmentsResponse, isLoading: shipmentsLoading } = useShipments(
-    { page: sidebarPage, per_page: SIDEBAR_PER_PAGE, status: activeTab },
+    {
+      page: sidebarPage,
+      per_page: SIDEBAR_PER_PAGE,
+      ...(activeTab !== "rejected" && { status: activeTab }),
+    },
   );
 
   // Also fetch all shipments (without status filter) for tab counts
   const { data: allShipmentsResponse } = useShipments();
 
-  const paginatedShipments = useMemo(
-    () => shipmentsResponse?.items || [],
-    [shipmentsResponse?.items],
-  );
+  // Fetch accepted ship items for proof of payment section
+  const { data: acceptedShipItems = [], isLoading: acceptedItemsLoading } =
+    useAcceptedShipItems(activeShipmentId);
 
-  const sidebarTotalPages = shipmentsResponse?.pages || 1;
+  // Fetch rejected ship items for tab badge count and sidebar filtering
+  const { data: rejectedShipItemsData } = useRejectedShipItems({
+    page: 1,
+    per_page: 100,
+  });
+  const rejectedItemsCount = rejectedShipItemsData?.total ?? 0;
+
+  const rejectedShipIds = useMemo(() => {
+    const ids = new Set<number>();
+    rejectedShipItemsData?.items?.forEach((item) => ids.add(item.ship_id));
+    return ids;
+  }, [rejectedShipItemsData?.items]);
+
+  const paginatedShipments = useMemo(() => {
+    const items = shipmentsResponse?.items || [];
+    if (activeTab === "rejected") {
+      return items.filter((s) => rejectedShipIds.has(s.id));
+    }
+    return items;
+  }, [shipmentsResponse?.items, activeTab, rejectedShipIds]);
+
+  const sidebarTotalPages = activeTab === "rejected"
+    ? Math.max(1, Math.ceil(rejectedShipIds.size / SIDEBAR_PER_PAGE))
+    : shipmentsResponse?.pages || 1;
 
   const allShipments = useMemo(
     () => allShipmentsResponse?.items || [],
     [allShipmentsResponse?.items],
   );
-
-  // Fetch accepted ship items for proof of payment section
-  const { data: acceptedShipItems = [], isLoading: acceptedItemsLoading } =
-    useAcceptedShipItems(activeShipmentId);
-
-  // Fetch rejected ship items count for the tab badge
-  const { data: rejectedShipItemsData } = useRejectedShipItems({
-    page: 1,
-    per_page: 1,
-  });
-  const rejectedItemsCount = rejectedShipItemsData?.total ?? 0;
 
   // Get priced shipments count
   const pricedShipmentsCount = useMemo(
@@ -311,7 +327,7 @@ export function ShipmentsView() {
         </div>
         <div className="space-y-2">
           {activeTab === "rejected" ? (
-            <RejectedShipItemsTable />
+            <RejectedShipItemsTable activeShipmentId={activeShipmentId} />
           ) : filteredShipments.length === 0 ? (
             <div className="rounded-xl border border-dashed border-muted-foreground/30 bg-muted/20 py-12 px-4 text-center">
               <Truck className="mx-auto h-12 w-12 text-muted-foreground/50 mb-3" />
@@ -581,7 +597,7 @@ export function ShipmentsView() {
                   {activeTab === "rejected" ? (
                     <Card className="border shadow-sm overflow-hidden">
                       <CardContent className="p-0">
-                        <RejectedShipItemsTable />
+                        <RejectedShipItemsTable activeShipmentId={activeShipmentId} />
                       </CardContent>
                     </Card>
                   ) : paginatedShipments.length === 0 ? (

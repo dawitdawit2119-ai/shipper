@@ -93,23 +93,24 @@ export function ShipmentSidebar({
                       <div className="space-y-2">
                         {/* Header */}
                         <div className="flex items-start justify-between gap-2">
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2">
+                          <div className="flex-1 min-w-0 overflow-hidden">
+                            <div className="flex items-center gap-2 flex-wrap">
                               <Badge
                                 variant={getStatusColor(
                                   shipment.status ?? "created",
                                 )}
-                                className={
+                                className={cn(
+                                  "shrink-0",
                                   shipment.status === "priced"
                                     ? "bg-red-50 text-red-600 border-red-200 hover:bg-red-100"
-                                    : ""
-                                }
+                                    : "",
+                                )}
                               >
                                 {shipment.status ?? "created"}
                               </Badge>
 
                               {containerCount > 0 && (
-                                <span className="text-xs text-muted-foreground">
+                                <span className="text-xs text-muted-foreground truncate">
                                   {containerCount} container
                                   {containerCount !== 1 ? "s" : ""}
                                 </span>

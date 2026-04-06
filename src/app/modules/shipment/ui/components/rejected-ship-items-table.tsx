@@ -60,13 +60,20 @@ const formatPrice = (value: number): string => {
   });
 };
 
-export function RejectedShipItemsTable() {
+interface RejectedShipItemsTableProps {
+  activeShipmentId?: number | null;
+}
+
+export function RejectedShipItemsTable({
+  activeShipmentId,
+}: RejectedShipItemsTableProps) {
   const { t } = useTranslation(["shipment", "common"]);
   const [page, setPage] = useState(1);
   const [perPage, setPerPage] = useState(20);
   const { data, isLoading, error } = useRejectedShipItems({
     page,
     per_page: perPage,
+    ...(activeShipmentId ? { ship_id: activeShipmentId } : {}),
   });
 
   const [containersModalOpen, setContainersModalOpen] = useState(false);
@@ -175,9 +182,6 @@ export function RejectedShipItemsTable() {
                 <TableRow>
                   <TableHead>{t("shipment:rejected_tab.shipment")}</TableHead>
                   <TableHead>
-                    {t("shipment:rejected_tab.transporter")}
-                  </TableHead>
-                  <TableHead>
                     {t("shipment:priced.num_containers")}
                   </TableHead>
                   <TableHead>{t("shipment:priced.return_status")}</TableHead>
@@ -198,21 +202,11 @@ export function RejectedShipItemsTable() {
                   const price = Number(item.computed_price) || 0;
                   const currency = item.currency || "ETB";
                   const hasReturning = hasReturningContainers(item);
-                  const transporterName =
-                    (item as Record<string, unknown>).transporter_name as
-                      | string
-                      | undefined;
-
                   return (
                     <TableRow key={`rejected-${item.id}`} className="opacity-75">
                       <TableCell>
                         <span className="text-sm font-mono text-muted-foreground">
                           #{item.ship_id}
-                        </span>
-                      </TableCell>
-                      <TableCell>
-                        <span className="text-sm font-medium">
-                          {transporterName || `#${item.transporter_id}`}
                         </span>
                       </TableCell>
                       <TableCell>
