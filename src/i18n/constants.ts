@@ -23,6 +23,11 @@ export const ALL_NAMESPACES = [
   "organization",
   "dashboard",
   "validation",
+  "onboarding",
+  "finance",
+  "operations",
+  "claims",
+  "settings",
 ] as const;
 
 export type Namespace = (typeof ALL_NAMESPACES)[number];

@@ -2,7 +2,20 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Package, Boxes, Upload } from "lucide-react";
+import {
+  LayoutDashboard,
+  Package,
+  Boxes,
+  Upload,
+  LayoutTemplate,
+  Receipt,
+  AlarmClock,
+  Landmark,
+  FolderArchive,
+  ShieldAlert,
+  Star,
+  Settings,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   Tooltip,
@@ -31,7 +44,15 @@ export function Sidebar({
       icon: Upload,
     },
     { name: t("navigation.my_shipments"), href: "/dashboard/shipments", icon: Package },
+    { name: t("navigation.templates"), href: "/dashboard/shipments/templates", icon: LayoutTemplate },
     { name: t("navigation.containers"), href: "/dashboard/containers", icon: Boxes },
+    { name: t("navigation.finance"), href: "/dashboard/finance", icon: Receipt },
+    { name: t("navigation.demurrage"), href: "/dashboard/operations/demurrage", icon: AlarmClock },
+    { name: t("navigation.customs"), href: "/dashboard/operations/customs", icon: Landmark },
+    { name: t("navigation.document_vault"), href: "/dashboard/operations/documents", icon: FolderArchive },
+    { name: t("navigation.claims"), href: "/dashboard/claims", icon: ShieldAlert },
+    { name: t("navigation.ratings"), href: "/dashboard/ratings", icon: Star },
+    { name: t("navigation.settings"), href: "/dashboard/settings", icon: Settings },
   ];
 
   return (

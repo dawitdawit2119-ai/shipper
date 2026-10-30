@@ -1,48 +1,15 @@
-import { getAuthToken } from "@/lib/auth-token";
-import i18n from "@/i18n";
+import { authFetch, toApiError } from "@/lib/api-client";
 import type { ShipItemDocument } from "../types/ship-item-document";
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-const API_PREFIX = "/api/v1";
 const API_PATH = "/ship-item";
 
-async function apiRequest<T>(
-  endpoint: string,
-  options: RequestInit = {},
-): Promise<T> {
-  const token = getAuthToken();
-  const headers: HeadersInit = {
-    "Accept-Language": i18n.language || "en",
-    ...(options.headers as Record<string, string>),
-  };
-
-  if (token) {
-    (headers as Record<string, string>)["Authorization"] = `Bearer ${token}`;
-  }
-
-  const url = `${BASE_URL.replace(
-    /\/api\/v1\/?$/,
-    "",
-  )}${API_PREFIX}${endpoint}`;
-  console.log(
-    `[shipItemDocumentsApi] Requesting: ${options.method || "GET"} ${url}`,
-  );
-  const response = await fetch(url, {
-    ...options,
-    headers,
-    credentials: "include",
-  });
-
-  if (!response.ok) {
-    const error = await response.json().catch(() => ({}));
-    console.error(`[shipItemDocumentsApi] Request failed for ${url}:`, error);
-    throw new Error(error?.detail || error?.error || "Request failed");
-  }
-
+/** Request through the shared authFetch (single-flight refresh); throws ApiError. */
+async function apiRequest<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
+  const response = await authFetch(endpoint, options);
+  if (!response.ok) throw await toApiError(response);
   if (response.status === 204) return {} as T;
-  const data = await response.json();
-  console.log(`[shipItemDocumentsApi] Response for ${url}:`, data);
-  return data;
+  const text = await response.text();
+  return (text ? JSON.parse(text) : {}) as T;
 }
 
 export const shipItemDocumentsApi = {

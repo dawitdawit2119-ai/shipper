@@ -21,5 +21,191 @@
   "price_requested_for": "ለጭነት #{{id}} ዋጋ ተጠይቋል",
   "review_quotes": "ከአጓጓዦች የቅርብ ጊዜ ዋጋዎችን ይገምግሙ።",
   "review_now": "አሁን ይገምግሙ >",
-  "view_all_priced": "ሁሉንም ዋጋ የተሰጣቸው ጭነቶች ይመልከቱ"
+  "view_all_priced": "ሁሉንም ዋጋ የተሰጣቸው ጭነቶች ይመልከቱ",
+  "optional": "አማራጭ",
+  "unavailable": "አሁን አይገኝም",
+  "no_data_period": "ለዚህ ጊዜ ምንም መረጃ የለም",
+  "partial_data": "አንዳንድ አሃዞች ሊጫኑ ስላልቻሉ 'አይገኝም' ተብለው ታይተዋል።",
+  "errors": {
+    "network": "ከአገልጋዩ ጋር መገናኘት አልተቻለም። ግንኙነትዎን ያረጋግጡ።",
+    "request_failed": "ጥያቄው አልተሳካም",
+    "load_failed": "ይህን መረጃ መጫን አልተቻለም"
+  },
+  "nav": {
+    "dashboard": "ዳሽቦርድ",
+    "claims": "አደጋዎች እና የካሳ ጥያቄዎች",
+    "ratings": "ደረጃ አሰጣጥ",
+    "settings": "የማሳወቂያ ቅንብሮች"
+  },
+  "period": {
+    "label": "ጊዜ",
+    "last_days": "ያለፉት {{count}} ቀናት",
+    "custom": "ብጁ",
+    "from": "ከ",
+    "to": "እስከ",
+    "apply": "ተግብር",
+    "showing": "{{from}} – {{to}}"
+  },
+  "units": {
+    "hours": "{{count}} ሰዓት",
+    "days": "{{count}} ቀን",
+    "days_hours": "{{days}} ቀን {{hours}} ሰዓት"
+  },
+  "status": {
+    "unknown": "ያልታወቀ",
+    "created": "ተፈጥሯል",
+    "price_requested": "ዋጋ ተጠይቋል",
+    "priced": "ዋጋ ተሰጥቷል",
+    "accepted_by_shipper": "ተቀባይነት አግኝቷል",
+    "rejected_by_shipper": "ውድቅ ተደርጓል",
+    "allocated": "ተመድቧል",
+    "ready_for_pickup": "ለመጫን ዝግጁ",
+    "in_transit": "በጉዞ ላይ",
+    "delivered": "ደርሷል",
+    "completed": "ተጠናቋል",
+    "started": "ተጀምሯል",
+    "picked_up": "ተጭኗል",
+    "cancelled": "ተሰርዟል",
+    "not_started": "አልተጀመረም",
+    "documents_submitted": "ሰነዶች ገብተዋል",
+    "under_assessment": "በግምገማ ላይ",
+    "duty_assessed": "ቀረጥ ተተምኗል",
+    "duty_paid": "ቀረጥ ተከፍሏል",
+    "inspection": "በፍተሻ ላይ",
+    "released": "ተለቋል",
+    "held": "ተይዟል"
+  },
+  "kpi": {
+    "shipments": "ጭነቶች",
+    "shipments_hint": "በጊዜው {{created}} ተፈጥረዋል · {{completed}} ተጠናቀዋል",
+    "in_transit": "በጉዞ ላይ",
+    "in_transit_hint": "አሁን መንገድ ላይ ያሉ ኮንቴነሮች",
+    "late": "የዘገዩ",
+    "late_hint": "{{count}} ከቀነ ገደቡ በኋላ ይደርሳሉ ተብሎ ይጠበቃል",
+    "on_time": "በሰዓቱ የደረሱ",
+    "on_time_hint": "ከ{{total}} ማድረሻዎች {{on_time}}",
+    "spend": "ወጪ",
+    "spend_hint": "{{count}} የተቀበሏቸው የመኪና ቡድኖች",
+    "invoices_due": "የሚከፈሉ ደረሰኞች",
+    "invoices_overdue": "{{count}} ጊዜያቸው ያለፈ ({{amount}})",
+    "invoices_outstanding": "{{count}} ያልተከፈሉ ደረሰኞች",
+    "demurrage": "የዲመሬጅ ስጋት",
+    "demurrage_hint": "{{accruing}} ክፍያ እየቆጠሩ · {{warning}} የነጻ ቀናት ሊያልቁ የተቃረቡ",
+    "customs": "ከጉምሩክ የተለቀቁ",
+    "customs_hint": "{{held}} የተያዙ · {{in_progress}} በሂደት ላይ"
+  },
+  "in_transit": {
+    "title": "በጉዞ ላይ",
+    "subtitle": "የዘገዩት መጀመሪያ፣ ቀጥሎ በሚደርሱበት ሰዓት",
+    "empty": "መንገድ ላይ ያለ ጭነት የለም",
+    "empty_hint": "በጉዞ ላይ ያሉ ኮንቴነሮች እዚህ ይታያሉ።",
+    "late": "ዘግይቷል",
+    "eta": "የሚደርስበት",
+    "due": "ቀነ ገደብ",
+    "remaining_km": "{{km}} ኪ.ሜ ቀርቷል",
+    "more": "+{{count}} ተጨማሪ"
+  },
+  "by_status": {
+    "title": "ጭነቶች በሁኔታ"
+  },
+  "delivery": {
+    "title": "የማድረስ አፈጻጸም",
+    "delivered": "የደረሱ",
+    "on_time": "በሰዓቱ",
+    "avg_late": "ሲዘገይ አማካይ መዘግየት"
+  },
+  "routes": {
+    "title": "በየመስመሩ አማካይ የጉዞ ጊዜ",
+    "subtitle": "ከመጫን እስከ ማድረስ",
+    "empty": "በዚህ ጊዜ በየትኛውም መስመር የደረሰ ጭነት የለም",
+    "delivered": "{{count}} ደርሰዋል",
+    "median": "መካከለኛ",
+    "on_time": "በሰዓቱ"
+  },
+  "money": {
+    "title": "ገንዘብ",
+    "freight": "የትራንስፖርት ክፍያ",
+    "returning_fees": "የኮንቴነር መመለሻ ክፍያ",
+    "total": "ጠቅላላ ወጪ",
+    "outstanding": "ያልተከፈለ",
+    "overdue": "ጊዜው ያለፈ",
+    "due_7_days": "በ7 ቀናት ውስጥ የሚከፈል",
+    "next_due": "ቀጣዩ የክፍያ ቀን",
+    "demurrage_to_date": "እስካሁን ያለ ዲመሬጅ",
+    "demurrage_projected": "እስከ {{date}} የሚገመት"
+  },
+  "customs": {
+    "title": "የጉምሩክ ሁኔታ"
+  },
+  "ratings": {
+    "title": "ደረጃ አሰጣጥ",
+    "subtitle": "ጭነትዎን ያደረሱ አጓጓዦችን ደረጃ ይስጡ፤ ሌሎች እርስዎን እንዴት እንደገመገሙ ይመልከቱ።",
+    "my_summary": "የእኔ ድርጅት",
+    "summary_title": "የደረጃ ማጠቃለያ",
+    "summary_unavailable": "የድርጅትዎ ማጠቃለያ አሁን አይገኝም።",
+    "tab_pending": "ደረጃ የሚጠብቁ",
+    "tab_given": "የሰጠሁት",
+    "tab_received": "የተቀበልኩት",
+    "pending_empty": "ደረጃ የሚጠብቅ የለም",
+    "pending_empty_hint": "የደረሱና ገና ደረጃ ያልሰጧቸው መኪናዎች እዚህ ይታያሉ።",
+    "given_empty": "እስካሁን ለማንም ደረጃ አልሰጡም",
+    "received_empty": "እስካሁን የተቀበሉት ደረጃ የለም",
+    "transporter_n": "አጓጓዥ #{{id}}",
+    "item_n": "የመኪና ቡድን #{{id}}",
+    "shipment": "ጭነት #{{id}}",
+    "given_line": "ድርጅት #{{org}} · የመኪና ቡድን #{{item}}",
+    "received_line": "ከ{{role}} · የመኪና ቡድን #{{item}}",
+    "role": {
+      "shipper": "ላኪ",
+      "transporter": "አጓጓዥ"
+    },
+    "rate_button": "አጓጓዡን ደረጃ ይስጡ",
+    "dialog_title": "አጓጓዡን ደረጃ ይስጡ",
+    "dialog_title_named": "ለ{{name}} ደረጃ ይስጡ",
+    "dialog_subtitle": "የመኪና ቡድን #{{item}}",
+    "dialog_subtitle_tracking": "{{tracking}} · የመኪና ቡድን #{{item}}",
+    "your_rating": "የእርስዎ ደረጃ",
+    "stars_label": "ኮከቦች",
+    "star_n": "{{count}} ኮከብ",
+    "stars_required": "ከ1 እስከ 5 ኮከብ ይምረጡ",
+    "star_label": {
+      "1": "በጣም ደካማ",
+      "2": "ደካማ",
+      "3": "መካከለኛ",
+      "4": "ጥሩ",
+      "5": "እጅግ በጣም ጥሩ"
+    },
+    "tags_label": "ምን ጎልቶ ታየ?",
+    "tags_hint": "አማራጭ፤ የሚመለከቱትን ይምረጡ",
+    "comment": "አስተያየት",
+    "comment_placeholder": "አጓጓዡ ወይም ሌሎች ላኪዎች ማወቅ ያለባቸው ነገር",
+    "submit": "ደረጃ ላክ",
+    "saved": "እናመሰግናለን፣ ደረጃዎ ተቀምጧል",
+    "already_rated": "ይህን ማድረሻ አስቀድመው ደረጃ ሰጥተዋል",
+    "not_delivered": "ደረጃ መስጠት የሚቻለው ጭነቱ ከደረሰ በኋላ ብቻ ነው",
+    "count": "{{count}} ደረጃዎች",
+    "verified": "የተረጋገጠ",
+    "not_verified": "ያልተረጋገጠ",
+    "missing_docs": "የሚጎድሉ፦ {{docs}}",
+    "docs": {
+      "trade_licence": "የንግድ ፈቃድ",
+      "authorised_contact_person_company_id": "የተወካይ መታወቂያ"
+    },
+    "tags": {
+      "on_time": "በሰዓቱ",
+      "late": "ዘግይቷል",
+      "damage": "ጭነቱ ተጎድቷል",
+      "no_damage": "ምንም ጉዳት የለም",
+      "communication": "ጥሩ ግንኙነት",
+      "poor_communication": "ደካማ ግንኙነት",
+      "professional_driver": "ብቁ ሹፌር",
+      "documents_complete": "ሰነዶች ሙሉ ናቸው",
+      "good_condition_truck": "መኪናው በጥሩ ሁኔታ ላይ",
+      "cargo_ready": "ጭነቱ ዝግጁ ነበር",
+      "loading_delay": "የመጫን መዘግየት",
+      "clear_instructions": "ግልጽ መመሪያ",
+      "fast_payment": "ፈጣን ክፍያ",
+      "documents_ready": "ሰነዶች ዝግጁ ነበሩ"
+    }
+  }
 }

@@ -3,7 +3,15 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { OctagonAlert, Loader2, Mail, Lock, Eye, EyeOff } from "lucide-react";
+import {
+  OctagonAlert,
+  Loader2,
+  Mail,
+  Lock,
+  Eye,
+  EyeOff,
+  MailWarning,
+} from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -27,26 +35,28 @@ import {
   DialogFooter,
   DialogClose,
 } from "@/components/ui/dialog";
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/components/providers/AuthProvider";
 import CaptchaComponent from "@/components/captcha/CaptchaComponent";
 import { useTranslation } from "react-i18next";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { createSignInSchema } from "@/lib/zod/auth.schema";
+import { ApiError, EMAIL_NOT_VERIFIED } from "@/lib/api-client";
+import {
+  getApiErrorMessage,
+  isCaptchaError,
+} from "@/app/modules/auth/lib/auth-errors";
 
-const formSchema = z.object({
-  email: z.string().email("Please enter a valid business email"),
-  password: z
-    .string()
-    .min(6, { message: "Password must be at least 6 characters" }),
-});
+type SignInValues = z.infer<ReturnType<typeof createSignInSchema>>;
 
 export const SignInView = () => {
   const router = useRouter();
-  const { login, isAuthenticated, isLoading } = useAuth();
+  const { login, isAuthenticated, isLoading, user } = useAuth();
   const { t } = useTranslation(["auth", "common"]);
   const [error, setError] = useState<string | null>(null);
+  const [unverifiedEmail, setUnverifiedEmail] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [captchaId, setCaptchaId] = useState<string>("");
@@ -55,14 +65,18 @@ export const SignInView = () => {
   const [showTermsDialog, setShowTermsDialog] = useState(false);
   const refreshCaptchaRef = useRef<(() => void) | null>(null);
 
-  // Redirect to dashboard if already logged in (only on mount, not after login)
+  const formSchema = useMemo(() => createSignInSchema(t), [t]);
+
+  // Redirect if already logged in (only on mount, not after login)
   useEffect(() => {
     if (!isLoading && isAuthenticated && !pending) {
-      router.push("/dashboard");
+      router.replace(
+        user?.organizationApproved === false ? "/onboarding" : "/dashboard",
+      );
     }
-  }, [isAuthenticated, isLoading, router, pending]);
+  }, [isAuthenticated, isLoading, router, pending, user?.organizationApproved]);
 
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<SignInValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       email: "",
@@ -76,109 +90,38 @@ export const SignInView = () => {
   }, []);
 
   const handleCaptchaError = useCallback((msg: string) => {
-    // Make captcha errors more user-friendly
-    const lowerMsg = msg.toLowerCase();
-    if (lowerMsg.includes("captcha") || lowerMsg.includes("security code")) {
-      setError(t("auth:errors.captcha_load_failed"));
-    } else {
-      setError(msg);
-    }
+    // captchaService already returns translated messages
+    setError(msg || t("auth:errors.captcha_load_failed"));
   }, [t]);
 
-  const onSubmit = async (data: z.infer<typeof formSchema>) => {
+  const onSubmit = async (data: SignInValues) => {
     try {
       setPending(true);
       setError(null);
+      setUnverifiedEmail(null);
 
-      await login(data.email, data.password, captchaId, captchaSolution);
-      // Redirect immediately after successful login using replace to avoid history entry
-      router.replace("/dashboard");
+      const result = await login(
+        data.email,
+        data.password,
+        captchaId,
+        captchaSolution,
+      );
+      // Organizations still in KYC review go to the onboarding status page
+      router.replace(result.organizationApproved ? "/dashboard" : "/onboarding");
     } catch (err) {
-      // Map backend errors to user-friendly messages
-      const errorMessage = err instanceof Error ? err.message : "";
-      const lowerErrorMessage = errorMessage.toLowerCase();
-
-      // CAPTCHA errors - check first and refresh captcha
-      if (
-        lowerErrorMessage.includes("captcha") ||
-        lowerErrorMessage.includes("security code") ||
-        lowerErrorMessage.includes("incorrect captcha") ||
-        lowerErrorMessage.includes("invalid captcha") ||
-        lowerErrorMessage.includes("captcha expired") ||
-        lowerErrorMessage.includes("captcha verification") ||
-        (lowerErrorMessage.includes("400") &&
-          (lowerErrorMessage.includes("captcha") ||
-            lowerErrorMessage.includes("code")))
-      ) {
-        setError(t("auth:errors.captcha_incorrect"));
-        // Refresh captcha on error
-        setCaptchaSolution("");
-        setCaptchaId("");
-        // Trigger captcha refresh
-        if (refreshCaptchaRef.current) {
-          refreshCaptchaRef.current();
-        }
-        return;
-      }
-
-      // Network/Connection errors
-      if (
-        lowerErrorMessage.includes("failed to fetch") ||
-        lowerErrorMessage.includes("network error") ||
-        lowerErrorMessage.includes("cannot connect") ||
-        lowerErrorMessage.includes("connection")
-      ) {
-        setError(t("auth:errors.network_error"));
-      }
-      // Invalid credentials (but not captcha)
-      else if (
-        lowerErrorMessage.includes("invalid email") ||
-        lowerErrorMessage.includes("invalid password") ||
-        lowerErrorMessage.includes("incorrect password") ||
-        lowerErrorMessage.includes("wrong password") ||
-        lowerErrorMessage.includes("credentials") ||
-        (lowerErrorMessage.includes("invalid") &&
-          !lowerErrorMessage.includes("captcha")) ||
-        (lowerErrorMessage.includes("incorrect") &&
-          !lowerErrorMessage.includes("captcha")) ||
-        lowerErrorMessage.includes("401")
-      ) {
+      if (err instanceof ApiError && err.status === 403 && err.code === EMAIL_NOT_VERIFIED) {
+        setUnverifiedEmail(data.email.trim());
+      } else if (err instanceof ApiError && err.status === 401) {
         setError(t("auth:errors.invalid_credentials"));
+      } else if (isCaptchaError(err)) {
+        setError(t("auth:errors.captcha_incorrect"));
+      } else {
+        setError(getApiErrorMessage(err, t, "auth:errors.login_failed"));
       }
-      // Account-related errors
-      else if (
-        lowerErrorMessage.includes("not found") ||
-        lowerErrorMessage.includes("doesn't exist") ||
-        lowerErrorMessage.includes("user not found")
-      ) {
-        setError(t("auth:errors.account_not_found"));
-      } else if (
-        lowerErrorMessage.includes("disabled") ||
-        lowerErrorMessage.includes("suspended") ||
-        lowerErrorMessage.includes("inactive")
-      ) {
-        setError(t("auth:errors.account_disabled"));
-      }
-      // Server errors
-      else if (
-        lowerErrorMessage.includes("500") ||
-        lowerErrorMessage.includes("server error") ||
-        lowerErrorMessage.includes("internal server")
-      ) {
-        setError(t("auth:errors.server_error"));
-      }
-      // Rate limiting
-      else if (
-        lowerErrorMessage.includes("too many") ||
-        lowerErrorMessage.includes("rate limit") ||
-        lowerErrorMessage.includes("429")
-      ) {
-        setError(t("auth:errors.too_many_attempts"));
-      }
-      // Generic fallback
-      else {
-        setError(t("auth:errors.login_failed"));
-      }
+      // The captcha is single-use: load a new one after every failed attempt.
+      setCaptchaSolution("");
+      setCaptchaId("");
+      refreshCaptchaRef.current?.();
     } finally {
       setPending(false);
     }
@@ -334,6 +277,21 @@ export const SignInView = () => {
                     </Alert>
                   )}
 
+                  {unverifiedEmail && (
+                    <Alert className="py-2 px-3 border-amber-200 bg-amber-50 text-amber-900">
+                      <MailWarning />
+                      <AlertDescription className="text-xs font-medium text-amber-900 space-y-1">
+                        <p>{t("auth:errors.email_not_verified")}</p>
+                        <Link
+                          href={`/resend-verification?email=${encodeURIComponent(unverifiedEmail)}`}
+                          className="font-semibold text-primary underline underline-offset-2"
+                        >
+                          {t("auth:resend_verification.link")}
+                        </Link>
+                      </AlertDescription>
+                    </Alert>
+                  )}
+
                   <div className="flex items-start gap-2">
                     <Checkbox
                       id="terms-accept"
@@ -380,6 +338,16 @@ export const SignInView = () => {
                       t("auth:sign_in.submit")
                     )}
                   </Button>
+
+                  <p className="text-center text-sm text-muted-foreground">
+                    {t("auth:sign_in.no_account")}{" "}
+                    <Link
+                      href="/sign-up"
+                      className="font-medium text-primary hover:text-primary/80 hover:underline"
+                    >
+                      {t("auth:sign_in.create_account")}
+                    </Link>
+                  </p>
                 </form>
               </Form>
             </div>

@@ -76,7 +76,14 @@
     "organization": "Hay'adda",
     "documents": "Dukumeentiyada",
     "settings": "Dejinta",
-    "profile": "Bogga shakhsiga"
+    "profile": "Bogga shakhsiga",
+    "templates": "Qaababka",
+    "finance": "Maaliyadda",
+    "demurrage": "Ganaaxa kontenarka",
+    "customs": "Kastamka",
+    "document_vault": "Kaydka dukumentiyada",
+    "claims": "Shilalka iyo sheegashooyinka",
+    "ratings": "Qiimeynta"
   },
   "errors": {
     "generic": "Wax qalad ah ayaa dhacay. Fadlan mar kale isku day.",

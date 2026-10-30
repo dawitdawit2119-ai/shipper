@@ -15,6 +15,7 @@ import {
   Loader2,
   FileText,
   Image as ImageIcon,
+  RefreshCw,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -25,6 +26,8 @@ import { ConfirmDeleteDialog } from "./confirm-delete-dialog";
 import { useDocumentPreviewContext } from "@/components/providers/DocumentPreviewProvider";
 import { extToMimeType } from "@/lib/utils/document-utils";
 import { useTranslation } from "react-i18next";
+import { documentReviewState } from "../../../server/types/shipment-document";
+import { DocumentReviewBadge } from "./document-review-status";
 
 /* ----------------------------------------
    Hard-coded document type labels
@@ -45,10 +48,16 @@ export function ShipmentDocumentRow({
   shipId,
   document: doc,
   compact,
+  canModify = true,
+  onReplace,
 }: {
   shipId: number;
   document: ShipmentDocument;
   compact?: boolean;
+  /** Replace / delete are only allowed while the ship is still `created` */
+  canModify?: boolean;
+  /** Opens the upload dialog for this document type (re-upload goes back to pending review) */
+  onReplace?: (documentType: string) => void;
 }) {
   const { t } = useTranslation(["shipment", "common"]);
   const [shouldFetchPreview, setShouldFetchPreview] = useState(false);
@@ -90,6 +99,18 @@ export function ShipmentDocumentRow({
   }, [data, shouldFetchPreview, openDocument, fileName, doc.file_ext]);
 
   const label = DOCUMENT_TYPE_KEYS[doc.document_type] ? t(DOCUMENT_TYPE_KEYS[doc.document_type]) : doc.document_type;
+  const reviewState = documentReviewState(doc);
+  const rejectionNote =
+    reviewState === "rejected" ? (
+      <p className="text-xs text-destructive">
+        {doc.rejection_reason
+          ? t("shipment:doc_review.rejected_reason", { reason: doc.rejection_reason })
+          : t("shipment:doc_review.rejected_no_reason")}
+        {canModify && ` ${t("shipment:doc_review.reupload_hint")}`}
+      </p>
+    ) : reviewState === "pending" ? (
+      <p className="text-xs text-muted-foreground">{t("shipment:doc_review.pending_hint")}</p>
+    ) : null;
 
   if (compact) {
     return (
@@ -112,6 +133,10 @@ export function ShipmentDocumentRow({
             >
               {fileName}
             </p>
+            <div className="mt-1">
+              <DocumentReviewBadge state={reviewState} />
+            </div>
+            {rejectionNote}
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
             <Button
@@ -128,15 +153,28 @@ export function ShipmentDocumentRow({
               )}
               {t("common:buttons.view")}
             </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              className="h-8 px-2.5 text-xs text-destructive hover:text-destructive hover:bg-destructive/10 border-destructive/30"
-              onClick={() => setConfirmOpen(true)}
-            >
-              <Trash2 className="h-3.5 w-3.5 mr-1" />
-              {t("common:buttons.delete")}
-            </Button>
+            {canModify && onReplace && (
+              <Button
+                size="sm"
+                variant="outline"
+                className="h-8 px-2.5 text-xs"
+                onClick={() => onReplace(doc.document_type)}
+                aria-label={t("shipment:doc_review.replace")}
+              >
+                <RefreshCw className="h-3.5 w-3.5" />
+              </Button>
+            )}
+            {canModify && (
+              <Button
+                size="sm"
+                variant="outline"
+                className="h-8 px-2.5 text-xs text-destructive hover:text-destructive hover:bg-destructive/10 border-destructive/30"
+                onClick={() => setConfirmOpen(true)}
+              >
+                <Trash2 className="h-3.5 w-3.5 mr-1" />
+                {t("common:buttons.delete")}
+              </Button>
+            )}
           </div>
         </div>
         <ConfirmDeleteDialog
@@ -165,9 +203,13 @@ export function ShipmentDocumentRow({
       {/* Row */}
       <div className="border rounded-md">
         <div className="flex items-center justify-between p-3">
-          <div className="space-y-1">
-            <p className="font-medium">{label}</p>
-            <p className="text-sm text-muted-foreground">{fileName}</p>
+          <div className="space-y-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="font-medium">{label}</p>
+              <DocumentReviewBadge state={reviewState} />
+            </div>
+            <p className="text-sm text-muted-foreground truncate">{fileName}</p>
+            {rejectionNote}
           </div>
 
           {/* Actions */}
@@ -188,13 +230,21 @@ export function ShipmentDocumentRow({
                 {t("common:buttons.view")}
               </DropdownMenuItem>
 
-              <DropdownMenuItem
-                className="text-destructive"
-                onClick={() => setConfirmOpen(true)}
-              >
-                <Trash2 className="mr-2 h-4 w-4" />
-                {t("common:buttons.delete")}
-              </DropdownMenuItem>
+              {canModify && onReplace && (
+                <DropdownMenuItem onClick={() => onReplace(doc.document_type)}>
+                  <RefreshCw className="mr-2 h-4 w-4" />
+                  {t("shipment:doc_review.replace")}
+                </DropdownMenuItem>
+              )}
+              {canModify && (
+                <DropdownMenuItem
+                  className="text-destructive"
+                  onClick={() => setConfirmOpen(true)}
+                >
+                  <Trash2 className="mr-2 h-4 w-4" />
+                  {t("common:buttons.delete")}
+                </DropdownMenuItem>
+              )}
             </DropdownMenuContent>
           </DropdownMenu>
         </div>

@@ -76,7 +76,14 @@
     "organization": "ድርጅት",
     "documents": "ሰነዶች",
     "settings": "ቅንብሮች",
-    "profile": "መገለጫ"
+    "profile": "መገለጫ",
+    "templates": "አብነቶች",
+    "finance": "ፋይናንስ",
+    "demurrage": "የኮንቴነር ማቆያ ክፍያ",
+    "customs": "ጉምሩክ",
+    "document_vault": "የሰነድ ማከማቻ",
+    "claims": "አደጋዎች እና የካሳ ጥያቄዎች",
+    "ratings": "ደረጃ አሰጣጥ"
   },
   "errors": {
     "generic": "የሆነ ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",

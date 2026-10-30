@@ -30,6 +30,8 @@ import {
 } from "@/components/ui/dialog";
 import { useShipperShipItems } from "@/app/modules/shipment/server/hooks/use-transporter-shipments";
 import { useAcceptShip } from "@/app/modules/shipment/server/hooks/use-accept-ship";
+import { isActiveShipStatus } from "@/app/modules/shipment/server/types/ship-status";
+import { ShipQuotePanel, QuoteTotalSummary } from "./ship-quote-panel";
 import { useShipments } from "@/app/modules/shipment/server/hooks/use-shipments";
 import { useRejectedShipItems } from "@/app/modules/shipment/server/hooks/use-rejected-ship-items";
 import {
@@ -107,7 +109,7 @@ export function PricedShipItemsTable({
 
   const acceptedShipmentIds = new Set(
     shipmentsData?.items
-      .filter((shipment) => shipment.status === "accepted_by_shipper")
+      .filter((shipment) => isActiveShipStatus(shipment.status) || shipment.status === "completed")
       .map((shipment) => shipment.id) || [],
   );
 
@@ -115,7 +117,7 @@ export function PricedShipItemsTable({
     setSelectedShipItemIds(new Set());
   }, [activeShipmentId]);
 
-  const transporterGroups = data?.items || [];
+  const transporterGroups = useMemo(() => data?.items || [], [data?.items]);
 
   // Flatten: one row per ship item instead of one row per transporter
   const flatShipItems = useMemo(() => {
@@ -272,9 +274,18 @@ export function PricedShipItemsTable({
   }
 
   const selectedContainers = selectedShipItem?.containers ?? [];
+  const activeShipment = shipmentsData?.items.find((s) => s.id === activeShipmentId);
 
   return (
     <>
+      {activeShipmentId && !isShipmentAccepted && (
+        <div className="mb-4">
+          <ShipQuotePanel
+            shipId={activeShipmentId}
+            trackingNumber={activeShipment?.tracking_number}
+          />
+        </div>
+      )}
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
@@ -638,12 +649,13 @@ export function PricedShipItemsTable({
               })}
             </DialogDescription>
           </DialogHeader>
-          <div className="py-4">
+          <div className="py-4 space-y-3">
             <p className="text-sm text-muted-foreground">
               {t("shipment:priced.accept_dialog_detail", {
                 id: activeShipmentId,
               })}
             </p>
+            {activeShipmentId && <QuoteTotalSummary shipId={activeShipmentId} />}
           </div>
           <DialogFooter>
             <Button

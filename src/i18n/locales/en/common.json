@@ -76,7 +76,14 @@
     "organization": "Organization",
     "documents": "Documents",
     "settings": "Settings",
-    "profile": "Profile"
+    "profile": "Profile",
+    "templates": "Templates",
+    "finance": "Finance",
+    "demurrage": "Demurrage",
+    "customs": "Customs",
+    "document_vault": "Document vault",
+    "claims": "Incidents & claims",
+    "ratings": "Ratings"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",

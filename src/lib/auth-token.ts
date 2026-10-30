@@ -1,19 +1,75 @@
 import i18n from "@/i18n";
 
 /**
- * Single source of truth for the auth token used in API requests.
- * Use this whenever you need to send Authorization: Bearer <token> so that
- * cookie-only auth (e.g. in Capacitor/native) still works.
+ * Single source of truth for the auth data kept in localStorage.
+ *
+ * Keys are spelled "wetruck_*". Older builds of api-client.ts used "wettruck_*"
+ * (double t) for refresh/logout, so a refreshed token was never read back; those
+ * legacy keys are only ever removed (see clearAuthStorage).
+ */
+export const AUTH_STORAGE_KEYS = {
+  user: "wetruck_user",
+  accessToken: "wetruck_access_token",
+  refreshToken: "wetruck_refresh_token",
+} as const;
+
+const LEGACY_AUTH_STORAGE_KEYS = [
+  "wettruck_user",
+  "wettruck_access_token",
+  "wettruck_refresh_token",
+] as const;
+
+function storage(): Storage | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Access token used for `Authorization: Bearer <token>`.
+ * Falls back to a readable `access_token` cookie (the backend sets it HttpOnly,
+ * so this only matters for non-HttpOnly setups).
  */
 export function getAuthToken(): string | null {
-  if (typeof window === "undefined") return null;
+  const store = storage();
+  if (!store) return null;
 
-  const fromStorage = localStorage.getItem("wetruck_access_token");
+  const fromStorage = store.getItem(AUTH_STORAGE_KEYS.accessToken);
   if (fromStorage) return fromStorage;
 
   const cookies = document.cookie.split(";");
   const tokenCookie = cookies.find((c) => c.trim().startsWith("access_token="));
-  return tokenCookie ? tokenCookie.split("=")[1]?.trim() ?? null : null;
+  return tokenCookie ? (tokenCookie.split("=")[1]?.trim() ?? null) : null;
+}
+
+/** Refresh token stored for native (Capacitor) clients, which can't use the HttpOnly cookie. */
+export function getStoredRefreshToken(): string | null {
+  return storage()?.getItem(AUTH_STORAGE_KEYS.refreshToken) ?? null;
+}
+
+export function setAccessToken(token: string | null | undefined): void {
+  const store = storage();
+  if (!store) return;
+  if (token) store.setItem(AUTH_STORAGE_KEYS.accessToken, token);
+  else store.removeItem(AUTH_STORAGE_KEYS.accessToken);
+}
+
+export function setStoredRefreshToken(token: string | null | undefined): void {
+  const store = storage();
+  if (!store) return;
+  if (token) store.setItem(AUTH_STORAGE_KEYS.refreshToken, token);
+  else store.removeItem(AUTH_STORAGE_KEYS.refreshToken);
+}
+
+/** Remove every auth key, including the legacy "wettruck_*" spelling. */
+export function clearAuthStorage(): void {
+  const store = storage();
+  if (!store) return;
+  for (const key of Object.values(AUTH_STORAGE_KEYS)) store.removeItem(key);
+  for (const key of LEGACY_AUTH_STORAGE_KEYS) store.removeItem(key);
 }
 
 /** Headers object with Authorization Bearer if token exists (for fetch). */

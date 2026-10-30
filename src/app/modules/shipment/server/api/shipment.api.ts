@@ -9,8 +9,9 @@ import type {
   ShipItem,
   ShipperShipItemsItem,
 } from "@/lib/zod/shipment.schema";
-import { getAuthToken } from "@/lib/auth-token";
+import { authFetch, toApiError, ApiError } from "@/lib/api-client";
 import i18n from "@/i18n";
+import { toBackendLocation } from "./http";
 
 type ShipItemsListResponse = {
   status: boolean;
@@ -38,243 +39,63 @@ type ShipperShipItemsListResponse = {
   items: ShipperShipItemsItem[];
 };
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-const API_PREFIX = "/api/v1";
 const API_PATH = "/ship";
 
-async function apiRequest<T>(
-  endpoint: string,
-  options: RequestInit = {},
-): Promise<T> {
-  const token = getAuthToken();
-
-  const headers: Record<string, string> = {
-    "Content-Type": "application/json",
-    "Accept-Language": i18n.language || "en",
-    ...(options.headers as Record<string, string>),
-  };
-
-  if (token) {
-    headers["Authorization"] = `Bearer ${token}`;
+/** Friendlier, translated messages for known backend error codes. */
+function friendlyMessage(err: ApiError): string {
+  switch (err.code) {
+    case "MISSING_DOCUMENTS": {
+      // "One or more required documents (Trade License, Authorized Contact Person Company ID) are missing or not approved."
+      const docMatch = err.message.match(/\(([^)]+)\)/);
+      if (docMatch && docMatch[1]) {
+        const documents = docMatch[1].split(",").map((doc) => doc.trim());
+        if (documents.length === 1) {
+          return `Please upload the required document: ${documents[0]}`;
+        }
+        const lastDoc = documents.pop();
+        return `Please upload the following required documents: ${documents.join(", ")}, and ${lastDoc}`;
+      }
+      return "Please upload all required documents. Some documents are missing or not approved.";
+    }
+    case "MISSING_SHIP_DOCUMENTS":
+      return i18n.t("shipment:doc_review.missing_ship_documents_error");
+    case "QUOTE_CHANGED":
+      return i18n.t("shipment:quote.changed_error");
+    case "DOCUMENT_NOT_APPROVED":
+      return "One or more documents are pending approval. Please wait for approval or upload new documents.";
+    case "INVALID_DOCUMENT":
+      return "One or more documents are invalid. Please check and upload valid documents.";
+    default:
+      return err.message;
   }
+}
 
-  // Construct full URL, ensuring we don't double up /api/v1
-  const baseUrl = BASE_URL.replace(/\/api\/v1\/?$/, ""); // Remove /api/v1 if present
-  const fullUrl = `${baseUrl}${API_PREFIX}${endpoint}`;
-
-  // Debug logging in development
-  if (process.env.NODE_ENV === "development") {
-    console.log(`📡 API Request: ${options.method || "GET"} ${fullUrl}`);
-  }
-
-  const response = await fetch(fullUrl, {
-    ...options,
-    headers,
-    credentials: "include", // CRITICAL: This sends cookies (including HttpOnly cookies)
-  });
+/**
+ * JSON request through the shared authFetch (token refresh on 401).
+ * Throws ApiError — `status` and backend `code` are preserved for callers.
+ */
+async function apiRequest<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
+  const response = await authFetch(endpoint, options);
 
   if (!response.ok) {
-    let errorData: {
-      detail?: unknown;
-      errors?: Array<{
-        type?: string;
-        loc?: (string | number)[];
-        msg?: string;
-        input?: unknown;
-        ctx?: Record<string, unknown>;
-      }>;
-      message?: string;
-      error_message?: string;
-      error?: string;
-      code?: string;
-      status_code?: number;
-    } = {};
-
-    let responseText = "";
-    try {
-      responseText = await response.text();
-      // Debug logging in development - log as string so values are always visible
-      if (process.env.NODE_ENV === "development") {
-        const errMsg = `❌ API Error [${fullUrl}]: ${response.status} ${
-          response.statusText
-        }${responseText ? ` | body: ${responseText}` : " (empty body)"}`;
-        console.error(errMsg);
-      }
-      // Try to parse as JSON
-      if (responseText) {
-        try {
-          errorData = JSON.parse(responseText);
-        } catch {
-          // If not JSON, we'll use the text as fallback below
-        }
-      }
-    } catch {
-      // If we couldn't read the response, use status text
-      responseText = `${response.status}: ${response.statusText}`;
+    const err = await toApiError(response);
+    if (process.env.NODE_ENV === "development") {
+      console.error(`API Error [${endpoint}]: ${err.status} ${err.code ?? ""} ${err.message}`);
     }
-
-    // Handle custom error format with 'error' and 'code' fields (e.g., MISSING_DOCUMENTS)
-    if (errorData.error) {
-      let errorMessage = errorData.error;
-
-      // Handle specific error codes with user-friendly messages
-      if (errorData.code === "MISSING_DOCUMENTS") {
-        // Extract document names from the error message
-        // Format: "One or more required documents (Trade License, Authorized Contact Person Company ID) are missing or not approved."
-        const docMatch = errorMessage.match(/\(([^)]+)\)/);
-        if (docMatch && docMatch[1]) {
-          const documents = docMatch[1].split(",").map((doc) => doc.trim());
-          if (documents.length === 1) {
-            errorMessage = `Please upload the required document: ${documents[0]}`;
-          } else {
-            const lastDoc = documents.pop();
-            const docList = documents.join(", ") + ", and " + lastDoc;
-            errorMessage = `Please upload the following required documents: ${docList}`;
-          }
-        } else {
-          // Fallback if we can't parse the document names
-          errorMessage =
-            "Please upload all required documents. Some documents are missing or not approved.";
-        }
-      } else if (errorData.code === "DOCUMENT_NOT_APPROVED") {
-        errorMessage =
-          "One or more documents are pending approval. Please wait for approval or upload new documents.";
-      } else if (errorData.code === "INVALID_DOCUMENT") {
-        errorMessage =
-          "One or more documents are invalid. Please check and upload valid documents.";
-      }
-
-      throw new Error(errorMessage);
-    }
-
-    // Handle FastAPI validation errors with errors array format
-    if (
-      errorData.errors &&
-      Array.isArray(errorData.errors) &&
-      errorData.errors.length > 0
-    ) {
-      const formattedErrors = errorData.errors.map((err) => {
-        let field = "field";
-        if (err.loc && Array.isArray(err.loc)) {
-          // Filter out "body" and numeric indices, keep only meaningful field names
-          const meaningfulFields = err.loc.filter(
-            (item) => typeof item === "string" && item !== "body",
-          );
-          if (meaningfulFields.length > 0) {
-            field = meaningfulFields.join(".");
-          } else if (err.loc.length > 0) {
-            // Fallback to last element if no meaningful fields found
-            const lastItem = err.loc[err.loc.length - 1];
-            field = typeof lastItem === "string" ? lastItem : String(lastItem);
-          }
-        }
-
-        // Format field name to be more readable
-        const readableField = String(field)
-          .replace(/_/g, " ")
-          .replace(/\b\w/g, (l) => l.toUpperCase());
-
-        // Use the error message if available, otherwise create a generic one
-        if (err.msg) {
-          // Make error messages more user-friendly
-          let message = err.msg;
-
-          // Handle enum errors with better formatting
-          if (err.type === "enum" && err.ctx?.expected) {
-            const expected = String(err.ctx.expected);
-            // Clean up the expected values - remove quotes and format nicely
-            const cleanExpected = expected
-              .replace(/'/g, "")
-              .replace(/"/g, "")
-              .split(" or ")
-              .join(", ");
-            message = `${readableField} must be one of: ${cleanExpected}`;
-          } else if (
-            err.type === "missing" ||
-            err.type === "value_error.missing"
-          ) {
-            message = `${readableField} is required`;
-          } else if (err.type === "type_error" || err.type?.includes("type")) {
-            message = `${readableField} has an invalid format`;
-          } else {
-            // Use the original message but prefix with field name
-            message = `${readableField}: ${err.msg}`;
-          }
-
-          return message;
-        }
-
-        return `${readableField} has an error`;
-      });
-
-      // Join multiple errors with newlines for better readability
-      const errorMessage =
-        formattedErrors.length === 1
-          ? formattedErrors[0]
-          : formattedErrors.join("\n");
-
-      throw new Error(errorMessage);
-    }
-
-    // Handle FastAPI validation errors with detail array format
-    if (errorData.detail) {
-      if (Array.isArray(errorData.detail)) {
-        const firstError = errorData.detail[0];
-        throw new Error(
-          firstError.msg || firstError.message || "Validation error",
-        );
-      } else if (typeof errorData.detail === "string") {
-        throw new Error(errorData.detail);
-      } else if (
-        typeof errorData.detail === "object" &&
-        errorData.detail !== null &&
-        "message" in errorData.detail
-      ) {
-        // Handle custom exception format
-        throw new Error((errorData.detail as { message: string }).message);
-      }
-    }
-
-    // Check for error message in various formats (e.g. backend "error" field for 400)
-    const errorMessage =
-      errorData.error ||
-      errorData.message ||
-      errorData.error_message ||
-      (typeof errorData.detail === "object" &&
-      errorData.detail &&
-      "message" in errorData.detail
-        ? (errorData.detail as { message?: string }).message
-        : null) ||
-      (typeof errorData.detail === "string" ? errorData.detail : null) ||
-      `HTTP ${response.status}: ${response.statusText}`;
-
-    throw new Error(errorMessage);
+    err.message = friendlyMessage(err);
+    throw err;
   }
 
-  // Handle 204 No Content
   if (response.status === 204) {
     return {} as T;
   }
-
-  return response.json();
+  const text = await response.text();
+  if (!text) return {} as T;
+  return JSON.parse(text) as T;
 }
-const LOCATION_ENUM_MAP: Record<string, string> = {
-  "addis ababa": "Addis Ababa",
-  addis_ababa: "Addis Ababa",
-  adama: "Adama",
-  dukem: "Dukem",
-  bishoftu: "Bishoftu",
-  hawassa: "Hawassa",
-  shashemene: "Shashemene",
-  djibouti: "Djibouti",
-};
 
 function normalizeLocation(value?: string): string | undefined {
-  if (!value) return undefined;
-
-  const normalized = value.trim().toLowerCase().replace(/_/g, " ");
-
-  return LOCATION_ENUM_MAP[normalized];
+  return toBackendLocation(value);
 }
 
 export const shipmentApi = {
@@ -414,15 +235,8 @@ export const shipmentApi = {
   }> {
     // Note: The endpoint has /ship/ship/ (double "ship") as per API spec
     // Full path: /api/v1/ship/ship/{shipmentId}/price-request
+    // 400 MISSING_SHIP_DOCUMENTS until CS has approved both the Bill of Lading and the Packing List
     const endpoint = `${API_PATH}/ship/${shipmentId}/price-request`;
-
-    if (process.env.NODE_ENV === "development") {
-      const baseUrl = BASE_URL.replace(/\/api\/v1\/?$/, "");
-      console.log(
-        "🔗 Request Price Endpoint:",
-        `${baseUrl}${API_PREFIX}${endpoint}`,
-      );
-    }
 
     const result = await apiRequest<{
       status: boolean;
@@ -537,10 +351,13 @@ export const shipmentApi = {
     });
   },
 
-  // Accept a shipment by selecting ship items
+  // Accept a shipment by selecting ship items.
+  // quoteHash = document_hash of the quote the shipper reviewed (GET /finance/shipper/ships/{id}/quote);
+  // the backend answers 409 QUOTE_CHANGED when the quote changed since.
   async acceptShip(
     shipId: number,
     shipItemIds: number[],
+    quoteHash?: string | null,
   ): Promise<{
     status: boolean;
     error_message: string | null;
@@ -554,7 +371,10 @@ export const shipmentApi = {
       result: string;
     }>(`/ship/ship/${shipId}/accept-ship`, {
       method: "POST",
-      body: JSON.stringify({ ship_item_ids: shipItemIds }),
+      body: JSON.stringify({
+        ship_item_ids: shipItemIds,
+        ...(quoteHash ? { quote_hash: quoteHash } : {}),
+      }),
     });
   },
 

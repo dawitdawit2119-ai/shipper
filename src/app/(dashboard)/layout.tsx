@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -12,6 +12,9 @@ import {
   Boxes,
   PanelLeftClose,
   PanelLeftOpen,
+  MonitorSmartphone,
+  ShieldCheck,
+  Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/providers/AuthProvider";
@@ -40,6 +43,16 @@ import { Sidebar } from "@/components/layout/sidebar";
 import { PasswordResetDialog } from "@/components/profile/password-reset-dialog";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
+import { useOnboardingMe } from "@/app/modules/onboarding/server/hooks/use-onboarding";
+import { OnboardingBanner } from "@/app/modules/onboarding/ui/components/onboarding-banner";
+import type { OnboardingStatus } from "@/app/modules/onboarding/server/types/onboarding.types";
+
+/** Pages usable while the organization is still in KYC review. */
+const PRE_APPROVAL_PATHS = ["/onboarding", "/dashboard/organazation/documents"];
+
+function isPreApprovalPath(pathname: string): boolean {
+  return PRE_APPROVAL_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+}
 
 const navigation = [
   {
@@ -73,23 +86,47 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { t } = useTranslation("common");
+  const { t } = useTranslation(["common", "onboarding"]);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [showLogoutDialog, setShowLogoutDialog] = useState(false);
+  const [logoutAll, setLogoutAll] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
   const [passwordDialogOpen, setPasswordDialogOpen] = useState(false);
   const pathname = usePathname();
   const { user, logout } = useAuth();
   const router = useRouter();
 
-  const handleLogoutClick = () => {
+  const onboarding = useOnboardingMe();
+  const onboardingStatus: OnboardingStatus =
+    onboarding.data?.status ??
+    (user?.organizationApproved === false
+      ? (user.onboardingStatus ?? "documents_required")
+      : "approved");
+  const organizationApproved = onboardingStatus === "approved";
+  const isOrgOwner = !!onboarding.data?.is_owner;
+
+  // Business pages answer 403 ORGANIZATION_PENDING_APPROVAL until CS approves
+  useEffect(() => {
+    if (!organizationApproved && !isPreApprovalPath(pathname)) {
+      router.replace("/onboarding");
+    }
+  }, [organizationApproved, pathname, router]);
+
+  const handleLogoutClick = (all = false) => {
+    setLogoutAll(all);
     setShowLogoutDialog(true);
   };
 
   const confirmLogout = async () => {
-    await logout();
-    router.push("/sign-in");
-    setShowLogoutDialog(false);
+    setLoggingOut(true);
+    try {
+      await logout(logoutAll);
+    } finally {
+      setLoggingOut(false);
+      setShowLogoutDialog(false);
+      router.push("/sign-in");
+    }
   };
 
   return (
@@ -203,9 +240,34 @@ export default function DashboardLayout({
                           <Lock className="mr-3 h-4 w-4 text-muted-foreground" />
                           <span>{t("user_menu.change_password")}</span>
                         </DropdownMenuItem>
+                        {!organizationApproved && (
+                          <DropdownMenuItem
+                            className="cursor-pointer rounded-md py-2 px-3"
+                            onClick={() => router.push("/onboarding")}
+                          >
+                            <ShieldCheck className="mr-3 h-4 w-4 text-muted-foreground" />
+                            <span>{t("onboarding:menu.onboarding_status")}</span>
+                          </DropdownMenuItem>
+                        )}
+                        {organizationApproved && isOrgOwner && (
+                          <DropdownMenuItem
+                            className="cursor-pointer rounded-md py-2 px-3"
+                            onClick={() => router.push("/onboarding/team")}
+                          >
+                            <Users className="mr-3 h-4 w-4 text-muted-foreground" />
+                            <span>{t("onboarding:menu.team")}</span>
+                          </DropdownMenuItem>
+                        )}
                         <DropdownMenuSeparator className="-mx-2" />
                         <DropdownMenuItem
-                          onClick={handleLogoutClick}
+                          onClick={() => handleLogoutClick(true)}
+                          className="cursor-pointer rounded-md py-2 px-3"
+                        >
+                          <MonitorSmartphone className="mr-3 h-4 w-4 text-muted-foreground" />
+                          <span>{t("onboarding:menu.sign_out_all")}</span>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          onClick={() => handleLogoutClick(false)}
                           className="text-destructive focus:text-destructive focus:bg-destructive/10 cursor-pointer rounded-md py-2 px-3 font-medium"
                         >
                           <LogOut className="mr-3 h-4 w-4" />
@@ -218,12 +280,22 @@ export default function DashboardLayout({
               </div>
             </header>
 
+            {!organizationApproved && (
+              <OnboardingBanner status={onboardingStatus} />
+            )}
+
             <Dialog open={showLogoutDialog} onOpenChange={setShowLogoutDialog}>
               <DialogContent className="sm:max-w-[425px]">
                 <DialogHeader>
-                  <DialogTitle>{t("logout_dialog.title")}</DialogTitle>
+                  <DialogTitle>
+                    {logoutAll
+                      ? t("onboarding:menu.sign_out_all_title")
+                      : t("logout_dialog.title")}
+                  </DialogTitle>
                   <DialogDescription>
-                    {t("logout_dialog.message")}
+                    {logoutAll
+                      ? t("onboarding:menu.sign_out_all_message")
+                      : t("logout_dialog.message")}
                   </DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
@@ -233,8 +305,14 @@ export default function DashboardLayout({
                   >
                     {t("logout_dialog.stay")}
                   </Button>
-                  <Button variant="destructive" onClick={confirmLogout}>
-                    {t("logout_dialog.sign_out")}
+                  <Button
+                    variant="destructive"
+                    onClick={confirmLogout}
+                    disabled={loggingOut}
+                  >
+                    {logoutAll
+                      ? t("onboarding:menu.sign_out_all")
+                      : t("logout_dialog.sign_out")}
                   </Button>
                 </DialogFooter>
               </DialogContent>

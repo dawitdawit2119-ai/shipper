@@ -21,5 +21,191 @@
   "price_requested_for": "Price requested for shipment #{{id}}",
   "review_quotes": "Review the latest quotes from carriers.",
   "review_now": "Review now >",
-  "view_all_priced": "View all priced shipments"
+  "view_all_priced": "View all priced shipments",
+  "optional": "optional",
+  "unavailable": "Not available right now",
+  "no_data_period": "No data for this period",
+  "partial_data": "Some figures could not be loaded and are shown as unavailable.",
+  "errors": {
+    "network": "Cannot reach the server. Check your connection.",
+    "request_failed": "Request failed",
+    "load_failed": "Could not load this data"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "claims": "Incidents & claims",
+    "ratings": "Ratings",
+    "settings": "Notification settings"
+  },
+  "period": {
+    "label": "Period",
+    "last_days": "Last {{count}} days",
+    "custom": "Custom",
+    "from": "From",
+    "to": "To",
+    "apply": "Apply",
+    "showing": "{{from}} – {{to}}"
+  },
+  "units": {
+    "hours": "{{count}} h",
+    "days": "{{count}} d",
+    "days_hours": "{{days}} d {{hours}} h"
+  },
+  "status": {
+    "unknown": "Unknown",
+    "created": "Created",
+    "price_requested": "Price requested",
+    "priced": "Priced",
+    "accepted_by_shipper": "Accepted",
+    "rejected_by_shipper": "Rejected",
+    "allocated": "Allocated",
+    "ready_for_pickup": "Ready for pickup",
+    "in_transit": "In transit",
+    "delivered": "Delivered",
+    "completed": "Completed",
+    "started": "Started",
+    "picked_up": "Picked up",
+    "cancelled": "Cancelled",
+    "not_started": "Not started",
+    "documents_submitted": "Documents submitted",
+    "under_assessment": "Under assessment",
+    "duty_assessed": "Duty assessed",
+    "duty_paid": "Duty paid",
+    "inspection": "Inspection",
+    "released": "Released",
+    "held": "Held"
+  },
+  "kpi": {
+    "shipments": "Shipments",
+    "shipments_hint": "{{created}} created · {{completed}} completed in period",
+    "in_transit": "In transit",
+    "in_transit_hint": "Containers on the road now",
+    "late": "Late",
+    "late_hint": "{{count}} expected after due date (ETA)",
+    "on_time": "Delivered on time",
+    "on_time_hint": "{{on_time}} of {{total}} deliveries",
+    "spend": "Spend",
+    "spend_hint": "{{count}} accepted truck groups",
+    "invoices_due": "Invoices due",
+    "invoices_overdue": "{{count}} overdue ({{amount}})",
+    "invoices_outstanding": "{{count}} open invoices",
+    "demurrage": "Demurrage at risk",
+    "demurrage_hint": "{{accruing}} accruing · {{warning}} near free-day limit",
+    "customs": "Customs released",
+    "customs_hint": "{{held}} held · {{in_progress}} in progress"
+  },
+  "in_transit": {
+    "title": "In transit",
+    "subtitle": "Late items first, then by ETA",
+    "empty": "Nothing on the road",
+    "empty_hint": "Containers in transit will appear here.",
+    "late": "Late",
+    "eta": "ETA",
+    "due": "Due",
+    "remaining_km": "{{km}} km left",
+    "more": "+{{count}} more"
+  },
+  "by_status": {
+    "title": "Shipments by status"
+  },
+  "delivery": {
+    "title": "Delivery performance",
+    "delivered": "Delivered",
+    "on_time": "On time",
+    "avg_late": "Avg. delay when late"
+  },
+  "routes": {
+    "title": "Average transit time per route",
+    "subtitle": "From pickup to delivery",
+    "empty": "No deliveries on any route in this period",
+    "delivered": "{{count}} delivered",
+    "median": "Median",
+    "on_time": "On time"
+  },
+  "money": {
+    "title": "Money",
+    "freight": "Freight",
+    "returning_fees": "Returning container fees",
+    "total": "Total spend",
+    "outstanding": "Outstanding",
+    "overdue": "Overdue",
+    "due_7_days": "Due in 7 days",
+    "next_due": "Next due date",
+    "demurrage_to_date": "Demurrage so far",
+    "demurrage_projected": "Projected by {{date}}"
+  },
+  "customs": {
+    "title": "Customs status"
+  },
+  "ratings": {
+    "title": "Ratings",
+    "subtitle": "Rate the transporters who delivered for you and see how others rate you.",
+    "my_summary": "My organization",
+    "summary_title": "Rating summary",
+    "summary_unavailable": "Your organization summary is not available right now.",
+    "tab_pending": "To rate",
+    "tab_given": "Given",
+    "tab_received": "Received",
+    "pending_empty": "Nothing to rate",
+    "pending_empty_hint": "Delivered trucks you have not rated yet will appear here.",
+    "given_empty": "You have not rated anyone yet",
+    "received_empty": "No ratings received yet",
+    "transporter_n": "Transporter #{{id}}",
+    "item_n": "Truck group #{{id}}",
+    "shipment": "Shipment #{{id}}",
+    "given_line": "Organization #{{org}} · truck group #{{item}}",
+    "received_line": "From a {{role}} · truck group #{{item}}",
+    "role": {
+      "shipper": "shipper",
+      "transporter": "transporter"
+    },
+    "rate_button": "Rate transporter",
+    "dialog_title": "Rate the transporter",
+    "dialog_title_named": "Rate {{name}}",
+    "dialog_subtitle": "Truck group #{{item}}",
+    "dialog_subtitle_tracking": "{{tracking}} · truck group #{{item}}",
+    "your_rating": "Your rating",
+    "stars_label": "Stars",
+    "star_n": "{{count}} stars",
+    "stars_required": "Choose 1 to 5 stars",
+    "star_label": {
+      "1": "Very poor",
+      "2": "Poor",
+      "3": "OK",
+      "4": "Good",
+      "5": "Excellent"
+    },
+    "tags_label": "What stood out?",
+    "tags_hint": "Optional, pick any that apply",
+    "comment": "Comment",
+    "comment_placeholder": "Anything the transporter or other shippers should know",
+    "submit": "Submit rating",
+    "saved": "Thank you, your rating was saved",
+    "already_rated": "You already rated this delivery",
+    "not_delivered": "You can rate only after delivery",
+    "count": "{{count}} ratings",
+    "verified": "Verified",
+    "not_verified": "Not verified",
+    "missing_docs": "Missing: {{docs}}",
+    "docs": {
+      "trade_licence": "Trade licence",
+      "authorised_contact_person_company_id": "Contact person ID"
+    },
+    "tags": {
+      "on_time": "On time",
+      "late": "Late",
+      "damage": "Damaged cargo",
+      "no_damage": "No damage",
+      "communication": "Good communication",
+      "poor_communication": "Poor communication",
+      "professional_driver": "Professional driver",
+      "documents_complete": "Documents complete",
+      "good_condition_truck": "Truck in good condition",
+      "cargo_ready": "Cargo ready",
+      "loading_delay": "Loading delay",
+      "clear_instructions": "Clear instructions",
+      "fast_payment": "Fast payment",
+      "documents_ready": "Documents ready"
+    }
+  }
 }

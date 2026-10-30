@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { shipStatusVariant } from "@/app/modules/shipment/server/types/ship-status";
+import { useShipStatusLabel } from "@/app/modules/shipment/ui/components/ship-status-badge";
 import { useTranslation } from "react-i18next";
 import type { Shipment } from "@/app/modules/shipment/server/types/shipment.types";
 import { cn } from "@/lib/utils";
@@ -33,22 +35,7 @@ export function ShipmentSidebar({
 }: ShipmentSidebarProps) {
   const { t } = useTranslation(["shipment", "common"]);
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case "created":
-        return "secondary";
-      case "in_transit":
-        return "default";
-      case "delivered":
-        return "outline";
-      case "cancelled":
-        return "destructive";
-      case "priced":
-        return "secondary";
-      default:
-        return "secondary";
-    }
-  };
+  const statusLabel = useShipStatusLabel();
 
   const formatLocation = (location: string) => {
     return location
@@ -96,7 +83,7 @@ export function ShipmentSidebar({
                           <div className="flex-1 min-w-0 overflow-hidden">
                             <div className="flex items-center gap-2 flex-wrap">
                               <Badge
-                                variant={getStatusColor(
+                                variant={shipStatusVariant(
                                   shipment.status ?? "created",
                                 )}
                                 className={cn(
@@ -106,7 +93,7 @@ export function ShipmentSidebar({
                                     : "",
                                 )}
                               >
-                                {shipment.status ?? "created"}
+                                {statusLabel(shipment.status ?? "created")}
                               </Badge>
 
                               {containerCount > 0 && (

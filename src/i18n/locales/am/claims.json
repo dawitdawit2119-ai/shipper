@@ -1,0 +1,160 @@
+{
+  "title": "አደጋዎች እና የካሳ ጥያቄዎች",
+  "subtitle": "በጭነት ላይ የደረሱ ችግሮችን ያሳውቁ እና ካሳ ይጠይቁ።",
+  "tabs": {
+    "incidents": "አደጋዎች",
+    "claims": "የካሳ ጥያቄዎች"
+  },
+  "filters": {
+    "all_statuses": "ሁሉም ሁኔታዎች"
+  },
+  "incident_type": {
+    "breakdown": "ብልሽት",
+    "accident": "የትራፊክ አደጋ",
+    "theft": "ስርቆት",
+    "damage": "ጉዳት",
+    "delay": "መዘግየት",
+    "customs": "ጉምሩክ",
+    "other": "ሌላ"
+  },
+  "severity": {
+    "low": "ዝቅተኛ",
+    "medium": "መካከለኛ",
+    "high": "ከፍተኛ",
+    "critical": "እጅግ አሳሳቢ"
+  },
+  "incident_status": {
+    "open": "ክፍት",
+    "investigating": "በማጣራት ላይ",
+    "resolved": "ተፈቷል",
+    "closed": "ተዘግቷል"
+  },
+  "claim_type": {
+    "cargo_damage": "የጭነት ጉዳት",
+    "cargo_loss": "የጭነት መጥፋት",
+    "delay": "መዘግየት",
+    "other": "ሌላ"
+  },
+  "claim_status": {
+    "draft": "ረቂቅ",
+    "submitted": "ገብቷል",
+    "under_review": "በግምገማ ላይ",
+    "approved": "ጸድቋል",
+    "rejected": "ውድቅ ሆኗል",
+    "settled": "ተከፍሏል"
+  },
+  "against": {
+    "transporter": "አጓጓዥ",
+    "insurer": "የመድን ድርጅት",
+    "platform": "ፕላትፎርም"
+  },
+  "roles": {
+    "shipper": "ላኪ",
+    "transporter": "አጓጓዥ",
+    "customer_support": "የደንበኞች አገልግሎት",
+    "admin": "አስተዳዳሪ"
+  },
+  "report": {
+    "button": "አደጋ ሪፖርት አድርግ",
+    "title": "አደጋ ሪፖርት ያድርጉ",
+    "subtitle": "የሆነውን ይንገሩን። ፎቶዎችና ሰነዶች ማያያዝ ይችላሉ።",
+    "submit": "ሪፖርት አድርግ",
+    "uploading": "ፋይሎች በመጫን ላይ…",
+    "success": "አደጋው ሪፖርት ተደርጓል",
+    "uploaded_partial": "አደጋው ሪፖርት ተደርጓል፣ ነገር ግን {{count}} ፋይል(ሎች) መጫን አልተቻለም። ከአደጋው ገጽ ያክሏቸው።"
+  },
+  "fields": {
+    "shipment": "ጭነት",
+    "shipment_placeholder": "ጭነት ይምረጡ",
+    "no_shipments": "ምንም ጭነት አልተገኘም",
+    "ship_item": "የመኪና ቡድን",
+    "ship_item_hint": "ችግሩ በአንድ መኪና ላይ ከሆነ የአጓጓዡን ቡድን ይምረጡ",
+    "ship_item_option": "ቡድን #{{id}} · {{count}} ኮንቴነር",
+    "whole_shipment": "ሙሉ ጭነቱ",
+    "container": "ኮንቴነር",
+    "no_container": "የተለየ ኮንቴነር የለም",
+    "type": "ዓይነት",
+    "type_placeholder": "ምን ተፈጠረ?",
+    "severity": "ክብደት",
+    "occurred_at": "መቼ ተከሰተ?",
+    "location": "ቦታ",
+    "location_placeholder": "ለምሳሌ ጋላፊ ድንበር አካባቢ",
+    "title": "አጭር ርዕስ",
+    "description": "መግለጫ",
+    "description_placeholder": "የሆነውን፣ የታየውን ጉዳት፣ የተሳተፉ ሰዎችን ይግለጹ…",
+    "optional": "አማራጭ",
+    "against": "ካሳው የሚጠየቀው ከ",
+    "against_hint": "ከአጓጓዥ የሚጠየቅ ካሳ ከክፍያቸው ይቀነሳል፤ ከመድን ድርጅት የሚጠየቀው በጭነት መድንዎ ይሸፈናል።",
+    "against_no_item": "ከመኪና ቡድን ጋር ስላልተያያዘ ካሳ መጠየቅ የሚቻለው ከመድን ድርጅት ብቻ ነው።",
+    "claim_type": "የካሳ ዓይነት",
+    "claim_type_placeholder": "የካሳ ዓይነት ይምረጡ",
+    "claimed_amount": "የተጠየቀው መጠን",
+    "claim_description": "ዝርዝር",
+    "claim_description_placeholder": "መጠኑን እንዴት አሰሉት? የተጎዱ ወይም የጠፉ ዕቃዎችን ይዘርዝሩ።"
+  },
+  "validation": {
+    "ship_required": "ጭነት ይምረጡ",
+    "type_required": "የአደጋውን ዓይነት ይምረጡ",
+    "occurred_required": "ቀንና ሰዓት ያስገቡ",
+    "occurred_future": "ሰዓቱ ወደፊት ሊሆን አይችልም",
+    "too_long": "በጣም ረጅም ነው (ከ{{max}} ፊደላት አይበልጥ)",
+    "claim_type_required": "የካሳ ዓይነት ይምረጡ",
+    "amount_format": "መጠኑን እንደ 15000 ወይም 15000.50 ያስገቡ",
+    "amount_positive": "መጠኑ ከ0 በላይ መሆን አለበት"
+  },
+  "attachments": {
+    "title": "ፎቶዎችና ሰነዶች",
+    "take_photo": "ፎቶ አንሳ",
+    "choose_files": "ፋይሎች ምረጥ",
+    "allowed_types": "JPG፣ PNG፣ TIFF ወይም PDF፤ እያንዳንዱ እስከ {{mb}} MB",
+    "remove": "አስወግድ",
+    "too_big": "ከ{{mb}} MB በላይ የሆኑ ፋይሎች ተዘለዋል",
+    "uploaded": "{{count}} ፋይል(ሎች) ተጭነዋል",
+    "none": "ገና ምንም አባሪ የለም",
+    "photo": "ፎቶ",
+    "open": "ክፈት",
+    "delete": "ሰርዝ",
+    "delete_confirm": "ይህን አባሪ ይሰርዙ?",
+    "deleted": "አባሪው ተሰርዟል",
+    "upload_count": "{{count}} ፋይል(ሎች) ጫን"
+  },
+  "incident": {
+    "number": "አደጋ #{{id}}",
+    "shipment": "ጭነት #{{id}}",
+    "item": "ቡድን #{{id}}",
+    "back": "ሁሉም አደጋዎች",
+    "not_found": "ይህ አደጋ አልተገኘም ወይም ማየት አይችሉም።",
+    "reported_by": "ሪፖርት ያደረገው",
+    "resolution": "መፍትሄ",
+    "empty": "ሪፖርት የተደረገ አደጋ የለም",
+    "empty_hint": "በጭነት ላይ ችግር ከተፈጠረ እዚህ ሪፖርት ያድርጉ።"
+  },
+  "claim": {
+    "title": "የካሳ ጥያቄዎች",
+    "create": "ካሳ ጠይቅ",
+    "none_for_incident": "ለዚህ አደጋ እስካሁን የካሳ ጥያቄ አልቀረበም።",
+    "empty": "ገና የካሳ ጥያቄ የለም",
+    "empty_hint": "ካሳ ለመጠየቅ አንድ አደጋ ይክፈቱ።",
+    "save_draft": "ረቂቅ አስቀምጥ",
+    "submit": "ጥያቄውን አስገባ",
+    "submit_note": "ረቂቅ አሁንም ሊስተካከል ይችላል። ከገባ በኋላ ቡድናችን ይገመግመዋል፤ መጠኑን መቀየር አይቻልም።",
+    "saved_toast": "የካሳ ጥያቄው በረቂቅ ተቀምጧል",
+    "submitted_toast": "የካሳ ጥያቄው ገብቷል",
+    "edit": "አስተካክል",
+    "edit_title": "የካሳ ጥያቄ {{number}}ን አስተካክል",
+    "claimed": "የተጠየቀው",
+    "approved": "የጸደቀው መጠን",
+    "submitted_at": "የገባበት",
+    "decided_at": "ውሳኔ የተሰጠበት",
+    "settled_at": "የተከፈለበት",
+    "settlement_reference": "የክፍያ ማጣቀሻ",
+    "decision_note": "የውሳኔ ማስታወሻ",
+    "view_incident": "አደጋውን ተመልከት",
+    "progress": "የካሳ ጥያቄው ሂደት"
+  },
+  "errors": {
+    "report_failed": "አደጋውን ሪፖርት ማድረግ አልተቻለም",
+    "upload_failed": "መጫን አልተሳካም",
+    "claim_failed": "የካሳ ጥያቄውን ማስቀመጥ አልተቻለም"
+  }
+}

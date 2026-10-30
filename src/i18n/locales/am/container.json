@@ -26,7 +26,14 @@
     "created": "የተፈጠረ",
     "price_requested": "ዋጋ የተጠየቀ",
     "priced": "ዋጋ የተሰጠ",
-    "accepted": "ተቀባይነት ያገኘ"
+    "accepted": "ተቀባይነት ያገኘ",
+    "accepted_by_shipper": "ተቀባይነት አግኝቷል",
+    "rejected_by_shipper": "ውድቅ ተደርጓል",
+    "allocated": "ተመድቧል",
+    "ready_for_pickup": "ለመጫን ዝግጁ",
+    "in_transit": "በጉዞ ላይ",
+    "delivered": "ደርሷል",
+    "completed": "ተጠናቋል"
   },
   "delete": {
     "title": "ኮንቴይነር ይሰረዝ?",

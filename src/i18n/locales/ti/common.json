@@ -76,7 +76,14 @@
     "organization": "ትካል",
     "documents": "ሰነዳት",
     "settings": "ቅጥዕታት",
-    "profile": "ፕሮፋይል"
+    "profile": "ፕሮፋይል",
+    "templates": "ቅጥዕታት",
+    "finance": "ፋይናንስ",
+    "demurrage": "ክፍሊት ደንጉዮ ኮንተይነር",
+    "customs": "ጉምሩክ",
+    "document_vault": "መዕቀቢ ሰነዳት",
+    "claims": "ሓደጋታትን ጠለባት ካሕሳን",
+    "ratings": "ገምጋም"
   },
   "errors": {
     "generic": "ጸገም ተፈጢሩ። በጃኹም ደጊምኩም ፈትኑ።",

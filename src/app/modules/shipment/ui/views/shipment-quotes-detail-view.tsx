@@ -30,6 +30,8 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { useShipperShipItems } from "@/app/modules/shipment/server/hooks/use-transporter-shipments";
 import { useAcceptShip } from "@/app/modules/shipment/server/hooks/use-accept-ship";
+import { isActiveShipStatus } from "@/app/modules/shipment/server/types/ship-status";
+import { ShipQuotePanel, QuoteTotalSummary } from "../components/ship-quote-panel";
 import { useShipItemDetail } from "@/app/modules/shipment/server/hooks/use-ship-item-detail";
 import { useShipment } from "@/app/modules/shipment/server/hooks/use-shipment";
 import { 
@@ -182,7 +184,8 @@ export function ShipmentQuotesDetailView({ shipId }: { shipId: number }) {
   const [selectedItem, setSelectedItem] = useState<{ id: number; transporter_id: number; ship_id: number; computed_price?: number; currency?: string; containers?: Array<{ id: number }> } | null>(null);
   
   // Check if shipment is already accepted
-  const isShipmentAccepted = shipment?.status === "accepted_by_shipper";
+  const isShipmentAccepted =
+    isActiveShipStatus(shipment?.status) || shipment?.status === "completed";
 
   // Find the group for this shipId
   const shipGroup = data?.items
@@ -314,6 +317,11 @@ export function ShipmentQuotesDetailView({ shipId }: { shipId: number }) {
         </p>
       </div>
 
+      {/* Quote: totals, PDF, insurance (before acceptance) */}
+      {shipment?.status === "priced" && (
+        <ShipQuotePanel shipId={shipId} trackingNumber={shipment.tracking_number} />
+      )}
+
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
@@ -424,6 +432,7 @@ export function ShipmentQuotesDetailView({ shipId }: { shipId: number }) {
                   {selectedItem?.containers?.length || 0}
                 </span>
               </div>
+              <QuoteTotalSummary shipId={shipId} />
             </div>
           </div>
           <DialogFooter>

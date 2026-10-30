@@ -38,7 +38,6 @@ import { useRejectedShipItems } from "@/app/modules/shipment/server/hooks/use-re
 import type { ShipItem } from "@/lib/zod/shipment.schema";
 import {
   XCircle,
-  Package,
   Info,
   ChevronLeft,
   ChevronRight,

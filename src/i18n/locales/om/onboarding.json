@@ -1,0 +1,204 @@
+{
+  "pending_toast": {
+    "title": "Dhaabbanni keessan ammallee hin raggaafamne",
+    "description": "Tajaajila kana fayyadamuuf galmee xumuraa. Gara fuula haala galmee keessanii isin geessaa jirra."
+  },
+  "common": {
+    "go_to_sign_in": "Gara seensaa deemaa",
+    "retry": "Irra deebi'aa yaalaa",
+    "refresh": "Haaromsi"
+  },
+  "signup": {
+    "title": "Dhaabbata keessan galmeessaa",
+    "subtitle": "Akkaawuntii ergaa (shipper) uumaa. Erga imeelii keessan mirkaneessitanii booda, sanadoota dhaabbataa sakatta'iinsaaf olkaa'aa.",
+    "company_section": "Dhaabbata",
+    "company_name": "Maqaa dhaabbataa",
+    "company_name_placeholder": "fkn Abebe Import & Export PLC",
+    "company_email": "Imeelii dhaabbataa",
+    "company_phone": "Bilbila dhaabbataa",
+    "phone_hint": "Lakkoofsota Itoophiyaa: +2519…, 09… ykn 9…",
+    "tin": "TIN",
+    "tin_hint": "Lakkoofsa eenyummaa kaffalaa gibiraa, lakkoofsa 10",
+    "trade_licence": "Lakkoofsa hayyama daldalaa",
+    "contact_section": "Abbaa akkaawuntii",
+    "contact_hint": "Namni kun imeelii fi jecha icciitii armaan gadiitiin seena, akkaawuntii dhaabbataas ni bulcha.",
+    "first_name": "Maqaa",
+    "last_name": "Maqaa abbaa",
+    "contact_email": "Imeelii (seensaaf)",
+    "contact_phone": "Bilbila harkaa",
+    "password": "Jecha icciitii",
+    "confirm_password": "Jecha icciitii mirkaneessaa",
+    "submit": "Akkaawuntii uumaa",
+    "submitting": "Akkaawuntiin uumamaa jira…",
+    "have_account": "Duraan galmooftaniirtuu?",
+    "success_title": "Imeelii keessan ilaalaa",
+    "success_message": "Galatoomaa. Odeeffannoon sirrii yoo ta'e, gara {{email}} liinkii mirkaneessaa ergineerra. Akkaawuntii keessan hojiirra oolchuuf banaa, achiis seenaatii sanadoota dhaabbataa olkaa'aa. Kuusaa spam illee ilaalaa.",
+    "resend_link": "Imeelii mirkaneessaa irra deebi'aa ergaa",
+    "failed": "Galmeen hin milkoofne. Maaloo odeeffannoo keessan mirkaneeffadhaatii irra deebi'aa yaalaa."
+  },
+  "resend": {
+    "title": "Imeelii mirkaneessaa irra deebi'aa ergaa",
+    "subtitle": "Imeelii ittiin galmooftan galchaa; liinkii haaraa isiniif ergina.",
+    "submit": "Liinkii ergaa",
+    "sending": "Ergamaa jira…",
+    "success": "Galmeen hin mirkanoofne imeelii kanaan yoo jiraate, liinkiin haaraan ergameera. Saanduqa ergaa fi kuusaa spam ilaalaa.",
+    "failed": "Liinkii erguu hin dandeenye. Maaloo irra deebi'aa yaalaa."
+  },
+  "verify_email": {
+    "title": "Mirkaneessa imeelii",
+    "verifying": "Imeeliin keessan mirkanaa'aa jira…",
+    "success": "Imeeliin keessan mirkanaa'eera. Itti fufuuf seenaatii sanadoota dhaabbataa olkaa'aa.",
+    "invalid": "Liinkiin kun sirrii miti, yeroon isaa darbeera ykn duraan itti fayyadamameera. Armaan gaditti liinkii haaraa gaafadhaa.",
+    "failed": "Imeelii keessan mirkaneessuu hin dandeenye. Maaloo irra deebi'aa yaalaa.",
+    "missing_token": "Liinkiin mirkaneessaa guutuu miti. Liinkii guutuu imeelii irraa banaa, ykn haaraa gaafadhaa."
+  },
+  "accept_invite": {
+    "title": "Garee keessanitti makamaa",
+    "subtitle": "Afeerraa fudhachuuf akkaawuntii keessan qopheessaa.",
+    "unknown_company": "Dhaabbata keessan",
+    "invited_as": "Afeerraa {{email}}f",
+    "expires": "Hanga {{date}}tti hojjeta",
+    "phone_optional": "Bilbila harkaa (filannoo)",
+    "submit": "Afeerraa fudhadhu",
+    "submitting": "Akkaawuntiin uumamaa jira…",
+    "success": "Akkaawuntiin keessan uumameera. Amma {{email}}n seenuu dandeessu.",
+    "invalid": "Liinkiin afeerraa kun sirrii miti, yeroon isaa darbeera ykn duraan itti fayyadamameera. Abbaa dhaabbataa afeerraa haaraa gaafadhaa.",
+    "failed": "Afeerraa fudhachuu hin dandeenye. Maaloo irra deebi'aa yaalaa."
+  },
+  "status": {
+    "email_unverified": {
+      "label": "Imeeliin hin mirkanoofne",
+      "title": "Imeelii keessan mirkaneessaa",
+      "description": "Liinkii mirkaneessaa isiniif ergine banaa."
+    },
+    "documents_required": {
+      "label": "Sanadoonni barbaachisu",
+      "title": "Sanadoota dhaabbataa olkaa'aa",
+      "description": "Sanadoota barbaachisan armaan gadii hunda olkaa'aa, achiis iyyannoo keessan sakatta'iinsaaf dhiyeessaa."
+    },
+    "submitted": {
+      "label": "Sakatta'iinsa irra",
+      "title": "Iyyannoon keessan sakatta'amaa jira",
+      "description": "Gareen keenya sanadoota keessan sakatta'aa jira. Yeroo dhaabbanni keessan raggaafamu imeeliin isin beeksifna; yeroo baay'ee guyyaa hojii tokko hanga lamaa fudhata."
+    },
+    "changes_requested": {
+      "label": "Jijjiiramni gaafatame",
+      "title": "Jijjiiramni gaafatame",
+      "description": "Gareen keenya jijjiirama tokko tokko barbaada. Yaadannoo armaan gadii dubbisaa, sanadoota keessan sirreessaatii irra deebi'aa dhiyeessaa."
+    },
+    "rejected": {
+      "label": "Didame",
+      "title": "Iyyannoon didame",
+      "description": "Iyyannoon keessan hin raggaafamne. Sababa armaan gadii dubbisaa, rakkoolee sirreessaatii irra deebi'aa dhiyeessaa."
+    },
+    "approved": {
+      "label": "Raggaafame",
+      "title": "Dhaabbanni keessan raggaafameera",
+      "description": "WeTruck guutummaatti fayyadamuu dandeessu."
+    }
+  },
+  "banner": {
+    "email_unverified": "Itti fufuuf imeelii keessan mirkaneessaa.",
+    "documents_required": "Fe'iinsa jalqabuuf sanadoota dhaabbataa olkaa'aatii sakatta'iinsaaf dhiyeessaa.",
+    "submitted": "Sanadoota keessan sakatta'aa jirra. Tajaajilli fe'iinsaa erga raggaafamee booda ni banama.",
+    "changes_requested": "Gareen keenya iyyannoo keessan irratti jijjiirama gaafateera.",
+    "rejected": "Iyyannoon keessan didameera. Sababa ilaalaatii irra deebi'aa dhiyeessaa.",
+    "approved": "Dhaabbanni keessan raggaafameera.",
+    "view_status": "Haala galmee ilaalaa"
+  },
+  "steps": {
+    "verify_email": "Imeelii mirkaneessuu",
+    "upload_documents": "Sanadoota olkaa'uu",
+    "submit": "Sakatta'iinsaaf dhiyeessuu",
+    "approval": "Raggaasisuu"
+  },
+  "page": {
+    "title": "Galmee dhaabbataa",
+    "subtitle": "Haala mirkaneessa dhaabbata keessanii",
+    "load_failed": "Haala galmee keessanii fe'uu hin dandeenye",
+    "review_reason": "Yaadannoo garee sakatta'iinsaa irraa",
+    "submitted_at": "Kan dhiyaate",
+    "approved_at": "Kan raggaafame",
+    "go_to_dashboard": "Gara daashboordiitti deemaa",
+    "upload_documents": "Sanadoota olkaa'aa"
+  },
+  "submit": {
+    "button": "Sakatta'iinsaaf dhiyeessaa",
+    "resubmit": "Irra deebi'aa dhiyeessaa",
+    "success": "Iyyannoon dhiyaateera. Sakatta'iinsi yeroo xumuramu imeeliin isin beeksifna.",
+    "failed": "Dhiyeessuun hin milkoofne. Maaloo irra deebi'aa yaalaa.",
+    "disabled_hint": "Dhiyeessuuf sanadoota barbaachisan hunda (kan hin jirre, didame ykn yeroon isaa darbe) olkaa'aa.",
+    "errors": {
+      "documents_missing": "Sanadoonni barbaachisan tokko tokko hin jiran. Olkaa'aatii irra deebi'aa yaalaa.",
+      "already_submitted": "Iyyannoon keessan duraanuu sakatta'amaa jira.",
+      "already_approved": "Dhaabbanni keessan duraanuu raggaafameera.",
+      "email_not_verified": "Maaloo dura imeelii keessan mirkaneessaa.",
+      "invalid_state": "Iyyannoon keessan amma dhiyaachuu hin danda'u. Fuula haaromsaatii irra deebi'aa yaalaa."
+    }
+  },
+  "documents": {
+    "title": "Sanadoota barbaachisan",
+    "subtitle": "Sanadni hundi gareen keenyaan ni sakatta'ama.",
+    "none": "Sanadni tokkollee hin barbaachisu.",
+    "uploaded_at": "Kan olkaa'ame {{date}}",
+    "expired_at": "Yeroon isaa kan darbe {{date}}",
+    "rejection_reason": "Sababa: {{reason}}",
+    "action_missing": "Ammallee hin olkaa'amne.",
+    "action_rejected": "Sanada sirreeffame olkaa'aa.",
+    "action_expired": "Sanada sirrii fi yeroon isaa hin darbin olkaa'aa.",
+    "manage_link": "Sanadoota bulchaa"
+  },
+  "document_state": {
+    "missing": "Hin jiru",
+    "pending": "Sakatta'iinsa eegaa jira",
+    "approved": "Raggaafame",
+    "rejected": "Didame",
+    "expired": "Yeroon darbe"
+  },
+  "document_types": {
+    "trade_licence": "Hayyama daldalaa",
+    "authorised_contact_person_company_id": "Waraqaa eenyummaa bakka bu'aa hayyamame",
+    "libre": "Liibree konkolaataa",
+    "driver_id": "Waraqaa eenyummaa konkolaachisaa",
+    "driver_license": "Hayyama konkolaachisuu",
+    "other": "Sanada biraa"
+  },
+  "team": {
+    "title": "Garee",
+    "subtitle": "Hiriyoota hojii keessan akkaawuntii WeTruck dhaabbata keessanii akka fayyadaman afeeraa.",
+    "invite_title": "Miseensa garee afeeraa",
+    "invite_subtitle": "Seensa mataa isaanii akka uumaniif liinkii imeeliin erginaaf.",
+    "first_name_optional": "Maqaa (filannoo)",
+    "last_name_optional": "Maqaa abbaa (filannoo)",
+    "send_invite": "Afeerraa ergaa",
+    "invite_sent": "Imeeliin kun afeeramuu kan danda'u yoo ta'e, afeerraan ergameera.",
+    "invite_failed": "Afeerraa erguu hin dandeenye. Maaloo irra deebi'aa yaalaa.",
+    "open_invitations": "Afeerraawwan banaa",
+    "open_invitations_hint": "Afeerraawwan ammallee hin fudhatamne.",
+    "no_invitations": "Afeerraan banaan hin jiru.",
+    "expires": "hanga {{date}}",
+    "revoke": "Haqi",
+    "revoke_title": "Afeerraa haquu?",
+    "revoke_message": "Liinkiin afeerraa gara {{email}} ergame hojjechuu ni dhaabata.",
+    "revoked": "Afeerraan haqameera.",
+    "revoke_failed": "Afeerraa haquu hin dandeenye.",
+    "load_failed": "Afeerraawwan fe'uu hin dandeenye.",
+    "owner_only_title": "Garee bulchuu kan danda'u abbaa akkaawuntii qofa",
+    "owner_only": "Nama dhaabbata keessan galmeesse miseensota garee akka afeeru gaafadhaa.",
+    "not_approved_title": "Ammallee hin argamu",
+    "errors": {
+      "too_many": "Har'a afeerraan baay'een ergameera. Maaloo boru yaalaa.",
+      "limit": "Gareen keessan baay'ina miseensotaa olaanaa irra ga'eera.",
+      "not_owner": "Afeerraawwan garee bulchuu kan danda'u abbaa dhaabbataa qofa.",
+      "not_approved": "Miseensota afeeruun dura dhaabbanni keessan raggaafamuu qaba.",
+      "not_found": "Afeerraan kun kana booda hin jiru."
+    }
+  },
+  "menu": {
+    "onboarding_status": "Haala galmee",
+    "team": "Garee",
+    "sign_out_all": "Meeshaalee hunda irraa ba'i",
+    "sign_out_all_title": "Bakka hunda irraa ba'uu?",
+    "sign_out_all_message": "Meeshaa kanaa fi meeshaalee biroo hunda irraa (appii moobaayilaa dabalatee) ni baatu."
+  }
+}

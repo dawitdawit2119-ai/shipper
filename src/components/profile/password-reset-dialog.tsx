@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
+import type * as z from "zod";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -24,28 +24,18 @@ import {
 import { Input } from "@/components/ui/input";
 import { Eye, EyeOff, Lock } from "lucide-react";
 import { toast } from "sonner";
-import { useRouter } from "next/navigation";
-import { request } from "@/lib/api-client";
-import i18n from "@/i18n";
+import { ApiError } from "@/lib/api-client";
+import { createChangePasswordSchema } from "@/lib/zod/auth.schema";
+import { changePassword } from "@/app/modules/auth/server/api/auth.api";
+import {
+  applyFieldErrors,
+  getApiErrorMessage,
+} from "@/app/modules/auth/lib/auth-errors";
 import { useTranslation } from "react-i18next";
 
-// Validation schema
-const passwordResetSchema = z
-  .object({
-    current_password: z
-      .string()
-      .min(8, "Password must be at least 8 characters"),
-    new_password: z.string().min(8, "Password must be at least 8 characters"),
-    confirm_password: z
-      .string()
-      .min(8, "Password must be at least 8 characters"),
-  })
-  .refine((data) => data.new_password === data.confirm_password, {
-    message: "Passwords don't match",
-    path: ["confirm_password"],
-  });
-
-type PasswordResetFormValues = z.infer<typeof passwordResetSchema>;
+type PasswordResetFormValues = z.infer<
+  ReturnType<typeof createChangePasswordSchema>
+>;
 
 interface PasswordResetDialogProps {
   open: boolean;
@@ -59,8 +49,8 @@ export function PasswordResetDialog({
   const [showCurrentPassword, setShowCurrentPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const router = useRouter();
   const { t } = useTranslation(["auth", "common"]);
+  const passwordResetSchema = useMemo(() => createChangePasswordSchema(t), [t]);
 
   const form = useForm<PasswordResetFormValues>({
     resolver: zodResolver(passwordResetSchema),
@@ -73,103 +63,47 @@ export function PasswordResetDialog({
 
   async function onSubmit(data: PasswordResetFormValues) {
     try {
-      // According to API spec, this endpoint requires JWT token in Authorization header
-      const { getAuthToken } = await import("@/lib/auth-token");
-      const token = getAuthToken();
-
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || "";
-
-      let result: { message: string } | undefined;
-      let error: string | undefined;
-      let status: number;
-
-      if (token) {
-        // Use JWT token in Authorization header as per API spec
-        const response = await fetch(`${API_URL}/auth/password-reset`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept-Language": i18n.language || "en",
-            Authorization: `Bearer ${token}`,
-          },
-          credentials: "include",
-          body: JSON.stringify({
-            current_password: data.current_password,
-            new_password: data.new_password,
-          }),
-        });
-
-        status = response.status;
-        const responseData = await response.json();
-
-        if (!response.ok) {
-          error =
-            responseData.detail ||
-            responseData.message ||
-            "Failed to reset password";
-        } else {
-          result = responseData;
-        }
-      } else {
-        // Fallback to using request function (cookies) if no token found
-        const response = await request<{ message: string }>(
-          "/auth/password-reset",
-          {
-            method: "POST",
-            body: JSON.stringify({
-              current_password: data.current_password,
-              new_password: data.new_password,
-            }),
-          },
-        );
-        result = response.data;
-        error = response.error;
-        status = response.status;
-      }
-
-      if (error || status !== 200 || !result) {
-        // Handle specific error cases
-        if (status === 403) {
-          form.setError("current_password", {
-            type: "manual",
-            message: t("errors.current_password_incorrect"),
-          });
-          return;
-        }
-
-        if (status === 401) {
-          toast.error(t("toasts.auth_error"), {
-            description: t("errors.auth_expired"),
-          });
-          router.push("/sign-in");
-          return;
-        }
-
-        // Handle validation errors
-        if (status === 422) {
-          const errorMessage = error || t("errors.validation_error");
-          toast.error(t("toasts.validation_error"), {
-            description: errorMessage,
-          });
-          return;
-        }
-
-        throw new Error(error || t("errors.password_reset_failed"));
-      }
-
-      toast.success(t("toasts.success"), {
-        description: result.message || t("errors.password_changed"),
+      // Returns fresh tokens (all other sessions are revoked); changePassword stores them.
+      const result = await changePassword({
+        current_password: data.current_password,
+        new_password: data.new_password,
       });
 
-      // Reset form and close dialog
+      toast.success(t("toasts.success"), {
+        description: result?.message || t("errors.password_changed"),
+      });
       form.reset();
       onOpenChange(false);
     } catch (error) {
+      if (error instanceof ApiError && error.status === 403) {
+        form.setError("current_password", {
+          type: "manual",
+          message: t("errors.current_password_incorrect"),
+        });
+        return;
+      }
+      if (error instanceof ApiError && error.status === 422) {
+        if (
+          !applyFieldErrors(error, form.setError, [
+            "current_password",
+            "new_password",
+          ])
+        ) {
+          toast.error(t("toasts.validation_error"), {
+            description: t("errors.validation_error"),
+          });
+        }
+        return;
+      }
+      // 401 after a failed refresh: api-client already redirects to /sign-in
+      if (error instanceof ApiError && error.status === 401) {
+        toast.error(t("toasts.auth_error"), {
+          description: t("errors.auth_expired"),
+        });
+        return;
+      }
       toast.error(t("toasts.error"), {
-        description:
-          error instanceof Error
-            ? error.message
-            : t("errors.password_reset_failed"),
+        description: getApiErrorMessage(error, t, "auth:errors.password_reset_failed"),
       });
     }
   }
@@ -253,7 +187,7 @@ export function PasswordResetDialog({
                     </div>
                   </FormControl>
                   <p className="text-sm text-muted-foreground">
-                    {t("change_password.password_hint")}
+                    {t("validation.password_policy_hint", { chars: "@$!%*?&#" })}
                   </p>
                   <FormMessage />
                 </FormItem>

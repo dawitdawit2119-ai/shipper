@@ -36,16 +36,24 @@ interface Props {
   shipId: number;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** Pre-selected type (e.g. when replacing a rejected document) */
+  defaultType?: ShipmentDocumentType;
+  /** Document types that already exist for this ship (upload replaces them) */
+  existingTypes?: string[];
 }
+
+export type { ShipmentDocumentType };
 
 export function UploadShipmentDocumentDialog({
   shipId,
   open,
   onOpenChange,
+  defaultType = "BILL_OF_LADING",
+  existingTypes = [],
 }: Props) {
   const { t } = useTranslation(["shipment", "common"]);
   const [file, setFile] = useState<File | null>(null);
-  const [type, setType] = useState<ShipmentDocumentType>("BILL_OF_LADING");
+  const [type, setType] = useState<ShipmentDocumentType>(defaultType);
   const [uploadError, setUploadError] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -55,9 +63,12 @@ export function UploadShipmentDocumentDialog({
     if (!open) {
       setFile(null);
       setUploadError(null);
-      setType("BILL_OF_LADING");
+    } else {
+      setType(defaultType);
     }
-  }, [open]);
+  }, [open, defaultType]);
+
+  const replacing = existingTypes.includes(type);
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -96,6 +107,12 @@ export function UploadShipmentDocumentDialog({
                 </SelectContent>
               </Select>
             </div>
+
+            <p className="text-xs text-muted-foreground">
+              {replacing
+                ? t("shipment:doc_review.replace_notice")
+                : t("shipment:doc_review.upload_notice")}
+            </p>
 
             {/* File picker */}
             <div className="space-y-2">

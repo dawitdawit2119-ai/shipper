@@ -21,5 +21,191 @@
   "price_requested_for": "Fe'umsa #{{id}}f gatiin gaafatame",
   "review_quotes": "Gatii dhiyoo geejjibsitootaa irraa dhufan ilaalaa.",
   "review_now": "Amma ilaali >",
-  "view_all_priced": "Fe'umsaalee gatii qaban hunda ilaali"
+  "view_all_priced": "Fe'umsaalee gatii qaban hunda ilaali",
+  "optional": "filannoo",
+  "unavailable": "Amma hin argamu",
+  "no_data_period": "Yeroo kanaaf daataan hin jiru",
+  "partial_data": "Lakkoofsonni tokko tokko fe'amuu waan hin dandeenyeef akka hin argamne agarsiifamaniiru.",
+  "errors": {
+    "network": "Sarvarii qaqqabuu hin dandeenye. Walqunnamtii keessan mirkaneessaa.",
+    "request_failed": "Gaaffiin hin milkoofne",
+    "load_failed": "Daataa kana fe'uu hin dandeenye"
+  },
+  "nav": {
+    "dashboard": "Daashboordii",
+    "claims": "Balaawwan fi gaaffii beenyaa",
+    "ratings": "Madaallii",
+    "settings": "Qindaa'ina beeksisaa"
+  },
+  "period": {
+    "label": "Yeroo",
+    "last_days": "Guyyoota {{count}} darban",
+    "custom": "Filannoo",
+    "from": "Irraa",
+    "to": "Hanga",
+    "apply": "Raawwadhu",
+    "showing": "{{from}} – {{to}}"
+  },
+  "units": {
+    "hours": "sa'aatii {{count}}",
+    "days": "guyyaa {{count}}",
+    "days_hours": "guyyaa {{days}} sa'aatii {{hours}}"
+  },
+  "status": {
+    "unknown": "Hin beekamu",
+    "created": "Uumame",
+    "price_requested": "Gatiin gaafatame",
+    "priced": "Gatiin kenname",
+    "accepted_by_shipper": "Fudhatame",
+    "rejected_by_shipper": "Didame",
+    "allocated": "Ramadame",
+    "ready_for_pickup": "Fe'uuf qophaa'e",
+    "in_transit": "Karaa irra",
+    "delivered": "Ga'e",
+    "completed": "Xumurame",
+    "started": "Jalqabame",
+    "picked_up": "Fe'ame",
+    "cancelled": "Haqame",
+    "not_started": "Hin jalqabamne",
+    "documents_submitted": "Sanadoonni galfaman",
+    "under_assessment": "Madaallii irra",
+    "duty_assessed": "Gibirri madaalame",
+    "duty_paid": "Gibirri kaffalame",
+    "inspection": "Sakatta'iinsa",
+    "released": "Gadhiifame",
+    "held": "Qabame"
+  },
+  "kpi": {
+    "shipments": "Fe'umsaalee",
+    "shipments_hint": "{{created}} uumaman · {{completed}} xumuraman",
+    "in_transit": "Karaa irra",
+    "in_transit_hint": "Konteenaroota amma karaa irra jiran",
+    "late": "Kan turan",
+    "late_hint": "{{count}} yeroo isaanii booda ni ga'u jedhamee eegama",
+    "on_time": "Yeroon kan ga'an",
+    "on_time_hint": "{{total}} keessaa {{on_time}}",
+    "spend": "Baasii",
+    "spend_hint": "Garee konkolaataa {{count}} fudhatame",
+    "invoices_due": "Nagahee kaffalamu",
+    "invoices_overdue": "{{count}} yeroon isaa darbe ({{amount}})",
+    "invoices_outstanding": "Nagahee banaa {{count}}",
+    "demurrage": "Balaa dimarejii",
+    "demurrage_hint": "{{accruing}} dabalaa jiru · {{warning}} daangaatti dhihaatan",
+    "customs": "Kastamii irraa gadhiifaman",
+    "customs_hint": "{{held}} qabaman · {{in_progress}} adeemsa irra"
+  },
+  "in_transit": {
+    "title": "Karaa irra",
+    "subtitle": "Kan turan dura, achiis akka yeroo ga'umsaatti",
+    "empty": "Wanti karaa irra jiru hin jiru",
+    "empty_hint": "Konteenaroonni karaa irra jiran asitti mul'atu.",
+    "late": "Ture",
+    "eta": "Yeroo ga'umsaa",
+    "due": "Daangaa",
+    "remaining_km": "km {{km}} hafe",
+    "more": "+{{count}} dabalataa"
+  },
+  "by_status": {
+    "title": "Fe'umsaalee akka haalaatti"
+  },
+  "delivery": {
+    "title": "Raawwii geejjibaa",
+    "delivered": "Kan ga'an",
+    "on_time": "Yeroon",
+    "avg_late": "Turtii giddugaleessaa"
+  },
+  "routes": {
+    "title": "Yeroo imala giddugaleessaa karaa tokkoon",
+    "subtitle": "Fe'uu irraa hanga geessuutti",
+    "empty": "Yeroo kana keessa geejjibni hin jiru",
+    "delivered": "{{count}} ga'an",
+    "median": "Giddugaleessa",
+    "on_time": "Yeroon"
+  },
+  "money": {
+    "title": "Maallaqa",
+    "freight": "Kaffaltii geejjibaa",
+    "returning_fees": "Kaffaltii deebisuu konteenaraa",
+    "total": "Baasii waliigalaa",
+    "outstanding": "Kan hin kaffalamne",
+    "overdue": "Yeroon darbe",
+    "due_7_days": "Guyyaa 7 keessatti",
+    "next_due": "Guyyaa kaffaltii itti aanu",
+    "demurrage_to_date": "Dimarejii hanga ammaatti",
+    "demurrage_projected": "Hanga {{date}} tilmaamame"
+  },
+  "customs": {
+    "title": "Haala kastamii"
+  },
+  "ratings": {
+    "title": "Madaallii",
+    "subtitle": "Geejjibdoota isiniif geessan madaalaa, akkaataa isin madaalamtan ilaalaa.",
+    "my_summary": "Dhaabbata koo",
+    "summary_title": "Cuunfaa madaallii",
+    "summary_unavailable": "Cuunfaan dhaabbata keessanii amma hin argamu.",
+    "tab_pending": "Kan madaalamu",
+    "tab_given": "Kan kenne",
+    "tab_received": "Kan fudhadhe",
+    "pending_empty": "Wanti madaalamu hin jiru",
+    "pending_empty_hint": "Konkolaattonni ga'anii fi hin madaalamne asitti mul'atu.",
+    "given_empty": "Hanga ammaatti nama tokkollee hin madaalle",
+    "received_empty": "Hanga ammaatti madaalliin hin dhufne",
+    "transporter_n": "Geejjibaa #{{id}}",
+    "item_n": "Garee konkolaataa #{{id}}",
+    "shipment": "Fe'umsa #{{id}}",
+    "given_line": "Dhaabbata #{{org}} · garee #{{item}}",
+    "received_line": "{{role}} irraa · garee #{{item}}",
+    "role": {
+      "shipper": "ergaa",
+      "transporter": "geejjibaa"
+    },
+    "rate_button": "Geejjibaa madaali",
+    "dialog_title": "Geejjibaa madaali",
+    "dialog_title_named": "{{name}} madaali",
+    "dialog_subtitle": "Garee #{{item}}",
+    "dialog_subtitle_tracking": "{{tracking}} · garee #{{item}}",
+    "your_rating": "Madaallii keessan",
+    "stars_label": "Urjiilee",
+    "star_n": "Urjii {{count}}",
+    "stars_required": "Urjii 1 hanga 5 filadhaa",
+    "star_label": {
+      "1": "Baay'ee gadi aanaa",
+      "2": "Gadi aanaa",
+      "3": "Giddugaleessa",
+      "4": "Gaarii",
+      "5": "Baay'ee gaarii"
+    },
+    "tags_label": "Maaltu mul'ate?",
+    "tags_hint": "Filannoo, kan ilaallatu filadhaa",
+    "comment": "Yaada",
+    "comment_placeholder": "Wanta geejjibaan ykn kanneen biroo beekuu qaban",
+    "submit": "Madaallii ergi",
+    "saved": "Galatoomaa, madaalliin keessan olkaa'ameera",
+    "already_rated": "Geejjiba kana duraan madaaltaniirtu",
+    "not_delivered": "Madaaluun kan danda'amu erga ga'ee booda qofa",
+    "count": "Madaallii {{count}}",
+    "verified": "Mirkanaa'e",
+    "not_verified": "Hin mirkanoofne",
+    "missing_docs": "Kan hir'atu: {{docs}}",
+    "docs": {
+      "trade_licence": "Hayyama daldalaa",
+      "authorised_contact_person_company_id": "Eenyummaa bakka bu'aa"
+    },
+    "tags": {
+      "on_time": "Yeroon",
+      "late": "Ture",
+      "damage": "Fe'umsi miidhame",
+      "no_damage": "Miidhaan hin jiru",
+      "communication": "Walqunnamtii gaarii",
+      "poor_communication": "Walqunnamtii gadi aanaa",
+      "professional_driver": "Konkolaachisaa ogeessa",
+      "documents_complete": "Sanadoonni guutuu",
+      "good_condition_truck": "Konkolaataa haala gaarii irra jiru",
+      "cargo_ready": "Fe'umsi qophaa'e",
+      "loading_delay": "Turtii fe'uu",
+      "clear_instructions": "Qajeelfama ifa ta'e",
+      "fast_payment": "Kaffaltii saffisaa",
+      "documents_ready": "Sanadoonni qophaa'an"
+    }
+  }
 }

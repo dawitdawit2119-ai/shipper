@@ -1,0 +1,76 @@
+{
+  "page": {
+    "title": "ፋይናንስ",
+    "subtitle": "ደረሰኞችዎ፣ የክፍያ ማብቂያ ቀናት እና የብድር ውሎች።"
+  },
+  "credit": {
+    "title": "የብድር ውሎች",
+    "description": "ከWeTruck የደንበኞች አገልግሎት ጋር የተስማሙበት።",
+    "credit_days": "የክፍያ ጊዜ",
+    "days_one": "{{count}} ቀን",
+    "days_other": "{{count}} ቀናት",
+    "due_on_issue": "ሲወጣ የሚከፈል",
+    "billing_cycle": "የሂሳብ አከፋፈል ዑደት",
+    "credit_limit": "የብድር ገደብ",
+    "no_limit": "ገደብ የለም",
+    "outstanding": "ያልተከፈለ",
+    "available": "ቀሪ፦ {{amount}}"
+  },
+  "billing_cycle": {
+    "per_ship": "ለእያንዳንዱ ጭነት አንድ ደረሰኝ",
+    "monthly": "ወርሃዊ ደረሰኝ"
+  },
+  "status": {
+    "all": "ሁሉም",
+    "draft": "ረቂቅ",
+    "issued": "የወጣ",
+    "paid": "የተከፈለ",
+    "overdue": "ጊዜው ያለፈ"
+  },
+  "invoices": {
+    "title": "ደረሰኞች",
+    "description": "የጭነት ዋጋ፣ የመመለሻ ክፍያ እና ኢንሹራንስ።",
+    "empty_title": "እስካሁን ደረሰኝ የለም",
+    "empty_description": "ደረሰኝ የሚዘጋጀው የአንድ ጭነት ሁሉም ኮንቴይነሮች ሲደርሱ ነው (ወርሃዊ ከሆነ በወሩ መጨረሻ)።",
+    "empty_filtered": "በዚህ ሁኔታ ያለ ደረሰኝ የለም።"
+  },
+  "invoice": {
+    "number": "ደረሰኝ",
+    "status": "ሁኔታ",
+    "issued": "የወጣበት ቀን",
+    "due_date": "የመክፈያ ቀን",
+    "subtotal": "ንዑስ ድምር",
+    "vat": "ተ.እ.ታ",
+    "total": "ጠቅላላ",
+    "draft_label": "ረቂቅ #{{id}}",
+    "back": "ወደ ደረሰኞች ተመለስ",
+    "period": "የሂሳብ ጊዜ {{start}} – {{end}}",
+    "download_pdf": "ደረሰኙን (PDF) አውርድ",
+    "download_failed": "ደረሰኙን ማውረድ አልተቻለም",
+    "overdue_notice": "ይህ ደረሰኝ በ{{date}} መከፈል ነበረበት፤ ጊዜው አልፏል። እባክዎ ይክፈሉ ወይም ድጋፍ ሰጪን ያነጋግሩ።",
+    "credit_days": "የክፍያ ጊዜ",
+    "paid_at": "የተከፈለበት ቀን",
+    "reference": "የክፍያ ማጣቀሻ",
+    "currency": "ምንዛሪ",
+    "invalid_id": "የደረሰኝ ሊንኩ ትክክል አይደለም።"
+  },
+  "lines": {
+    "title": "የደረሰኝ ዝርዝሮች",
+    "empty": "ይህ ደረሰኝ ዝርዝር የለውም።",
+    "type": "ዓይነት",
+    "description": "መግለጫ",
+    "shipment": "ጭነት",
+    "amount": "መጠን",
+    "shipment_ref": "ጭነት #{{id}}"
+  },
+  "line_type": {
+    "freight": "የጭነት ዋጋ",
+    "returning_fee": "የመመለሻ ክፍያ",
+    "insurance": "የጭነት ኢንሹራንስ"
+  },
+  "pagination": {
+    "summary": "ገጽ {{page}} ከ{{pages}} · {{total}} ደረሰኞች",
+    "previous": "ቀዳሚ ገጽ",
+    "next": "ቀጣይ ገጽ"
+  }
+}

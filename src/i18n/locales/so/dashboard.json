@@ -21,5 +21,191 @@
   "price_requested_for": "Qiimo ayaa loo codsaday xamuulka #{{id}}",
   "review_quotes": "Dib u eeg qiimayaasha ugu dambeeyay.",
   "review_now": "Hadda dib u eeg >",
-  "view_all_priced": "Arag dhammaan xamuulaha la qiimayay"
+  "view_all_priced": "Arag dhammaan xamuulaha la qiimayay",
+  "optional": "ikhtiyaari",
+  "unavailable": "Hadda lama heli karo",
+  "no_data_period": "Xog looma hayo muddadan",
+  "partial_data": "Tirooyin qaar lama soo rarin, waxaana loo muujiyey kuwo aan la heli karin.",
+  "errors": {
+    "network": "Lama gaari karo server-ka. Hubi xiriirkaaga.",
+    "request_failed": "Codsigu wuu fashilmay",
+    "load_failed": "Xogtan lama soo rari karin"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "claims": "Shilalka & sheegashooyinka",
+    "ratings": "Qiimeyn",
+    "settings": "Dejinta ogeysiisyada"
+  },
+  "period": {
+    "label": "Muddo",
+    "last_days": "{{count}}-kii maalmood ee la soo dhaafay",
+    "custom": "Gaar",
+    "from": "Laga bilaabo",
+    "to": "Ilaa",
+    "apply": "Codso",
+    "showing": "{{from}} – {{to}}"
+  },
+  "units": {
+    "hours": "{{count}} saacadood",
+    "days": "{{count}} maalmood",
+    "days_hours": "{{days}} maalmood {{hours}} saacadood"
+  },
+  "status": {
+    "unknown": "Lama yaqaan",
+    "created": "La sameeyey",
+    "price_requested": "Qiimo la codsaday",
+    "priced": "La qiimeeyey",
+    "accepted_by_shipper": "La aqbalay",
+    "rejected_by_shipper": "La diiday",
+    "allocated": "La qoondeeyey",
+    "ready_for_pickup": "Diyaar u ah qaadis",
+    "in_transit": "Waddada ku jira",
+    "delivered": "La gaarsiiyey",
+    "completed": "La dhammeeyey",
+    "started": "La bilaabay",
+    "picked_up": "La qaaday",
+    "cancelled": "La joojiyey",
+    "not_started": "Lama bilaabin",
+    "documents_submitted": "Dukumentiyo la gudbiyey",
+    "under_assessment": "Qiimeyn ku jira",
+    "duty_assessed": "Canshuur la qiimeeyey",
+    "duty_paid": "Canshuur la bixiyey",
+    "inspection": "Baaritaan",
+    "released": "La sii daayey",
+    "held": "La hayo"
+  },
+  "kpi": {
+    "shipments": "Xamuulaha",
+    "shipments_hint": "{{created}} la sameeyey · {{completed}} la dhammeeyey muddada",
+    "in_transit": "Waddada ku jira",
+    "in_transit_hint": "Konteenarada hadda waddada ku jira",
+    "late": "Daahay",
+    "late_hint": "{{count}} la filayo inay gaaraan wakhtiga kadib",
+    "on_time": "Wakhtigii lagu gaarsiiyey",
+    "on_time_hint": "{{on_time}} ka mid ah {{total}} gaarsiin",
+    "spend": "Kharash",
+    "spend_hint": "{{count}} koox baabuur oo la aqbalay",
+    "invoices_due": "Biilasha la bixinayo",
+    "invoices_overdue": "{{count}} dib u dhacay ({{amount}})",
+    "invoices_outstanding": "{{count}} biil oo furan",
+    "demurrage": "Demurrage khatar ku jira",
+    "demurrage_hint": "{{accruing}} kordhaya · {{warning}} u dhow xadka",
+    "customs": "Kastamka laga sii daayey",
+    "customs_hint": "{{held}} la hayo · {{in_progress}} socda"
+  },
+  "in_transit": {
+    "title": "Waddada ku jira",
+    "subtitle": "Kuwa daahay marka hore, kadib ETA",
+    "empty": "Waxba waddada kuma jiraan",
+    "empty_hint": "Konteenarada socda halkan ayay ka muuqan doonaan.",
+    "late": "Daahay",
+    "eta": "ETA",
+    "due": "Wakhtiga",
+    "remaining_km": "{{km}} km ayaa haray",
+    "more": "+{{count}} kale"
+  },
+  "by_status": {
+    "title": "Xamuulaha xaaladda"
+  },
+  "delivery": {
+    "title": "Waxqabadka gaarsiinta",
+    "delivered": "La gaarsiiyey",
+    "on_time": "Wakhtigii",
+    "avg_late": "Celceliska daahitaanka"
+  },
+  "routes": {
+    "title": "Celceliska wakhtiga socdaalka waddo kasta",
+    "subtitle": "Laga bilaabo qaadista ilaa gaarsiinta",
+    "empty": "Wax gaarsiin ah kuma jirto muddadan",
+    "delivered": "{{count}} la gaarsiiyey",
+    "median": "Dhexdhexaad",
+    "on_time": "Wakhtigii"
+  },
+  "money": {
+    "title": "Lacag",
+    "freight": "Kharashka gaadiidka",
+    "returning_fees": "Khidmadda celinta konteenarka",
+    "total": "Wadarta kharashka",
+    "outstanding": "Aan la bixin",
+    "overdue": "Dib u dhacay",
+    "due_7_days": "7 maalmood gudahood",
+    "next_due": "Taariikhda xigta",
+    "demurrage_to_date": "Demurrage ilaa hadda",
+    "demurrage_projected": "La saadaaliyey {{date}}"
+  },
+  "customs": {
+    "title": "Xaaladda kastamka"
+  },
+  "ratings": {
+    "title": "Qiimeyn",
+    "subtitle": "Qiimee gaadiid-qaadayaasha kuu gaarsiiyey oo arag sida lagugu qiimeeyey.",
+    "my_summary": "Ururkayga",
+    "summary_title": "Soo koobidda qiimeynta",
+    "summary_unavailable": "Soo koobidda ururkaaga hadda lama heli karo.",
+    "tab_pending": "In la qiimeeyo",
+    "tab_given": "La bixiyey",
+    "tab_received": "La helay",
+    "pending_empty": "Wax la qiimeeyo ma jiraan",
+    "pending_empty_hint": "Baabuurta la gaarsiiyey ee aadan qiimeyn halkan ayay ka muuqan doonaan.",
+    "given_empty": "Weli qofna ma qiimeyn",
+    "received_empty": "Weli qiimeyn lama helin",
+    "transporter_n": "Gaadiid-qaade #{{id}}",
+    "item_n": "Kooxda baabuurta #{{id}}",
+    "shipment": "Xamuul #{{id}}",
+    "given_line": "Urur #{{org}} · koox #{{item}}",
+    "received_line": "Ka yimid {{role}} · koox #{{item}}",
+    "role": {
+      "shipper": "diraha",
+      "transporter": "gaadiid-qaadaha"
+    },
+    "rate_button": "Qiimee gaadiid-qaadaha",
+    "dialog_title": "Qiimee gaadiid-qaadaha",
+    "dialog_title_named": "Qiimee {{name}}",
+    "dialog_subtitle": "Koox #{{item}}",
+    "dialog_subtitle_tracking": "{{tracking}} · koox #{{item}}",
+    "your_rating": "Qiimeyntaada",
+    "stars_label": "Xiddigo",
+    "star_n": "{{count}} xiddigood",
+    "stars_required": "Dooro 1 ilaa 5 xiddigood",
+    "star_label": {
+      "1": "Aad u liita",
+      "2": "Liita",
+      "3": "Caadi",
+      "4": "Wanaagsan",
+      "5": "Aad u wanaagsan"
+    },
+    "tags_label": "Maxaa muuqday?",
+    "tags_hint": "Ikhtiyaari, dooro kuwa khuseeya",
+    "comment": "Faallo",
+    "comment_placeholder": "Wax ay tahay in gaadiid-qaadaha ama kuwa kale ogaadaan",
+    "submit": "Dir qiimeynta",
+    "saved": "Mahadsanid, qiimeyntaada waa la keydiyey",
+    "already_rated": "Horey ayaad u qiimeysay gaarsiintan",
+    "not_delivered": "Waxaad qiimeyn kartaa kaliya gaarsiinta kadib",
+    "count": "{{count}} qiimeyn",
+    "verified": "La xaqiijiyey",
+    "not_verified": "Lama xaqiijin",
+    "missing_docs": "Maqan: {{docs}}",
+    "docs": {
+      "trade_licence": "Shatiga ganacsiga",
+      "authorised_contact_person_company_id": "Aqoonsiga qofka xiriirka"
+    },
+    "tags": {
+      "on_time": "Wakhtigii",
+      "late": "Daahay",
+      "damage": "Xamuul dhaawacmay",
+      "no_damage": "Dhaawac ma jiro",
+      "communication": "Xiriir wanaagsan",
+      "poor_communication": "Xiriir liita",
+      "professional_driver": "Darawal xirfad leh",
+      "documents_complete": "Dukumentiyo dhammaystiran",
+      "good_condition_truck": "Baabuur xaalad wanaagsan",
+      "cargo_ready": "Xamuul diyaar ah",
+      "loading_delay": "Daahitaan rarid",
+      "clear_instructions": "Tilmaamo cad",
+      "fast_payment": "Lacag bixin degdeg ah",
+      "documents_ready": "Dukumentiyo diyaar ah"
+    }
+  }
 }

@@ -25,7 +25,8 @@ const STATUS_TAB_VALUES = [
   "created",
   "price_requested",
   "priced",
-  "accepted",
+  // Backend ContainerStatusEnum value ("accepted" is not a valid filter and returned 422)
+  "accepted_by_shipper",
 ] as const;
 
 function useFormatters() {
@@ -58,8 +59,14 @@ function statusClassName(status: string | undefined) {
     return "bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-200 border-0";
   if (status === "priced")
     return "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200 border-0";
-  if (status === "accepted")
+  if (status === "accepted" || status === "accepted_by_shipper" || status === "allocated")
     return "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200 border-0";
+  if (status === "ready_for_pickup" || status === "in_transit")
+    return "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-200 border-0";
+  if (status === "delivered" || status === "completed")
+    return "bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border-0";
+  if (status === "rejected_by_shipper")
+    return "bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-200 border-0";
   return "";
 }
 
@@ -75,7 +82,7 @@ export function ContainersView() {
         ? t("common:all")
         : t(
             `shipment:tabs.${
-              value === "price_requested" ? "price_requested" : value
+              value === "accepted_by_shipper" ? "accepted" : value
             }`,
           ),
   }));

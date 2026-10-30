@@ -1,0 +1,76 @@
+{
+  "page": {
+    "title": "ፋይናንስ",
+    "subtitle": "ቅብሊትካ፣ ናይ ክፍሊት ዕለታት ከምኡውን ናይ ልቓሕ ውዕላት።"
+  },
+  "credit": {
+    "title": "ናይ ልቓሕ ውዕላት",
+    "description": "ምስ ናይ WeTruck ኣገልግሎት ዓማዊል ዝተሰማማዕኩምሉ።",
+    "credit_days": "ናይ ክፍሊት ግዜ",
+    "days_one": "{{count}} መዓልቲ",
+    "days_other": "{{count}} መዓልታት",
+    "due_on_issue": "ምስ ተዋህበ ዝኽፈል",
+    "billing_cycle": "ዑደት ሕሳብ",
+    "credit_limit": "ደረት ልቓሕ",
+    "no_limit": "ደረት የብሉን",
+    "outstanding": "ዘይተኸፍለ",
+    "available": "ዘሎ፦ {{amount}}"
+  },
+  "billing_cycle": {
+    "per_ship": "ንነፍሲ ወከፍ ጽዕነት ሓደ ቅብሊት",
+    "monthly": "ወርሓዊ ቅብሊት"
+  },
+  "status": {
+    "all": "ኩሉ",
+    "draft": "ረቂቕ",
+    "issued": "ዝተዋህበ",
+    "paid": "ዝተኸፍለ",
+    "overdue": "ግዜኡ ዝሓለፈ"
+  },
+  "invoices": {
+    "title": "ቅብሊታት",
+    "description": "ዋጋ ጽዕነት፣ ናይ ምምላስ ክፍሊት ከምኡውን ውሕስነት።",
+    "empty_title": "ክሳብ ሕጂ ቅብሊት የለን",
+    "empty_description": "ቅብሊት ዝዳሎ ኩሎም ኮንቴነራት ሓደ ጽዕነት ምስ በጽሑ እዩ (ወርሓዊ እንተኾይኑ ኣብ መወዳእታ ወርሒ)።",
+    "empty_filtered": "በዚ ኩነታት ዘሎ ቅብሊት የለን።"
+  },
+  "invoice": {
+    "number": "ቅብሊት",
+    "status": "ኩነታት",
+    "issued": "ዝተዋህበሉ",
+    "due_date": "ናይ ክፍሊት ዕለት",
+    "subtotal": "ንኡስ ድምር",
+    "vat": "VAT",
+    "total": "ጠቕላላ",
+    "draft_label": "ረቂቕ #{{id}}",
+    "back": "ናብ ቅብሊታት ተመለስ",
+    "period": "ግዜ ሕሳብ {{start}} – {{end}}",
+    "download_pdf": "ቅብሊት (PDF) ኣውርድ",
+    "download_failed": "ቅብሊት ምውራድ ኣይተኻእለን",
+    "overdue_notice": "እዚ ቅብሊት ብ{{date}} ክኽፈል ነይርዎ፣ ግዜኡ ሓሊፉ እዩ። በጃኹም ክፈሉ ወይ ደገፍ ተወከሱ።",
+    "credit_days": "ናይ ክፍሊት ግዜ",
+    "paid_at": "ዝተኸፍለሉ",
+    "reference": "መወከሲ ክፍሊት",
+    "currency": "ባጤራ",
+    "invalid_id": "ናይ ቅብሊት ሊንክ ቅኑዕ ኣይኮነን።"
+  },
+  "lines": {
+    "title": "ዝርዝር ቅብሊት",
+    "empty": "እዚ ቅብሊት ዝርዝር የብሉን።",
+    "type": "ዓይነት",
+    "description": "መግለጺ",
+    "shipment": "ጽዕነት",
+    "amount": "መጠን",
+    "shipment_ref": "ጽዕነት #{{id}}"
+  },
+  "line_type": {
+    "freight": "ዋጋ ጽዕነት",
+    "returning_fee": "ናይ ምምላስ ክፍሊት",
+    "insurance": "ውሕስነት ጽዕነት"
+  },
+  "pagination": {
+    "summary": "ገጽ {{page}} ካብ {{pages}} · {{total}} ቅብሊታት",
+    "previous": "ዝሓለፈ ገጽ",
+    "next": "ዝቕጽል ገጽ"
+  }
+}

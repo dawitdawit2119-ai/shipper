@@ -1,0 +1,160 @@
+{
+  "title": "Balaawwan fi gaaffii beenyaa",
+  "subtitle": "Rakkoo fe'umsaa gabaasaa, beenyaa gaafadhaa.",
+  "tabs": {
+    "incidents": "Balaawwan",
+    "claims": "Gaaffii beenyaa"
+  },
+  "filters": {
+    "all_statuses": "Haala hunda"
+  },
+  "incident_type": {
+    "breakdown": "Caccabuu",
+    "accident": "Balaa",
+    "theft": "Hatama",
+    "damage": "Miidhaa",
+    "delay": "Turtii",
+    "customs": "Kastamii",
+    "other": "Kan biroo"
+  },
+  "severity": {
+    "low": "Gadi aanaa",
+    "medium": "Giddugaleessa",
+    "high": "Ol aanaa",
+    "critical": "Baay'ee hamaa"
+  },
+  "incident_status": {
+    "open": "Banaa",
+    "investigating": "Qorannaa irra",
+    "resolved": "Furame",
+    "closed": "Cufame"
+  },
+  "claim_type": {
+    "cargo_damage": "Miidhaa fe'umsaa",
+    "cargo_loss": "Badiinsa fe'umsaa",
+    "delay": "Turtii",
+    "other": "Kan biroo"
+  },
+  "claim_status": {
+    "draft": "Wixinee",
+    "submitted": "Galfame",
+    "under_review": "Gamaggama irra",
+    "approved": "Raggaasifame",
+    "rejected": "Didame",
+    "settled": "Kaffalame"
+  },
+  "against": {
+    "transporter": "Geejjibaa",
+    "insurer": "Inshuraansii",
+    "platform": "Pilaatfoormii"
+  },
+  "roles": {
+    "shipper": "Ergaa",
+    "transporter": "Geejjibaa",
+    "customer_support": "Deeggarsa maamilaa",
+    "admin": "Bulchaa"
+  },
+  "report": {
+    "button": "Balaa gabaasi",
+    "title": "Balaa gabaasaa",
+    "subtitle": "Waan ta'e nutti himaa. Suuraa fi sanadoota dabaluu dandeessu.",
+    "submit": "Gabaasi",
+    "uploading": "Faayiloonni fe'amaa jiru…",
+    "success": "Balaan gabaafameera",
+    "uploaded_partial": "Balaan gabaafameera, garuu faayilii {{count}} fe'uu hin dandeenye. Fuula balaa irraa dabalaa."
+  },
+  "fields": {
+    "shipment": "Fe'umsa",
+    "shipment_placeholder": "Fe'umsa filadhaa",
+    "no_shipments": "Fe'umsi hin argamne",
+    "ship_item": "Garee konkolaataa",
+    "ship_item_hint": "Rakkoon konkolaataa tokko irratti yoo ta'e garee filadhaa",
+    "ship_item_option": "Garee #{{id}} · konteenara {{count}}",
+    "whole_shipment": "Fe'umsa guutuu",
+    "container": "Konteenara",
+    "no_container": "Konteenarri addaa hin jiru",
+    "type": "Gosa",
+    "type_placeholder": "Maaltu ta'e?",
+    "severity": "Ulfaatina",
+    "occurred_at": "Yoom ta'e?",
+    "location": "Bakka",
+    "location_placeholder": "fkn. daangaa Galaafii bira",
+    "title": "Mata duree gabaabaa",
+    "description": "Ibsa",
+    "description_placeholder": "Waan ta'e, miidhaa mul'ate ibsaa…",
+    "optional": "filannoo",
+    "against": "Beenyaa irraa",
+    "against_hint": "Beenyaan geejjibaa irraa kaffaltii isaa irraa hir'ifama; kan inshuraansii inshuraansii fe'umsa keessanii fayyadama.",
+    "against_no_item": "Garee konkolaataa waliin waan hin hidhamneef inshuraansii qofa irraa gaafatamuu danda'a.",
+    "claim_type": "Gosa beenyaa",
+    "claim_type_placeholder": "Gosa filadhaa",
+    "claimed_amount": "Hanga gaafatame",
+    "claim_description": "Bal'ina",
+    "claim_description_placeholder": "Hanga kana akkamitti shallagdan? Meeshaalee miidhaman ykn badan tarreessaa."
+  },
+  "validation": {
+    "ship_required": "Fe'umsa filadhaa",
+    "type_required": "Gosa balaa filadhaa",
+    "occurred_required": "Guyyaa fi sa'aatii galchaa",
+    "occurred_future": "Yeroon gara fuulduraa ta'uu hin danda'u",
+    "too_long": "Baay'ee dheeraa (qubee {{max}} hin caalin)",
+    "claim_type_required": "Gosa beenyaa filadhaa",
+    "amount_format": "Hanga akka 15000 ykn 15000.50 galchaa",
+    "amount_positive": "Hangi 0 caaluu qaba"
+  },
+  "attachments": {
+    "title": "Suuraa fi sanadoota",
+    "take_photo": "Suuraa kaasi",
+    "choose_files": "Faayiloota filadhu",
+    "allowed_types": "JPG, PNG, TIFF ykn PDF, tokkoon tokkoon hanga {{mb}} MB",
+    "remove": "Haqi",
+    "too_big": "Faayiloonni {{mb}} MB caalan darbaniiru",
+    "uploaded": "Faayilii {{count}} fe'ame",
+    "none": "Hanga ammaatti maxxansi hin jiru",
+    "photo": "Suuraa",
+    "open": "Bani",
+    "delete": "Haqi",
+    "delete_confirm": "Maxxansa kana haquu?",
+    "deleted": "Maxxansi haqameera",
+    "upload_count": "Faayilii {{count}} fe'i"
+  },
+  "incident": {
+    "number": "Balaa #{{id}}",
+    "shipment": "Fe'umsa #{{id}}",
+    "item": "Garee #{{id}}",
+    "back": "Balaawwan hunda",
+    "not_found": "Balaan kun hin argamne ykn ilaaluu hin dandeessan.",
+    "reported_by": "Kan gabaase",
+    "resolution": "Furmaata",
+    "empty": "Balaan gabaafame hin jiru",
+    "empty_hint": "Fe'umsa irratti rakkoon yoo uumame asitti gabaasaa."
+  },
+  "claim": {
+    "title": "Gaaffii beenyaa",
+    "create": "Beenyaa gaafadhu",
+    "none_for_incident": "Balaa kanaaf hanga ammaatti gaaffiin beenyaa hin dhiyaanne.",
+    "empty": "Hanga ammaatti gaaffiin beenyaa hin jiru",
+    "empty_hint": "Beenyaa gaafachuuf balaa tokko banaa.",
+    "save_draft": "Wixinee olkaa'i",
+    "submit": "Gaaffii galchi",
+    "submit_note": "Wixineen ammallee sirreeffamuu danda'a. Erga galfamee booda gareen keenya ni gamaggama, hangi jijjiiramuu hin danda'u.",
+    "saved_toast": "Gaaffiin akka wixineetti olkaa'ame",
+    "submitted_toast": "Gaaffiin galfameera",
+    "edit": "Sirreessi",
+    "edit_title": "Gaaffii {{number}} sirreessi",
+    "claimed": "Kan gaafatame",
+    "approved": "Hanga raggaasifame",
+    "submitted_at": "Kan galfame",
+    "decided_at": "Kan murtaa'e",
+    "settled_at": "Kan kaffalame",
+    "settlement_reference": "Wabii kaffaltii",
+    "decision_note": "Yaadannoo murtee",
+    "view_incident": "Balaa ilaali",
+    "progress": "Adeemsa gaaffii"
+  },
+  "errors": {
+    "report_failed": "Balaa gabaasuu hin dandeenye",
+    "upload_failed": "Fe'uun hin milkoofne",
+    "claim_failed": "Gaaffii olkaa'uu hin dandeenye"
+  }
+}

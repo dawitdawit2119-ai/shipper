@@ -1,0 +1,76 @@
+{
+  "page": {
+    "title": "Maaliyadda",
+    "subtitle": "Qaansheegyadaada, taariikhaha lacag-bixinta iyo shuruudaha deynta."
+  },
+  "credit": {
+    "title": "Shuruudaha deynta",
+    "description": "Lagu heshiiyey adeegga macaamiisha WeTruck.",
+    "credit_days": "Muddada lacag-bixinta",
+    "days_one": "{{count}} maalin",
+    "days_other": "{{count}} maalmood",
+    "due_on_issue": "Waa la bixinayaa marka la soo saaro",
+    "billing_cycle": "Wareegga biilka",
+    "credit_limit": "Xadka deynta",
+    "no_limit": "Xad ma leh",
+    "outstanding": "Lagu leeyahay",
+    "available": "Diyaar: {{amount}}"
+  },
+  "billing_cycle": {
+    "per_ship": "Hal qaansheeg shixnad kasta",
+    "monthly": "Qaansheeg bille ah"
+  },
+  "status": {
+    "all": "Dhammaan",
+    "draft": "Qabyo",
+    "issued": "La soo saaray",
+    "paid": "La bixiyey",
+    "overdue": "Waqtigii dhaafay"
+  },
+  "invoices": {
+    "title": "Qaansheegyada",
+    "description": "Kirada rarka, khidmadda celinta iyo caymiska.",
+    "empty_title": "Weli qaansheeg ma jiro",
+    "empty_description": "Qaansheeg waxaa la sameeyaa marka dhammaan konteenarada shixnadda la gaarsiiyo (ama dhammaadka bisha haddii biilku bille yahay).",
+    "empty_filtered": "Ma jiraan qaansheegyo xaaladdan ah."
+  },
+  "invoice": {
+    "number": "Qaansheeg",
+    "status": "Xaalad",
+    "issued": "La soo saaray",
+    "due_date": "Taariikhda bixinta",
+    "subtotal": "Wadar-hoosaad",
+    "vat": "VAT",
+    "total": "Wadarta",
+    "draft_label": "Qabyo #{{id}}",
+    "back": "Ku noqo qaansheegyada",
+    "period": "Muddada biilka {{start}} – {{end}}",
+    "download_pdf": "Soo deji qaansheegga (PDF)",
+    "download_failed": "Qaansheegga lama soo dejin karo",
+    "overdue_notice": "Qaansheeggan waxaa la rabay in la bixiyo {{date}}, waqtigiina wuu dhaafay. Fadlan bixi ama la xiriir taageerada.",
+    "credit_days": "Muddada lacag-bixinta",
+    "paid_at": "La bixiyey",
+    "reference": "Tixraaca lacag-bixinta",
+    "currency": "Lacagta",
+    "invalid_id": "Xiriirka qaansheegga ma saxna."
+  },
+  "lines": {
+    "title": "Faahfaahinta qaansheegga",
+    "empty": "Qaansheeggan faahfaahin ma leh.",
+    "type": "Nooca",
+    "description": "Sharaxaad",
+    "shipment": "Shixnad",
+    "amount": "Qaddarka",
+    "shipment_ref": "Shixnad #{{id}}"
+  },
+  "line_type": {
+    "freight": "Kirada rarka",
+    "returning_fee": "Khidmadda celinta",
+    "insurance": "Caymiska xamuulka"
+  },
+  "pagination": {
+    "summary": "Bogga {{page}} ee {{pages}} · {{total}} qaansheeg",
+    "previous": "Boggii hore",
+    "next": "Bogga xiga"
+  }
+}

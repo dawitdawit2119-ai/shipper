@@ -1,0 +1,76 @@
+{
+  "page": {
+    "title": "Finance",
+    "subtitle": "Your invoices, payment due dates and credit terms."
+  },
+  "credit": {
+    "title": "Credit terms",
+    "description": "Agreed with WeTruck customer support.",
+    "credit_days": "Payment terms",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "due_on_issue": "Due on issue",
+    "billing_cycle": "Billing cycle",
+    "credit_limit": "Credit limit",
+    "no_limit": "No limit",
+    "outstanding": "Outstanding",
+    "available": "Available: {{amount}}"
+  },
+  "billing_cycle": {
+    "per_ship": "One invoice per shipment",
+    "monthly": "Monthly invoice"
+  },
+  "status": {
+    "all": "All",
+    "draft": "Draft",
+    "issued": "Issued",
+    "paid": "Paid",
+    "overdue": "Overdue"
+  },
+  "invoices": {
+    "title": "Invoices",
+    "description": "Freight, returning fees and insurance billed to you.",
+    "empty_title": "No invoices yet",
+    "empty_description": "An invoice is created when every container of a shipment is delivered (or at month end on monthly billing).",
+    "empty_filtered": "No invoices with this status."
+  },
+  "invoice": {
+    "number": "Invoice",
+    "status": "Status",
+    "issued": "Issued",
+    "due_date": "Due date",
+    "subtotal": "Subtotal",
+    "vat": "VAT",
+    "total": "Total",
+    "draft_label": "Draft #{{id}}",
+    "back": "Back to invoices",
+    "period": "Billing period {{start}} – {{end}}",
+    "download_pdf": "Download invoice PDF",
+    "download_failed": "Could not download the invoice",
+    "overdue_notice": "This invoice was due on {{date}} and is overdue. Please pay it or contact support.",
+    "credit_days": "Payment terms",
+    "paid_at": "Paid on",
+    "reference": "Payment reference",
+    "currency": "Currency",
+    "invalid_id": "Invalid invoice link."
+  },
+  "lines": {
+    "title": "Invoice lines",
+    "empty": "This invoice has no lines.",
+    "type": "Type",
+    "description": "Description",
+    "shipment": "Shipment",
+    "amount": "Amount",
+    "shipment_ref": "Shipment #{{id}}"
+  },
+  "line_type": {
+    "freight": "Freight",
+    "returning_fee": "Returning fee",
+    "insurance": "Cargo insurance"
+  },
+  "pagination": {
+    "summary": "Page {{page}} of {{pages}} · {{total}} invoices",
+    "previous": "Previous page",
+    "next": "Next page"
+  }
+}

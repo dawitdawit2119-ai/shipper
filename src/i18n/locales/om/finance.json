@@ -1,0 +1,76 @@
+{
+  "page": {
+    "title": "Faayinaansii",
+    "subtitle": "Nagahee kaffaltii, guyyaa kaffaltii fi haalota liqii kee."
+  },
+  "credit": {
+    "title": "Haalota liqii",
+    "description": "Tajaajila maamiltootaa WeTruck waliin kan waliigaltan.",
+    "credit_days": "Yeroo kaffaltii",
+    "days_one": "Guyyaa {{count}}",
+    "days_other": "Guyyoota {{count}}",
+    "due_on_issue": "Yeroo kenname kaffalama",
+    "billing_cycle": "Marsaa herregaa",
+    "credit_limit": "Daangaa liqii",
+    "no_limit": "Daangaa hin qabu",
+    "outstanding": "Kan hin kaffalamne",
+    "available": "Kan hafe: {{amount}}"
+  },
+  "billing_cycle": {
+    "per_ship": "Geejjiba tokkoof nagahee tokko",
+    "monthly": "Nagahee ji'aa"
+  },
+  "status": {
+    "all": "Hunda",
+    "draft": "Qophii",
+    "issued": "Kan kenname",
+    "paid": "Kan kaffalame",
+    "overdue": "Yeroon darbe"
+  },
+  "invoices": {
+    "title": "Nagahee",
+    "description": "Gatii geejjibaa, kaffaltii deebisuu fi inshuraansii.",
+    "empty_title": "Ammaaf nagaheen hin jiru",
+    "empty_description": "Nagaheen kan qophaa'u yeroo konteenaroonni geejjiba tokkoo hundi ga'anidha (kan ji'aa yoo ta'e dhuma ji'aatti).",
+    "empty_filtered": "Haala kanaan nagaheen hin jiru."
+  },
+  "invoice": {
+    "number": "Nagahee",
+    "status": "Haala",
+    "issued": "Kan kenname",
+    "due_date": "Guyyaa kaffaltii",
+    "subtotal": "Ida'ama xiqqaa",
+    "vat": "VAT",
+    "total": "Waliigala",
+    "draft_label": "Qophii #{{id}}",
+    "back": "Gara nagaheetti deebi'i",
+    "period": "Yeroo herregaa {{start}} – {{end}}",
+    "download_pdf": "Nagahee (PDF) buusi",
+    "download_failed": "Nagahee buusuun hin danda'amne",
+    "overdue_notice": "Nagaheen kun {{date}} kaffalamuu qaba ture; yeroon isaa darbeera. Maaloo kaffalaa ykn deeggarsa qunnamaa.",
+    "credit_days": "Yeroo kaffaltii",
+    "paid_at": "Kan kaffalame",
+    "reference": "Wabii kaffaltii",
+    "currency": "Maallaqa",
+    "invalid_id": "Liinkiin nagahee sirrii miti."
+  },
+  "lines": {
+    "title": "Tarreeffama nagahee",
+    "empty": "Nagaheen kun tarreeffama hin qabu.",
+    "type": "Gosa",
+    "description": "Ibsa",
+    "shipment": "Geejjiba",
+    "amount": "Hanga",
+    "shipment_ref": "Geejjiba #{{id}}"
+  },
+  "line_type": {
+    "freight": "Gatii geejjibaa",
+    "returning_fee": "Kaffaltii deebisuu",
+    "insurance": "Inshuraansii fe'iinsaa"
+  },
+  "pagination": {
+    "summary": "Fuula {{page}} kan {{pages}} · nagahee {{total}}",
+    "previous": "Fuula duraa",
+    "next": "Fuula itti aanu"
+  }
+}

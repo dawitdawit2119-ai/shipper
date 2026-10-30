@@ -30,6 +30,7 @@ import {
   originDestinationEnum,
 } from "@/lib/zod/shipment.schema";
 import { useCreateShipment } from "@/app/modules/shipment/server/hooks/use-create-shipment";
+import { RoutePriceEstimate } from "./price-estimate-card";
 import { Package } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
@@ -104,6 +105,8 @@ export function CreateShipmentForm({ onSuccess }: CreateShipmentFormProps) {
   // Watch country values to update region options
   const pickupCountry = watch("pickup_facility.country");
   const deliveryCountry = watch("delivery_facility.country");
+  const watchedOrigin = watch("origin") as string | undefined;
+  const watchedDestination = watch("destination") as string | undefined;
 
   // Get region options based on selected country
   const pickupRegions = pickupCountry
@@ -276,6 +279,9 @@ export function CreateShipmentForm({ onSuccess }: CreateShipmentFormProps) {
               )}
             </div>
           </div>
+
+          {/* Instant price estimate for the chosen route */}
+          <RoutePriceEstimate origin={watchedOrigin} destination={watchedDestination} />
 
           <Separator />
 

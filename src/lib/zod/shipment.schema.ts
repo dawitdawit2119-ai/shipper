@@ -14,6 +14,7 @@ export const originDestinationEnum = z.enum([
   "hawassa",
   "shashemene",
   "djibouti",
+  "djibouti_port",
 ]);
 
 
@@ -213,3 +214,52 @@ export type ShipmentTracking = z.infer<typeof shipmentTrackingSchema>;
 export type ShipmentTrackingResponse = z.infer<
   typeof shipmentTrackingResponseSchema
 >;
+
+/* -------------------------------------------------------------------------- */
+/* Shipment templates (repeat bookings)                                        */
+/* -------------------------------------------------------------------------- */
+
+export const templateContainerSpecSchema = z.object({
+  container_size: z.enum(["twenty_feet", "forty_feet"]),
+  container_type: z.enum(["dry", "reefer", "open_top", "tank"]),
+  gross_weight: z.number({ error: "Gross weight is required" }).gt(0, "Gross weight must be greater than 0"),
+  is_returning: z.boolean(),
+  quantity: z
+    .number({ error: "Quantity is required" })
+    .int()
+    .min(1, "At least 1")
+    .max(30, "At most 30"),
+});
+
+export const shipTemplateFormSchema = z
+  .object({
+    name: z.string().trim().min(1, "Name is required").max(255),
+    origin: originDestinationEnum,
+    destination: originDestinationEnum,
+    notes: z.string().max(1000).optional(),
+    container_specs: z.array(templateContainerSpecSchema).max(30),
+  })
+  .refine((d) => d.origin !== d.destination, {
+    message: "Origin and destination cannot be the same",
+    path: ["destination"],
+  });
+
+export const createShipFromTemplateSchema = z
+  .object({
+    pickup_date: z.string().min(1, "Pickup date is required"),
+    delivery_date: z.string().min(1, "Delivery date is required"),
+    bill_of_lading_number: z.string().max(100).optional(),
+    include_containers: z.boolean(),
+    assign_clearing_agent: z.boolean(),
+    insurance_declared_value: z.string().optional(),
+    /** One list per container spec; empty strings become backend placeholders */
+    container_numbers: z.array(z.array(z.string().max(100))),
+  })
+  .refine(
+    (d) => new Date(d.delivery_date).getTime() >= new Date(d.pickup_date).getTime(),
+    { message: "Delivery date must be on or after pickup date", path: ["delivery_date"] },
+  );
+
+export type TemplateContainerSpecInput = z.infer<typeof templateContainerSpecSchema>;
+export type ShipTemplateFormInput = z.infer<typeof shipTemplateFormSchema>;
+export type CreateShipFromTemplateInput = z.infer<typeof createShipFromTemplateSchema>;

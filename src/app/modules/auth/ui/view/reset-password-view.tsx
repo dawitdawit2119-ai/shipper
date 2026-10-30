@@ -1,20 +1,29 @@
 "use client";
 
-import { Card, CardContent } from "@/components/ui/card";
-import { ResetPasswordForm } from "../components/reset-password-form";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
+import { AuthCard, AuthPageFallback } from "@/components/auth/auth-card";
+import { ResetPasswordForm } from "../components/reset-password-form";
 
-export function ResetPasswordView() {
+function ResetPasswordContent() {
   const { t } = useTranslation("auth");
+  const params = useSearchParams();
 
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <Card className="w-full max-w-md">
-        <CardContent className="p-6 space-y-4">
-          <h2 className="text-xl font-bold">{t("reset_password.title")}</h2>
-          <ResetPasswordForm />
-        </CardContent>
-      </Card>
-    </div>
+    <AuthCard
+      title={t("reset_password.title")}
+      subtitle={t("reset_password.subtitle")}
+    >
+      <ResetPasswordForm initialEmail={params.get("email") ?? ""} />
+    </AuthCard>
+  );
+}
+
+export function ResetPasswordView() {
+  return (
+    <Suspense fallback={<AuthPageFallback />}>
+      <ResetPasswordContent />
+    </Suspense>
   );
 }

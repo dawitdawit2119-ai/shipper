@@ -28,6 +28,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useAcceptedShipItems } from "@/app/modules/shipment/server/hooks/use-accepted-ship-items";
+import { ShipItemStatusBadge } from "./ship-status-badge";
+import { RateTransporterButton } from "@/app/modules/ratings/ui/components/rate-transporter-button";
 import { useCompleteShipItem } from "@/app/modules/shipment/server/hooks/use-complete-ship-item";
 import { useRejectedShipItems } from "@/app/modules/shipment/server/hooks/use-rejected-ship-items";
 import { UploadedDocsCell } from "@/app/modules/shipment/ui/components/uploaded-docs-cell";
@@ -350,10 +352,14 @@ export function AcceptedShipItemsTable({
                         <UploadedDocsCell shipItems={[item]} />
                       </TableCell>
                       <TableCell className="text-right">
-                        <Badge variant="secondary" className="gap-1">
-                          <CheckCircle2 className="h-3 w-3" />
-                          {t("common:status.accepted")}
-                        </Badge>
+                        <div className="flex items-center justify-end gap-2">
+                          <ShipItemStatusBadge
+                            status={(item as { status?: string }).status ?? "accepted_by_shipper"}
+                          />
+                          {(item as { status?: string }).status === "delivered" && (
+                            <RateTransporterButton shipItemId={item.id} size="sm" variant="outline" />
+                          )}
+                        </div>
                       </TableCell>
                     </TableRow>
                   );

@@ -26,7 +26,14 @@
     "created": "UUMAME",
     "price_requested": "GATIIN GAAFATAME",
     "priced": "GATIIN KENNAME",
-    "accepted": "FUDHATAME"
+    "accepted": "FUDHATAME",
+    "accepted_by_shipper": "FUDHATAME",
+    "rejected_by_shipper": "DIDDAME",
+    "allocated": "RAMADAME",
+    "ready_for_pickup": "FE'UUF QOPHAA'E",
+    "in_transit": "IMALA IRRA",
+    "delivered": "GA'E",
+    "completed": "XUMURAME"
   },
   "delete": {
     "title": "Konteenara Haquu?",

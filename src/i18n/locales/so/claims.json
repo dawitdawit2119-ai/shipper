@@ -1,0 +1,160 @@
+{
+  "title": "Shilalka & sheegashooyinka",
+  "subtitle": "Soo sheeg dhibaatooyinka xamuulka oo codso magdhow.",
+  "tabs": {
+    "incidents": "Shilal",
+    "claims": "Sheegashooyin"
+  },
+  "filters": {
+    "all_statuses": "Dhammaan xaaladaha"
+  },
+  "incident_type": {
+    "breakdown": "Cillad",
+    "accident": "Shil",
+    "theft": "Xatooyo",
+    "damage": "Dhaawac",
+    "delay": "Daahitaan",
+    "customs": "Kastam",
+    "other": "Kale"
+  },
+  "severity": {
+    "low": "Hoose",
+    "medium": "Dhexe",
+    "high": "Sare",
+    "critical": "Aad u halis ah"
+  },
+  "incident_status": {
+    "open": "Furan",
+    "investigating": "Baaritaan",
+    "resolved": "La xalliyey",
+    "closed": "Xiran"
+  },
+  "claim_type": {
+    "cargo_damage": "Dhaawaca xamuulka",
+    "cargo_loss": "Lumitaanka xamuulka",
+    "delay": "Daahitaan",
+    "other": "Kale"
+  },
+  "claim_status": {
+    "draft": "Qabyo",
+    "submitted": "La gudbiyey",
+    "under_review": "Dib-u-eegis",
+    "approved": "La ansixiyey",
+    "rejected": "La diiday",
+    "settled": "La bixiyey"
+  },
+  "against": {
+    "transporter": "Gaadiid-qaade",
+    "insurer": "Caymiska",
+    "platform": "Barxadda"
+  },
+  "roles": {
+    "shipper": "Diraha",
+    "transporter": "Gaadiid-qaade",
+    "customer_support": "Taageerada macaamiisha",
+    "admin": "Maamule"
+  },
+  "report": {
+    "button": "Soo sheeg shil",
+    "title": "Soo sheeg shil",
+    "subtitle": "Noo sheeg waxa dhacay. Waxaad ku dari kartaa sawirro iyo dukumentiyo.",
+    "submit": "Soo sheeg",
+    "uploading": "Faylasha waa la rarayaa…",
+    "success": "Shilka waa la soo sheegay",
+    "uploaded_partial": "Shilka waa la soo sheegay, laakiin {{count}} fayl lama rari karin. Ka dar bogga shilka."
+  },
+  "fields": {
+    "shipment": "Xamuul",
+    "shipment_placeholder": "Dooro xamuul",
+    "no_shipments": "Xamuul lama helin",
+    "ship_item": "Kooxda baabuurta",
+    "ship_item_hint": "Dooro kooxda haddii dhibaatadu ku jirto hal baabuur",
+    "ship_item_option": "Koox #{{id}} · {{count}} konteenar",
+    "whole_shipment": "Xamuulka oo dhan",
+    "container": "Konteenar",
+    "no_container": "Konteenar gaar ah ma jiro",
+    "type": "Nooca",
+    "type_placeholder": "Maxaa dhacay?",
+    "severity": "Culayska",
+    "occurred_at": "Goorma ayuu dhacay?",
+    "location": "Goobta",
+    "location_placeholder": "tusaale u dhow xadka Galafi",
+    "title": "Cinwaan gaaban",
+    "description": "Sharaxaad",
+    "description_placeholder": "Sharax waxa dhacay, dhaawaca la arkay…",
+    "optional": "ikhtiyaari",
+    "against": "Sheegasho ka dhan ah",
+    "against_hint": "Sheegashada gaadiid-qaadaha waxaa laga jarayaa lacagtiisa; tan caymiska waxay isticmaashaa caymiska xamuulkaaga.",
+    "against_no_item": "Kooxda baabuurta kuma xirna, sidaas darteed caymiska kaliya ayaa la sheegan karaa.",
+    "claim_type": "Nooca sheegashada",
+    "claim_type_placeholder": "Dooro nooca",
+    "claimed_amount": "Qadarka la sheeganayo",
+    "claim_description": "Faahfaahin",
+    "claim_description_placeholder": "Sidee u xisaabisay qadarka? Qor alaabta dhaawacantay ama lumay."
+  },
+  "validation": {
+    "ship_required": "Dooro xamuul",
+    "type_required": "Dooro nooca shilka",
+    "occurred_required": "Geli taariikhda iyo saacadda",
+    "occurred_future": "Wakhtigu ma noqon karo mustaqbal",
+    "too_long": "Aad u dheer (ugu badnaan {{max}} xaraf)",
+    "claim_type_required": "Dooro nooca sheegashada",
+    "amount_format": "Geli qadar sida 15000 ama 15000.50",
+    "amount_positive": "Qadarku waa inuu ka weynaadaa 0"
+  },
+  "attachments": {
+    "title": "Sawirro & dukumentiyo",
+    "take_photo": "Qaad sawir",
+    "choose_files": "Dooro faylal",
+    "allowed_types": "JPG, PNG, TIFF ama PDF, ilaa {{mb}} MB mid kasta",
+    "remove": "Ka saar",
+    "too_big": "Faylasha ka weyn {{mb}} MB waa laga booday",
+    "uploaded": "{{count}} fayl ayaa la raray",
+    "none": "Weli lifaaq ma jiro",
+    "photo": "Sawir",
+    "open": "Fur",
+    "delete": "Tirtir",
+    "delete_confirm": "Tirtir lifaaqan?",
+    "deleted": "Lifaaqa waa la tirtiray",
+    "upload_count": "Rar {{count}} fayl"
+  },
+  "incident": {
+    "number": "Shil #{{id}}",
+    "shipment": "Xamuul #{{id}}",
+    "item": "Koox #{{id}}",
+    "back": "Dhammaan shilalka",
+    "not_found": "Shilkan lama helin ama ma arki kartid.",
+    "reported_by": "Waxaa soo sheegay",
+    "resolution": "Xallin",
+    "empty": "Shil lama soo sheegin",
+    "empty_hint": "Haddii wax khaldamaan, halkan ka soo sheeg."
+  },
+  "claim": {
+    "title": "Sheegashooyin",
+    "create": "Gudbi sheegasho",
+    "none_for_incident": "Weli sheegasho looma gudbin shilkan.",
+    "empty": "Weli sheegasho ma jirto",
+    "empty_hint": "Fur shil si aad u gudbiso sheegasho.",
+    "save_draft": "Keydi qabyo",
+    "submit": "Gudbi sheegashada",
+    "submit_note": "Qabyada weli waa la beddeli karaa. Marka la gudbiyo, kooxdayadu way eegaysaa, qadarkana lama beddeli karo.",
+    "saved_toast": "Sheegashada waxaa loo keydiyey qabyo",
+    "submitted_toast": "Sheegashada waa la gudbiyey",
+    "edit": "Beddel",
+    "edit_title": "Beddel sheegashada {{number}}",
+    "claimed": "La sheegtay",
+    "approved": "Qadarka la ansixiyey",
+    "submitted_at": "La gudbiyey",
+    "decided_at": "Go'aan la gaaray",
+    "settled_at": "La bixiyey",
+    "settlement_reference": "Tixraaca bixinta",
+    "decision_note": "Qoraalka go'aanka",
+    "view_incident": "Arag shilka",
+    "progress": "Horumarka sheegashada"
+  },
+  "errors": {
+    "report_failed": "Shilka lama soo sheegi karin",
+    "upload_failed": "Raridda way fashilantay",
+    "claim_failed": "Sheegashada lama keydin karin"
+  }
+}

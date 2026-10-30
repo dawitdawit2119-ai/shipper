@@ -26,7 +26,14 @@
     "created": "CREATED",
     "price_requested": "PRICE REQUESTED",
     "priced": "PRICED",
-    "accepted": "ACCEPTED"
+    "accepted": "ACCEPTED",
+    "accepted_by_shipper": "ACCEPTED",
+    "rejected_by_shipper": "REJECTED",
+    "allocated": "ALLOCATED",
+    "ready_for_pickup": "READY FOR PICKUP",
+    "in_transit": "IN TRANSIT",
+    "delivered": "DELIVERED",
+    "completed": "COMPLETED"
   },
   "delete": {
     "title": "Delete Container?",

@@ -38,6 +38,32 @@ import omOrganization from "./om/organization.json";
 import omDashboard from "./om/dashboard.json";
 import omValidation from "./om/validation.json";
 
+import enOnboarding from "./en/onboarding.json";
+import enFinance from "./en/finance.json";
+import enOperations from "./en/operations.json";
+import enClaims from "./en/claims.json";
+import enSettings from "./en/settings.json";
+import amOnboarding from "./am/onboarding.json";
+import amFinance from "./am/finance.json";
+import amOperations from "./am/operations.json";
+import amClaims from "./am/claims.json";
+import amSettings from "./am/settings.json";
+import soOnboarding from "./so/onboarding.json";
+import soFinance from "./so/finance.json";
+import soOperations from "./so/operations.json";
+import soClaims from "./so/claims.json";
+import soSettings from "./so/settings.json";
+import tiOnboarding from "./ti/onboarding.json";
+import tiFinance from "./ti/finance.json";
+import tiOperations from "./ti/operations.json";
+import tiClaims from "./ti/claims.json";
+import tiSettings from "./ti/settings.json";
+import omOnboarding from "./om/onboarding.json";
+import omFinance from "./om/finance.json";
+import omOperations from "./om/operations.json";
+import omClaims from "./om/claims.json";
+import omSettings from "./om/settings.json";
+
 export const resources = {
   en: {
     common: enCommon,
@@ -47,6 +73,11 @@ export const resources = {
     organization: enOrganization,
     dashboard: enDashboard,
     validation: enValidation,
+    onboarding: enOnboarding,
+    finance: enFinance,
+    operations: enOperations,
+    claims: enClaims,
+    settings: enSettings,
   },
   am: {
     common: amCommon,
@@ -56,6 +87,11 @@ export const resources = {
     organization: amOrganization,
     dashboard: amDashboard,
     validation: amValidation,
+    onboarding: amOnboarding,
+    finance: amFinance,
+    operations: amOperations,
+    claims: amClaims,
+    settings: amSettings,
   },
   so: {
     common: soCommon,
@@ -65,6 +101,11 @@ export const resources = {
     organization: soOrganization,
     dashboard: soDashboard,
     validation: soValidation,
+    onboarding: soOnboarding,
+    finance: soFinance,
+    operations: soOperations,
+    claims: soClaims,
+    settings: soSettings,
   },
   ti: {
     common: tiCommon,
@@ -74,6 +115,11 @@ export const resources = {
     organization: tiOrganization,
     dashboard: tiDashboard,
     validation: tiValidation,
+    onboarding: tiOnboarding,
+    finance: tiFinance,
+    operations: tiOperations,
+    claims: tiClaims,
+    settings: tiSettings,
   },
   om: {
     common: omCommon,
@@ -83,5 +129,10 @@ export const resources = {
     organization: omOrganization,
     dashboard: omDashboard,
     validation: omValidation,
+    onboarding: omOnboarding,
+    finance: omFinance,
+    operations: omOperations,
+    claims: omClaims,
+    settings: omSettings,
   },
 } as const;

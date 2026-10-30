@@ -1,0 +1,160 @@
+{
+  "title": "ሓደጋታትን ጠለባት ካሕሳን",
+  "subtitle": "ኣብ ጽዕነት ዘጋጠሙ ጸገማት ሓብሩን ካሕሳ ሕተቱን።",
+  "tabs": {
+    "incidents": "ሓደጋታት",
+    "claims": "ጠለባት ካሕሳ"
+  },
+  "filters": {
+    "all_statuses": "ኩሎም ኩነታት"
+  },
+  "incident_type": {
+    "breakdown": "ብልሽት",
+    "accident": "ሓደጋ ትራፊክ",
+    "theft": "ስርቂ",
+    "damage": "ጉድኣት",
+    "delay": "ምድንጓይ",
+    "customs": "ጉምሩክ",
+    "other": "ካልእ"
+  },
+  "severity": {
+    "low": "ትሑት",
+    "medium": "ማእከላይ",
+    "high": "ልዑል",
+    "critical": "ኣዝዩ ኣሰካፊ"
+  },
+  "incident_status": {
+    "open": "ክፉት",
+    "investigating": "ኣብ መጽናዕቲ",
+    "resolved": "ተፈቲሑ",
+    "closed": "ተዓጽዩ"
+  },
+  "claim_type": {
+    "cargo_damage": "ጉድኣት ጽዕነት",
+    "cargo_loss": "ምጥፋእ ጽዕነት",
+    "delay": "ምድንጓይ",
+    "other": "ካልእ"
+  },
+  "claim_status": {
+    "draft": "ንድፊ",
+    "submitted": "ቀሪቡ",
+    "under_review": "ኣብ ገምጋም",
+    "approved": "ጸዲቑ",
+    "rejected": "ተነጺጉ",
+    "settled": "ተኸፊሉ"
+  },
+  "against": {
+    "transporter": "ኣጓዓዚ",
+    "insurer": "ትካል መድሕን",
+    "platform": "ፕላትፎርም"
+  },
+  "roles": {
+    "shipper": "ለኣኺ",
+    "transporter": "ኣጓዓዚ",
+    "customer_support": "ደገፍ ዓማዊል",
+    "admin": "ኣመሓዳሪ"
+  },
+  "report": {
+    "button": "ሓደጋ ሓብር",
+    "title": "ሓደጋ ሓብሩ",
+    "subtitle": "ዘጋጠመ ንገሩና። ስእልታትን ሰነዳትን ክትውስኹ ትኽእሉ ኢኹም።",
+    "submit": "ሓብር",
+    "uploading": "ፋይላት ይጽዓኑ ኣለዉ…",
+    "success": "ሓደጋ ተሓቢሩ",
+    "uploaded_partial": "ሓደጋ ተሓቢሩ፣ ግን {{count}} ፋይል ክጽዓን ኣይከኣለን። ካብ ገጽ ሓደጋ ወስኽዎም።"
+  },
+  "fields": {
+    "shipment": "ጽዕነት",
+    "shipment_placeholder": "ጽዕነት ምረጹ",
+    "no_shipments": "ጽዕነት ኣይተረኽበን",
+    "ship_item": "ጉጅለ መካይን",
+    "ship_item_hint": "ጸገም ኣብ ሓንቲ መኪና እንተኾይኑ ጉጅለ ምረጹ",
+    "ship_item_option": "ጉጅለ #{{id}} · {{count}} ኮንተይነር",
+    "whole_shipment": "ምሉእ ጽዕነት",
+    "container": "ኮንተይነር",
+    "no_container": "ፍሉይ ኮንተይነር የለን",
+    "type": "ዓይነት",
+    "type_placeholder": "እንታይ ኣጋጢሙ?",
+    "severity": "ክብደት",
+    "occurred_at": "መዓስ ኣጋጢሙ?",
+    "location": "ቦታ",
+    "location_placeholder": "ንኣብነት ጥቓ ዶብ ጋላፊ",
+    "title": "ሓጺር ኣርእስቲ",
+    "description": "መግለጺ",
+    "description_placeholder": "ዘጋጠመ፣ ዝተራእየ ጉድኣት ግለጹ…",
+    "optional": "ኣማራጺ",
+    "against": "ካሕሳ ካብ",
+    "against_hint": "ካብ ኣጓዓዚ ዝሕተት ካሕሳ ካብ ክፍሊቱ ይጎድል፤ ካብ መድሕን ዝሕተት ብመድሕን ጽዕነትኩም ይሽፈን።",
+    "against_no_item": "ምስ ጉጅለ መካይን ስለዘይተኣሳሰረ ካብ መድሕን ጥራይ ክሕተት ይከኣል።",
+    "claim_type": "ዓይነት ካሕሳ",
+    "claim_type_placeholder": "ዓይነት ምረጹ",
+    "claimed_amount": "ዝተሓተተ መጠን",
+    "claim_description": "ዝርዝር",
+    "claim_description_placeholder": "መጠን ከመይ ኣጽሪኹምዎ? ዝተጎድኡ ወይ ዝጠፍኡ ኣቑሑ ዘርዝሩ።"
+  },
+  "validation": {
+    "ship_required": "ጽዕነት ምረጹ",
+    "type_required": "ዓይነት ሓደጋ ምረጹ",
+    "occurred_required": "ዕለትን ሰዓትን ኣእትዉ",
+    "occurred_future": "ሰዓት ናይ መጻኢ ክኸውን ኣይክእልን",
+    "too_long": "ኣዝዩ ነዊሕ (ልዕሊ {{max}} ፊደላት ኣይኹን)",
+    "claim_type_required": "ዓይነት ካሕሳ ምረጹ",
+    "amount_format": "መጠን ከም 15000 ወይ 15000.50 ኣእትዉ",
+    "amount_positive": "መጠን ካብ 0 ክበልጽ ኣለዎ"
+  },
+  "attachments": {
+    "title": "ስእልታትን ሰነዳትን",
+    "take_photo": "ስእሊ ኣልዕል",
+    "choose_files": "ፋይላት ምረጽ",
+    "allowed_types": "JPG፣ PNG፣ TIFF ወይ PDF፣ ነፍሲ ወከፍ ክሳብ {{mb}} MB",
+    "remove": "ኣልግስ",
+    "too_big": "ካብ {{mb}} MB ዝዓበዩ ፋይላት ተሰጊሮም",
+    "uploaded": "{{count}} ፋይል ተጻዒኑ",
+    "none": "ገና ተተሓሒዙ ዘሎ የለን",
+    "photo": "ስእሊ",
+    "open": "ክፈት",
+    "delete": "ደምስስ",
+    "delete_confirm": "እዚ ፋይል ይደምሰስ?",
+    "deleted": "ተደምሲሱ",
+    "upload_count": "{{count}} ፋይል ጽዓን"
+  },
+  "incident": {
+    "number": "ሓደጋ #{{id}}",
+    "shipment": "ጽዕነት #{{id}}",
+    "item": "ጉጅለ #{{id}}",
+    "back": "ኩሎም ሓደጋታት",
+    "not_found": "እዚ ሓደጋ ኣይተረኽበን ወይ ክትርእይዎ ኣይትኽእሉን።",
+    "reported_by": "ዝሓበረ",
+    "resolution": "ፍታሕ",
+    "empty": "ዝተሓበረ ሓደጋ የለን",
+    "empty_hint": "ኣብ ጽዕነት ጸገም እንተጋጢሙ ኣብዚ ሓብሩ።"
+  },
+  "claim": {
+    "title": "ጠለባት ካሕሳ",
+    "create": "ካሕሳ ሕተት",
+    "none_for_incident": "ነዚ ሓደጋ ገና ጠለብ ካሕሳ ኣይቀረበን።",
+    "empty": "ገና ጠለብ ካሕሳ የለን",
+    "empty_hint": "ካሕሳ ንምሕታት ሓደጋ ክፈቱ።",
+    "save_draft": "ንድፊ ዓቅብ",
+    "submit": "ጠለብ ኣቕርብ",
+    "submit_note": "ንድፊ ገና ክእረም ይኽእል። ምስ ቀረበ ጉጅለና ይግምግሞ፣ መጠን ክቕየር ኣይከኣልን።",
+    "saved_toast": "ጠለብ ከም ንድፊ ተዓቂቡ",
+    "submitted_toast": "ጠለብ ቀሪቡ",
+    "edit": "ኣርም",
+    "edit_title": "ጠለብ {{number}} ኣርም",
+    "claimed": "ዝተሓተተ",
+    "approved": "ዝጸደቐ መጠን",
+    "submitted_at": "ዝቐረበሉ",
+    "decided_at": "ዝተወሰነሉ",
+    "settled_at": "ዝተኸፍለሉ",
+    "settlement_reference": "መወከሲ ክፍሊት",
+    "decision_note": "መዘኻኸሪ ውሳነ",
+    "view_incident": "ሓደጋ ርአ",
+    "progress": "መስርሕ ጠለብ"
+  },
+  "errors": {
+    "report_failed": "ሓደጋ ክሕበር ኣይተኻእለን",
+    "upload_failed": "ምጽዓን ኣይተዓወተን",
+    "claim_failed": "ጠለብ ክዕቀብ ኣይተኻእለን"
+  }
+}

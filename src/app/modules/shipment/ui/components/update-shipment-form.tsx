@@ -65,6 +65,7 @@ const LOCATION_TO_BACKEND: Record<OriginDestination, string> = {
   hawassa: "Hawassa",
   shashemene: "Shashemene",
   djibouti: "Djibouti",
+  djibouti_port: "Djibouti Port",
 };
 
 const LOCATION_FROM_BACKEND: Record<string, OriginDestination> = {
@@ -76,6 +77,7 @@ const LOCATION_FROM_BACKEND: Record<string, OriginDestination> = {
   Hawassa: "hawassa",
   Shashemene: "shashemene",
   Djibouti: "djibouti",
+  "Djibouti Port": "djibouti_port",
 };
 
 function toUiLocation(value: string): OriginDestination {

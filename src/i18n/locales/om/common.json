@@ -76,7 +76,14 @@
     "organization": "Dhaabbata",
     "documents": "Sanadoota",
     "settings": "Qindaa'ina",
-    "profile": "Piroofaayilii"
+    "profile": "Piroofaayilii",
+    "templates": "Fakkeenyota",
+    "finance": "Faayinaansii",
+    "demurrage": "Kaffaltii turtii konteeneraa",
+    "customs": "Gumruka",
+    "document_vault": "Kuusaa sanadootaa",
+    "claims": "Balaawwan fi iyyannoo",
+    "ratings": "Madaallii"
   },
   "errors": {
     "generic": "Wanti tokko dogoggore. Maaloo irra deebi'aa yaalaa.",

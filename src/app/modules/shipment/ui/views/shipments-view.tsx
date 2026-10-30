@@ -17,7 +17,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ShipmentDocumentsCard } from "../components/shipment-documents/shipment-documents-card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
-import { Package, Plus, Truck, Calendar, ChevronRight } from "lucide-react";
+import { Package, Plus, Truck, Calendar, ChevronRight, Copy } from "lucide-react";
 import { PricedShipItemsTable } from "@/app/modules/shipment/ui/components/priced-ship-items-table";
 import { AcceptedShipItemsTable } from "@/app/modules/shipment/ui/components/accepted-ship-items-table";
 import { RejectedShipItemsTable } from "@/app/modules/shipment/ui/components/rejected-ship-items-table";
@@ -31,6 +31,29 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 import { formatDateShort } from "@/lib/format";
 import type { Shipment } from "@/app/modules/shipment/server/types/shipment.types";
+import { isActiveShipStatus } from "@/app/modules/shipment/server/types/ship-status";
+import { ShipStatusBadge } from "@/app/modules/shipment/ui/components/ship-status-badge";
+import { ShipPriceEstimateCard } from "@/app/modules/shipment/ui/components/price-estimate-card";
+
+/**
+ * Tabs. "active" groups accepted_by_shipper / allocated / ready_for_pickup / in_transit
+ * (the list endpoint filters by one status only, so it is filtered client-side);
+ * "rejected" lists ships that have rejected quotes.
+ */
+const CLIENT_FILTERED_TABS = new Set(["active", "rejected"]);
+const TAB_KEYS = [
+  "created",
+  "price_requested",
+  "priced",
+  "active",
+  "completed",
+  "rejected",
+] as const;
+
+function matchesTab(shipment: Shipment, tab: string): boolean {
+  if (tab === "active") return isActiveShipStatus(shipment.status);
+  return shipment.status === tab;
+}
 
 function formatLocation(location: string) {
   return location
@@ -50,16 +73,15 @@ export function ShipmentsView() {
 
   // Fetch data with server-side pagination and status filtering
   // For the rejected tab, show all shipments since "rejected" isn't a shipment status
+  const isClientFiltered = CLIENT_FILTERED_TABS.has(activeTab);
   const { data: shipmentsResponse, isLoading: shipmentsLoading } = useShipments(
-    {
-      page: sidebarPage,
-      per_page: SIDEBAR_PER_PAGE,
-      ...(activeTab !== "rejected" && { status: activeTab }),
-    },
+    isClientFiltered
+      ? { page: 1, per_page: 100 }
+      : { page: sidebarPage, per_page: SIDEBAR_PER_PAGE, status: activeTab },
   );
 
   // Also fetch all shipments (without status filter) for tab counts
-  const { data: allShipmentsResponse } = useShipments();
+  const { data: allShipmentsResponse } = useShipments({ page: 1, per_page: 100 });
 
   // Fetch accepted ship items for proof of payment section
   const { data: acceptedShipItems = [], isLoading: acceptedItemsLoading } =
@@ -78,16 +100,30 @@ export function ShipmentsView() {
     return ids;
   }, [rejectedShipItemsData?.items]);
 
-  const paginatedShipments = useMemo(() => {
+  const clientFilteredShipments = useMemo(() => {
     const items = shipmentsResponse?.items || [];
     if (activeTab === "rejected") {
       return items.filter((s) => rejectedShipIds.has(s.id));
     }
+    if (activeTab === "active") {
+      return items.filter((s) => isActiveShipStatus(s.status));
+    }
     return items;
   }, [shipmentsResponse?.items, activeTab, rejectedShipIds]);
 
-  const sidebarTotalPages = activeTab === "rejected"
-    ? Math.max(1, Math.ceil(rejectedShipIds.size / SIDEBAR_PER_PAGE))
+  const paginatedShipments = useMemo(
+    () =>
+      isClientFiltered
+        ? clientFilteredShipments.slice(
+            (sidebarPage - 1) * SIDEBAR_PER_PAGE,
+            sidebarPage * SIDEBAR_PER_PAGE,
+          )
+        : clientFilteredShipments,
+    [clientFilteredShipments, isClientFiltered, sidebarPage],
+  );
+
+  const sidebarTotalPages = isClientFiltered
+    ? Math.max(1, Math.ceil(clientFilteredShipments.length / SIDEBAR_PER_PAGE))
     : shipmentsResponse?.pages || 1;
 
   const allShipments = useMemo(
@@ -103,7 +139,7 @@ export function ShipmentsView() {
 
   // Filter shipments by status based on active tab
   const filteredShipments = useMemo(
-    () => allShipments.filter((s) => s.status === activeTab),
+    () => allShipments.filter((s) => matchesTab(s, activeTab)),
     [allShipments, activeTab],
   );
 
@@ -115,9 +151,8 @@ export function ShipmentsView() {
         (s) => s.status === "price_requested",
       ).length,
       priced: allShipments.filter((s) => s.status === "priced").length,
-      accepted_by_shipper: allShipments.filter(
-        (s) => s.status === "accepted_by_shipper",
-      ).length,
+      active: allShipments.filter((s) => isActiveShipStatus(s.status)).length,
+      completed: allShipments.filter((s) => s.status === "completed").length,
       rejected: rejectedItemsCount,
     }),
     [allShipments, rejectedItemsCount],
@@ -254,7 +289,8 @@ export function ShipmentsView() {
     created: t("shipment:tabs.created"),
     price_requested: t("shipment:tabs.price_requested"),
     priced: t("shipment:tabs.priced"),
-    accepted_by_shipper: t("shipment:tabs.accepted"),
+    active: t("shipment:tabs.active"),
+    completed: t("shipment:tabs.completed"),
     rejected: t("shipment:tabs.rejected"),
   };
 
@@ -265,14 +301,22 @@ export function ShipmentsView() {
           <h1 className="text-xl font-bold tracking-tight text-foreground">
             {t("shipment:title")}
           </h1>
-          <Button
-            onClick={() => setShowCreateForm(!showCreateForm)}
-            size="sm"
-            className="shrink-0"
-          >
-            <Plus className="h-4 w-4 mr-1.5" />
-            {t("common:buttons.create")}
-          </Button>
+          <div className="flex items-center gap-1.5">
+            <Button size="sm" variant="outline" className="shrink-0" asChild>
+              <Link href="/dashboard/shipments/templates">
+                <Copy className="h-4 w-4 mr-1.5" />
+                {t("shipment:templates.short")}
+              </Link>
+            </Button>
+            <Button
+              onClick={() => setShowCreateForm(!showCreateForm)}
+              size="sm"
+              className="shrink-0"
+            >
+              <Plus className="h-4 w-4 mr-1.5" />
+              {t("common:buttons.create")}
+            </Button>
+          </div>
         </header>
         <CreateShipmentDrawer
           open={showCreateForm}
@@ -280,16 +324,8 @@ export function ShipmentsView() {
           onSuccess={handleShipmentCreated}
           onCancel={() => setShowCreateForm(false)}
         />
-        <div className="grid grid-cols-5 gap-1.5">
-          {(
-            [
-              "created",
-              "price_requested",
-              "priced",
-              "accepted_by_shipper",
-              "rejected",
-            ] as const
-          ).map((tab) => {
+        <div className="grid grid-cols-3 gap-1.5">
+          {TAB_KEYS.map((tab) => {
             const isActive = activeTab === tab;
             const count = statusCounts[tab];
             const showNotification =
@@ -361,16 +397,10 @@ export function ShipmentsView() {
                                 ?.bill_of_lading_number ?? shipment.id}
                             </span>
                           </div>
-                          <Badge
-                            variant={
-                              shipment.status === "accepted_by_shipper"
-                                ? "default"
-                                : "secondary"
-                            }
-                            className="text-[10px] uppercase font-medium shrink-0"
-                          >
-                            {shipment.status?.replace("_", " ") ?? ""}
-                          </Badge>
+                          <ShipStatusBadge
+                            status={shipment.status}
+                            className="text-[10px] uppercase font-medium"
+                          />
                         </div>
                         <div className="mt-2 rounded-md bg-muted/40 px-2.5 py-2">
                           <div className="flex items-center gap-2 text-sm">
@@ -418,6 +448,13 @@ export function ShipmentsView() {
               {t("shipment:subtitle")}
             </p>
           </div>
+          <div className="flex flex-col gap-2 sm:flex-row">
+          <Button variant="outline" className="sm:w-auto w-full" asChild>
+            <Link href="/dashboard/shipments/templates">
+              <Copy className="h-4 w-4 mr-2" />
+              {t("shipment:templates.title")}
+            </Link>
+          </Button>
           <Button
             onClick={() => setShowCreateForm(!showCreateForm)}
             className="sm:w-auto w-full"
@@ -427,6 +464,7 @@ export function ShipmentsView() {
               ? t("common:buttons.cancel")
               : t("shipment:create_shipment")}
           </Button>
+          </div>
         </div>
 
         {showCreateForm && (
@@ -483,7 +521,7 @@ export function ShipmentsView() {
                 <h2 className="text-lg font-semibold mb-3">
                   {t("shipment:shipment_status")}
                 </h2>
-                <TabsList className="grid w-full grid-cols-3 lg:grid-cols-5 h-auto p-1 gap-1 bg-muted/30 border">
+                <TabsList className="grid w-full grid-cols-3 lg:grid-cols-6 h-auto p-1 gap-1 bg-muted/30 border">
                   <TabsTrigger
                     value="created"
                     className="flex items-center justify-center gap-2 py-2.5 px-3 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:border data-[state=active]:border-border rounded-md transition-all duration-200"
@@ -543,21 +581,31 @@ export function ShipmentsView() {
                     </div>
                   </TabsTrigger>
                   <TabsTrigger
-                    value="accepted_by_shipper"
+                    value="active"
                     className="flex items-center justify-center gap-2 py-2.5 px-3 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:border data-[state=active]:border-border rounded-md transition-all duration-200"
                   >
                     <span className="font-medium text-sm">
-                      {t("shipment:tabs.accepted")}
+                      {t("shipment:tabs.active")}
                     </span>
                     <Badge
                       variant="secondary"
                       className="ml-1 h-6 min-w-6 justify-center px-1.5 font-medium"
                     >
-                      {
-                        allShipments.filter(
-                          (s) => s.status === "accepted_by_shipper",
-                        ).length
-                      }
+                      {statusCounts.active}
+                    </Badge>
+                  </TabsTrigger>
+                  <TabsTrigger
+                    value="completed"
+                    className="flex items-center justify-center gap-2 py-2.5 px-3 data-[state=active]:bg-background data-[state=active]:shadow-md data-[state=active]:border data-[state=active]:border-border rounded-md transition-all duration-200"
+                  >
+                    <span className="font-medium text-sm">
+                      {t("shipment:tabs.completed")}
+                    </span>
+                    <Badge
+                      variant="secondary"
+                      className="ml-1 h-6 min-w-6 justify-center px-1.5 font-medium"
+                    >
+                      {statusCounts.completed}
                     </Badge>
                   </TabsTrigger>
                   <TabsTrigger
@@ -592,6 +640,17 @@ export function ShipmentsView() {
                   </Card>
                 )}
 
+                {activeShipment?.status === "created" && activeShipmentId && (
+                  <div className="mb-4">
+                    <ShipPriceEstimateCard
+                      shipId={activeShipmentId}
+                      origin={activeShipment.origin}
+                      destination={activeShipment.destination}
+                      hasContainers={assignedContainers.length > 0}
+                    />
+                  </div>
+                )}
+
                 {/* Main Content */}
                 <div className="w-full">
                   {activeTab === "rejected" ? (
@@ -614,6 +673,8 @@ export function ShipmentsView() {
                               ? t("shipment:empty.no_price_requests")
                               : activeTab === "priced"
                               ? t("shipment:empty.no_quotes")
+                              : activeTab === "completed"
+                              ? t("shipment:empty.no_completed")
                               : t("shipment:empty.no_accepted")}
                           </h3>
                           <p className="text-muted-foreground max-w-sm text-sm sm:text-base mb-6">
@@ -623,6 +684,8 @@ export function ShipmentsView() {
                               ? t("shipment:empty.price_requested_hint")
                               : activeTab === "priced"
                               ? t("shipment:empty.priced_hint")
+                              : activeTab === "completed"
+                              ? t("shipment:empty.completed_hint")
                               : t("shipment:empty.accepted_hint")}
                           </p>
                           {activeTab === "created" && (
@@ -646,7 +709,7 @@ export function ShipmentsView() {
                         />
                       </CardContent>
                     </Card>
-                  ) : activeTab === "accepted_by_shipper" ? (
+                  ) : activeTab === "active" || activeTab === "completed" ? (
                     <>
                       {/* Proof of Payment Section */}
                       {acceptedItemsLoading ? (

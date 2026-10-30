@@ -1,0 +1,204 @@
+{
+  "pending_toast": {
+    "title": "ትካልኩም ገና ኣይጸደቐን",
+    "description": "ነዚ ኣገልግሎት ንምጥቃም ምዝገባ ወድኡ። ናብ ገጽ ኩነታት ምዝገባ ንወስደኩም ኣለና።"
+  },
+  "common": {
+    "go_to_sign_in": "ናብ መእተዊ ኪዱ",
+    "retry": "ደጊምኩም ፈትኑ",
+    "refresh": "ኣሐድስ"
+  },
+  "signup": {
+    "title": "ትካልኩም ኣመዝግቡ",
+    "subtitle": "ሕሳብ ሰዳዲ (shipper) ፍጠሩ። ኢመይልኩም ምስ ኣረጋገጽኩም ሰነዳት ትካልኩም ንምርመራ ጸዓኑ።",
+    "company_section": "ትካል",
+    "company_name": "ስም ትካል",
+    "company_name_placeholder": "ንኣብነት Abebe Import & Export PLC",
+    "company_email": "ኢመይል ትካል",
+    "company_phone": "ስልኪ ትካል",
+    "phone_hint": "ቁጽርታት ኢትዮጵያ፦ +2519…፣ 09… ወይ 9…",
+    "tin": "TIN",
+    "tin_hint": "ቁጽሪ መለለዪ ግብሪ ከፋሊ፣ 10 ኣሃዝ",
+    "trade_licence": "ቁጽሪ ንግዲ ፍቓድ",
+    "contact_section": "ዋና ሕሳብ",
+    "contact_hint": "እዚ ሰብ ብታሕቲ ዘሎ ኢመይልን ቃል ምስጢርን ይኣቱ፣ ሕሳብ ትካል ድማ የመሓድር።",
+    "first_name": "ስም",
+    "last_name": "ስም ኣቦ",
+    "contact_email": "ኢመይል (ንመእተዊ)",
+    "contact_phone": "ሞባይል ስልኪ",
+    "password": "ቃል ምስጢር",
+    "confirm_password": "ቃል ምስጢር ኣረጋግጹ",
+    "submit": "ሕሳብ ፍጠሩ",
+    "submitting": "ሕሳብ ይፍጠር ኣሎ…",
+    "have_account": "ቅድሚ ሕጂ ተመዝጊብኩም?",
+    "success_title": "ኢመይልኩም ርኣዩ",
+    "success_message": "የቐንየልና። ሓበሬታ ቅኑዕ እንተኾይኑ ናብ {{email}} ሊንክ መረጋገጺ ሰዲድና ኣለና። ሕሳብኩም ንምንቃሕ ክፈትዎ፣ ድሕሪኡ ኣቲኹም ሰነዳት ትካልኩም ጸዓኑ። ናይ spam ማህደር'ውን ርኣዩ።",
+    "resend_link": "ኢመይል መረጋገጺ ደጊምኩም ስደዱ",
+    "failed": "ምዝገባ ኣይተዓወተን። በጃኹም ሓበሬታኹም ኣረጋጊጽኩም ደጊምኩም ፈትኑ።"
+  },
+  "resend": {
+    "title": "ኢመይል መረጋገጺ ደጊምኩም ስደዱ",
+    "subtitle": "ዝተመዝገብኩምሉ ኢመይል ኣእትዉ፤ ሓድሽ ሊንክ ክንሰደልኩም ኢና።",
+    "submit": "ሊንክ ስደዱ",
+    "sending": "ይስደድ ኣሎ…",
+    "success": "በዚ ኢመይል ዘይተረጋገጸ ምዝገባ እንተሎ ሓድሽ ሊንክ ተሰዲዱ ኣሎ። ናይ መልእኽቲ ሳጹንን ናይ spam ማህደርን ርኣዩ።",
+    "failed": "ሊንክ ክንሰድድ ኣይከኣልናን። በጃኹም ደጊምኩም ፈትኑ።"
+  },
+  "verify_email": {
+    "title": "መረጋገጺ ኢመይል",
+    "verifying": "ኢመይልኩም ይረጋገጽ ኣሎ…",
+    "success": "ኢመይልኩም ተረጋጊጹ። ንምቕጻል ኣቲኹም ሰነዳት ትካልኩም ጸዓኑ።",
+    "invalid": "እዚ ሊንክ ቅኑዕ ኣይኮነን፣ ግዚኡ ሓሊፉ ወይ ድሮ ተጠቒምሉ። ብታሕቲ ሓድሽ ሊንክ ሕተቱ።",
+    "failed": "ኢመይልኩም ከነረጋግጽ ኣይከኣልናን። በጃኹም ደጊምኩም ፈትኑ።",
+    "missing_token": "ሊንክ መረጋገጺ ምሉእ ኣይኮነን። ካብ ኢመይል ምሉእ ሊንክ ክፈቱ ወይ ሓድሽ ሕተቱ።"
+  },
+  "accept_invite": {
+    "title": "ንጉጅልኹም ተጸንበሩ",
+    "subtitle": "ዕድመ ንምቕባል ሕሳብኩም ኣዳልዉ።",
+    "unknown_company": "ትካልኩም",
+    "invited_as": "ን{{email}} ዝተላእከ ዕድመ",
+    "expires": "ክሳብ {{date}} የገልግል",
+    "phone_optional": "ሞባይል ስልኪ (ኣማራጺ)",
+    "submit": "ዕድመ ተቐበል",
+    "submitting": "ሕሳብ ይፍጠር ኣሎ…",
+    "success": "ሕሳብኩም ተፈጢሩ። ሕጂ ብ{{email}} ክትኣትዉ ትኽእሉ ኢኹም።",
+    "invalid": "እዚ ሊንክ ዕድመ ቅኑዕ ኣይኮነን፣ ግዚኡ ሓሊፉ ወይ ድሮ ተጠቒምሉ። ዋና ትካልኩም ሓድሽ ዕድመ ክሰደልኩም ሕተቱ።",
+    "failed": "ዕድመ ክንቕበል ኣይከኣልናን። በጃኹም ደጊምኩም ፈትኑ።"
+  },
+  "status": {
+    "email_unverified": {
+      "label": "ኢመይል ኣይተረጋገጸን",
+      "title": "ኢመይልኩም ኣረጋግጹ",
+      "description": "ዝሰደድናልኩም ሊንክ መረጋገጺ ክፈቱ።"
+    },
+    "documents_required": {
+      "label": "ሰነዳት የድልዩ",
+      "title": "ሰነዳት ትካልኩም ጸዓኑ",
+      "description": "ኩሎም ኣድለይቲ ሰነዳት ብታሕቲ ጸዓኑ፣ ድሕሪኡ ሕቶኹም ንምርመራ ኣቕርቡ።"
+    },
+    "submitted": {
+      "label": "ኣብ ምርመራ",
+      "title": "ሕቶኹም ኣብ ምርመራ እዩ ዘሎ",
+      "description": "ጉጅልና ሰነዳትኩም ይምርምር ኣሎ። ትካልኩም ምስ ጸደቐ ብኢመይል ክንሕብረኩም ኢና፤ መብዛሕትኡ ግዜ ሓደ ክሳብ ክልተ መዓልታት ስራሕ ይወስድ።"
+    },
+    "changes_requested": {
+      "label": "ለውጢ ተሓቲቱ",
+      "title": "ለውጢ ተሓቲቱ",
+      "description": "ጉጅልና ገለ ለውጥታት የድልዮ። ነቲ ብታሕቲ ዘሎ መዘኻኸሪ ኣንብቡ፣ ሰነዳትኩም ኣመሓይሹ ደጊምኩም ኣቕርቡ።"
+    },
+    "rejected": {
+      "label": "ተነጺጉ",
+      "title": "ሕቶ ተነጺጉ",
+      "description": "ሕቶኹም ኣይጸደቐን። ነቲ ብታሕቲ ዘሎ ምኽንያት ኣንብቡ፣ ጸገማት ኣዕርዩ ደጊምኩም ኣቕርቡ።"
+    },
+    "approved": {
+      "label": "ጸዲቑ",
+      "title": "ትካልኩም ጸዲቑ",
+      "description": "WeTruck ብምሉኡ ክትጥቀሙ ትኽእሉ ኢኹም።"
+    }
+  },
+  "banner": {
+    "email_unverified": "ንምቕጻል ኢመይልኩም ኣረጋግጹ።",
+    "documents_required": "ጽዕነት ንምጅማር ሰነዳት ትካልኩም ጸዒንኩም ንምርመራ ኣቕርቡ።",
+    "submitted": "ሰነዳትኩም ንምርምር ኣለና። ኣገልግሎታት ጽዕነት ድሕሪ ምጽዳቕ ይኽፈቱ።",
+    "changes_requested": "ጉጅልና ኣብ ሕቶኹም ለውጢ ሓቲቱ።",
+    "rejected": "ሕቶኹም ተነጺጉ። ምኽንያቱ ርኢኹም ደጊምኩም ኣቕርቡ።",
+    "approved": "ትካልኩም ጸዲቑ።",
+    "view_status": "ኩነታት ምዝገባ ርኣዩ"
+  },
+  "steps": {
+    "verify_email": "ኢመይል ምርግጋጽ",
+    "upload_documents": "ሰነዳት ምጽዓን",
+    "submit": "ንምርመራ ምቕራብ",
+    "approval": "ምጽዳቕ"
+  },
+  "page": {
+    "title": "ምዝገባ ትካል",
+    "subtitle": "ኩነታት መረጋገጺ ትካልኩም",
+    "load_failed": "ኩነታት ምዝገባ ክጽዓን ኣይከኣለን",
+    "review_reason": "ካብ ጉጅለ ምርመራ ዝመጸ መዘኻኸሪ",
+    "submitted_at": "ዝቐረበሉ",
+    "approved_at": "ዝጸደቐሉ",
+    "go_to_dashboard": "ናብ ዳሽቦርድ ኪዱ",
+    "upload_documents": "ሰነዳት ጸዓኑ"
+  },
+  "submit": {
+    "button": "ንምርመራ ኣቕርቡ",
+    "resubmit": "ደጊምኩም ኣቕርቡ",
+    "success": "ሕቶኹም ቀሪቡ። ምርመራ ምስ ተወድአ ብኢመይል ክንሕብረኩም ኢና።",
+    "failed": "ምቕራብ ኣይተዓወተን። በጃኹም ደጊምኩም ፈትኑ።",
+    "disabled_hint": "ንምቕራብ ኩሎም ኣድለይቲ ሰነዳት (ዝጎደሉ፣ ዝተነጸጉ ወይ ግዚኦም ዝሓለፈ) ጸዓኑ።",
+    "errors": {
+      "documents_missing": "ገለ ኣድለይቲ ሰነዳት ጎዲሎም። ጸዒንኩም ደጊምኩም ፈትኑ።",
+      "already_submitted": "ሕቶኹም ድሮ ኣብ ምርመራ እዩ።",
+      "already_approved": "ትካልኩም ድሮ ጸዲቑ እዩ።",
+      "email_not_verified": "በጃኹም መጀመርታ ኢመይልኩም ኣረጋግጹ።",
+      "invalid_state": "ሕቶኹም ሕጂ ክቐርብ ኣይክእልን። ገጽ ኣሐድሱ ደጊምኩም ፈትኑ።"
+    }
+  },
+  "documents": {
+    "title": "ኣድለይቲ ሰነዳት",
+    "subtitle": "ነፍሲ ወከፍ ሰነድ ብጉጅልና ይምርመር።",
+    "none": "ዝኾነ ሰነድ ኣየድልን።",
+    "uploaded_at": "ዝተጻዕነሉ {{date}}",
+    "expired_at": "ግዚኡ ዝሓለፈሉ {{date}}",
+    "rejection_reason": "ምኽንያት፦ {{reason}}",
+    "action_missing": "ገና ኣይተጻዕነን።",
+    "action_rejected": "ዝተኣረመ ሰነድ ጸዓኑ።",
+    "action_expired": "ግዚኡ ዘይሓለፈ ቅኑዕ ሰነድ ጸዓኑ።",
+    "manage_link": "ሰነዳት ኣመሓድሩ"
+  },
+  "document_state": {
+    "missing": "ዝጎደለ",
+    "pending": "ምርመራ ይጽበ",
+    "approved": "ጸዲቑ",
+    "rejected": "ተነጺጉ",
+    "expired": "ግዚኡ ሓሊፉ"
+  },
+  "document_types": {
+    "trade_licence": "ንግዲ ፍቓድ",
+    "authorised_contact_person_company_id": "መንነት ወረቐት ዝተፈቐደሉ ወኪል",
+    "libre": "ሊብሬ ተሽከርካሪ",
+    "driver_id": "መንነት ወረቐት ዘዋሪ",
+    "driver_license": "መንጃ ፍቓድ",
+    "other": "ካልእ ሰነድ"
+  },
+  "team": {
+    "title": "ጉጅለ",
+    "subtitle": "መሳርሕትኹም ሕሳብ WeTruck ትካልኩም ክጥቀሙ ዕደሙ።",
+    "invite_title": "ኣባል ጉጅለ ዕደሙ",
+    "invite_subtitle": "ናይ ገዛእ ርእሶም መእተዊ ክፈጥሩ ሊንክ ብኢመይል ንሰደሎም።",
+    "first_name_optional": "ስም (ኣማራጺ)",
+    "last_name_optional": "ስም ኣቦ (ኣማራጺ)",
+    "send_invite": "ዕድመ ስደዱ",
+    "invite_sent": "እዚ ኢመይል ክዕደም ዝኽእል እንተኾይኑ ዕድመ ተሰዲዱ ኣሎ።",
+    "invite_failed": "ዕድመ ክስደድ ኣይከኣለን። በጃኹም ደጊምኩም ፈትኑ።",
+    "open_invitations": "ክፉት ዕድመታት",
+    "open_invitations_hint": "ገና ዘይተቐበሉ ዕድመታት።",
+    "no_invitations": "ክፉት ዕድመ የለን።",
+    "expires": "ክሳብ {{date}}",
+    "revoke": "ሰርዝ",
+    "revoke_title": "ዕድመ ይሰረዝ?",
+    "revoke_message": "ናብ {{email}} ዝተላእከ ሊንክ ዕድመ ክሰርሕ የቋርጽ።",
+    "revoked": "ዕድመ ተሰሪዙ።",
+    "revoke_failed": "ዕድመ ክስረዝ ኣይከኣለን።",
+    "load_failed": "ዕድመታት ክጽዓኑ ኣይከኣሉን።",
+    "owner_only_title": "ጉጅለ ከመሓድር ዝኽእል ዋና ሕሳብ ጥራይ እዩ",
+    "owner_only": "ነቲ ትካልኩም ዘመዝገበ ሰብ ኣባላት ጉጅለ ክዕድም ሕተትዎ።",
+    "not_approved_title": "ገና ኣይርከብን",
+    "errors": {
+      "too_many": "ሎሚ ብዙሕ ዕድመታት ተሰዲዱ። በጃኹም ጽባሕ ፈትኑ።",
+      "limit": "ጉጅልኹም ዝለዓለ ቁጽሪ ኣባላት በጺሑ።",
+      "not_owner": "ዕድመታት ጉጅለ ከመሓድር ዝኽእል ዋና ትካል ጥራይ እዩ።",
+      "not_approved": "ኣባላት ቅድሚ ምዕዳምኩም ትካልኩም ክጸድቕ ኣለዎ።",
+      "not_found": "እዚ ዕድመ ደጊም የለን።"
+    }
+  },
+  "menu": {
+    "onboarding_status": "ኩነታት ምዝገባ",
+    "team": "ጉጅለ",
+    "sign_out_all": "ካብ ኩሎም መሳርሒታት ውጻእ",
+    "sign_out_all_title": "ካብ ኩሉ ቦታ ትወጹ ዶ?",
+    "sign_out_all_message": "ካብዚን ካብ ኩሎም ካልኦት መሳርሒታትን (ሞባይል ኣፕ ሓዊሱ) ክትወጹ ኢኹም።"
+  }
+}

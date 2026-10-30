@@ -1,154 +1,272 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
-import { request } from "@/lib/api-client";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
+import {
+  AUTH_EVENTS,
+  isApiError,
+  logoutRequest,
+  setAuthNavigationHandler,
+  storeAuthTokens,
+} from "@/lib/api-client";
+import { AUTH_STORAGE_KEYS, clearAuthStorage } from "@/lib/auth-token";
 import { useCapacitorInit } from "@/hooks/use-capacitor-init";
+import { getMe, login as loginRequest } from "@/app/modules/auth/server/api/auth.api";
+import type { OnboardingStatus } from "@/app/modules/auth/server/types/auth.types";
 
-type User = {
+export type AuthUser = {
   id: string;
   email: string;
   role: string;
   name?: string;
-} | null;
+  organizationId?: number | null;
+  /** Status of a self-registered organization; "approved" for CS-created ones. */
+  onboardingStatus?: OnboardingStatus;
+  /** false until CS approves the organization: business endpoints answer 403. */
+  organizationApproved?: boolean;
+};
 
-interface LoginResponse {
-  message?: string;
-  role: string;
-  expires_in: number;
-  access_token?: string;
-  refresh_token?: string;
+type User = AuthUser | null;
+
+export interface LoginResult {
+  organizationApproved: boolean;
+  onboardingStatus: OnboardingStatus;
 }
 
 interface AuthContextType {
   user: User;
   isAuthenticated: boolean;
   isLoading: boolean;
+  /** Throws ApiError (status/code) on failure. */
   login: (
     email: string,
     password: string,
     captchaId?: string,
     captchaSolution?: string,
-  ) => Promise<void>;
-  logout: () => Promise<void>;
+  ) => Promise<LoginResult>;
+  /** `all` revokes every session of the user (sign out everywhere). */
+  logout: (all?: boolean) => Promise<void>;
+  /** Update the cached onboarding state (e.g. after GET /onboarding/me). */
+  setOnboardingState: (status: OnboardingStatus, approved: boolean) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+function readSavedUser(): User {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(AUTH_STORAGE_KEYS.user);
+    return raw ? (JSON.parse(raw) as AuthUser) : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveUser(user: User): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (user) localStorage.setItem(AUTH_STORAGE_KEYS.user, JSON.stringify(user));
+    else localStorage.removeItem(AUTH_STORAGE_KEYS.user);
+  } catch {
+    // storage unavailable
+  }
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User>(null);
+  const [user, setUserState] = useState<User>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const router = useRouter();
+  const queryClient = useQueryClient();
 
   useCapacitorInit();
 
-  useEffect(() => {
-    const initAuth = async () => {
-      // Load user from localStorage
-      const savedUser = localStorage.getItem("wetruck_user");
-
-      if (savedUser) {
-        try {
-          // Verify the session with backend (check if cookie is still valid)
-          const { data, error, status } = await request<{
-            id: number;
-            email: string;
-            user_type: string;
-          }>("/auth/me");
-
-          if (error || status === 401) {
-            // Session invalid - clear everything
-            console.log("❌ Session invalid - clearing user data");
-            localStorage.removeItem("wetruck_user");
-            setUser(null);
-          } else if (data) {
-            // Session valid - keep user logged in
-            setUser(JSON.parse(savedUser));
-          }
-        } catch (err) {
-          // If verification fails, clear user data
-          console.warn("Failed to verify session:", err);
-          localStorage.removeItem("wetruck_user");
-          setUser(null);
-        }
-      }
-
-      setIsLoading(false);
-    };
-    initAuth();
+  const setUser = useCallback((next: User | ((prev: User) => User)) => {
+    setUserState((prev) => {
+      const value = typeof next === "function" ? next(prev) : next;
+      saveUser(value);
+      return value;
+    });
   }, []);
 
-  const login = async (
-    email: string,
-    password: string,
-    captchaId?: string,
-    captchaSolution?: string,
-  ) => {
-    const { data, error } = await request<LoginResponse>("/auth/login", {
-      method: "POST",
-      body: JSON.stringify({
-        email,
+  // Let api-client redirect with the client router (no full reload)
+  useEffect(() => {
+    setAuthNavigationHandler((path) => router.replace(path));
+    return () => setAuthNavigationHandler(null);
+  }, [router]);
+
+  // Session ended by api-client (refresh failed) / org gate hit
+  useEffect(() => {
+    const onExpired = () => {
+      setUserState(null);
+      queryClient.clear();
+    };
+    const onPending = () => {
+      setUser((prev) =>
+        prev && prev.organizationApproved !== false
+          ? {
+              ...prev,
+              organizationApproved: false,
+              onboardingStatus:
+                prev.onboardingStatus && prev.onboardingStatus !== "approved"
+                  ? prev.onboardingStatus
+                  : "submitted",
+            }
+          : prev,
+      );
+    };
+    window.addEventListener(AUTH_EVENTS.sessionExpired, onExpired);
+    window.addEventListener(AUTH_EVENTS.organizationPending, onPending);
+    return () => {
+      window.removeEventListener(AUTH_EVENTS.sessionExpired, onExpired);
+      window.removeEventListener(AUTH_EVENTS.organizationPending, onPending);
+    };
+  }, [queryClient, setUser]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const initAuth = async () => {
+      const savedUser = readSavedUser();
+      if (savedUser) {
+        // Show the saved user right away; /auth/me (with refresh on 401) confirms it.
+        setUserState(savedUser);
+        try {
+          const me = await getMe();
+          if (!cancelled && me) {
+            const name =
+              me.full_name ||
+              [me.first_name, me.last_name].filter(Boolean).join(" ") ||
+              savedUser.name;
+            setUser((prev) =>
+              prev
+                ? {
+                    ...prev,
+                    id: String(me.id),
+                    email: me.email,
+                    role: me.user_type || prev.role,
+                    name,
+                    organizationId: me.organization_id ?? prev.organizationId,
+                  }
+                : prev,
+            );
+          }
+        } catch (err) {
+          // 401 after a failed refresh: api-client already cleared the session.
+          // Network errors keep the saved user (offline mobile use).
+          if (!cancelled && isApiError(err) && err.status === 401) {
+            clearAuthStorage();
+            setUserState(null);
+          }
+        }
+      }
+      if (!cancelled) setIsLoading(false);
+    };
+    initAuth();
+    return () => {
+      cancelled = true;
+    };
+  }, [setUser]);
+
+  const login = useCallback(
+    async (
+      email: string,
+      password: string,
+      captchaId?: string,
+      captchaSolution?: string,
+    ): Promise<LoginResult> => {
+      const data = await loginRequest({
+        email: email.trim(),
         password,
         role: "shipper",
-        captcha_id: captchaId,
-        captcha_solution: captchaSolution,
-      }),
-    });
+        captcha_id: captchaId ?? "",
+        captcha_solution: (captchaSolution ?? "").trim(),
+      });
 
-    if (error) throw new Error(error);
+      // Drop leftovers of a previous session (also the legacy "wettruck_*" keys)
+      clearAuthStorage();
+      queryClient.clear();
+      storeAuthTokens(data);
 
-    if (data) {
-      // Create user data from login response
-      const user: User = {
-        id: "", // Backend can provide this later if needed
-        email,
+      const onboardingStatus: OnboardingStatus = data.onboarding_status ?? "approved";
+      const organizationApproved =
+        data.organization_approved ?? onboardingStatus === "approved";
+
+      setUser({
+        id: "",
+        email: email.trim(),
         role: data.role,
         name: email.split("@")[0],
-      };
-
-      // Set user state and localStorage synchronously
-      setUser(user);
-      localStorage.setItem("wetruck_user", JSON.stringify(user));
-
-      // Store access token in localStorage if provided (for cross-origin requests)
-      if (data.access_token) {
-        localStorage.setItem("wetruck_access_token", data.access_token);
-      }
-      if (data.refresh_token) {
-        localStorage.setItem("wetruck_refresh_token", data.refresh_token);
-      }
-    }
-  };
-
-  const logout = async () => {
-    try {
-      // Call backend to clear cookies
-      await request("/auth/logout", {
-        method: "POST",
+        organizationId: data.organization_id ?? null,
+        onboardingStatus,
+        organizationApproved,
       });
-    } catch (error) {
-      // Even if backend call fails, still clear local data
-      console.warn("Logout endpoint failed, clearing local data anyway", error);
-    } finally {
-      // Always clear local user data
-      setUser(null);
-      localStorage.removeItem("wetruck_user");
-      localStorage.removeItem("wetruck_access_token");
-      localStorage.removeItem("wetruck_refresh_token");
-    }
-  };
 
-  return (
-    <AuthContext.Provider
-      value={{
-        user,
-        isAuthenticated: !!user,
-        isLoading,
-        login,
-        logout,
-      }}
-    >
-      {children}
-    </AuthContext.Provider>
+      // Fill in id / name in the background
+      getMe()
+        .then((me) => {
+          const name =
+            me.full_name || [me.first_name, me.last_name].filter(Boolean).join(" ");
+          setUser((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  id: String(me.id),
+                  email: me.email,
+                  name: name || prev.name,
+                  organizationId: me.organization_id ?? prev.organizationId,
+                }
+              : prev,
+          );
+        })
+        .catch(() => undefined);
+
+      return { organizationApproved, onboardingStatus };
+    },
+    [queryClient, setUser],
   );
+
+  const logout = useCallback(
+    async (all = false) => {
+      await logoutRequest(all);
+      setUserState(null);
+      clearAuthStorage();
+      queryClient.clear();
+    },
+    [queryClient],
+  );
+
+  const setOnboardingState = useCallback(
+    (status: OnboardingStatus, approved: boolean) => {
+      setUser((prev) =>
+        prev &&
+        (prev.onboardingStatus !== status || prev.organizationApproved !== approved)
+          ? { ...prev, onboardingStatus: status, organizationApproved: approved }
+          : prev,
+      );
+    },
+    [setUser],
+  );
+
+  const value = useMemo(
+    () => ({
+      user,
+      isAuthenticated: !!user,
+      isLoading,
+      login,
+      logout,
+      setOnboardingState,
+    }),
+    [user, isLoading, login, logout, setOnboardingState],
+  );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

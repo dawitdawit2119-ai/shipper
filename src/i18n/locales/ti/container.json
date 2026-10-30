@@ -26,7 +26,14 @@
     "created": "ዝተፈጥረ",
     "price_requested": "ዋጋ ዝተሓተ",
     "priced": "ዋጋ ዝተገብረሉ",
-    "accepted": "ዝተቐበሎ"
+    "accepted": "ዝተቐበሎ",
+    "accepted_by_shipper": "ተቐባልነት ረኺቡ",
+    "rejected_by_shipper": "ተነጺጉ",
+    "allocated": "ተመዲቡ",
+    "ready_for_pickup": "ንምጽዓን ድሉው",
+    "in_transit": "ኣብ ጉዕዞ",
+    "delivered": "በጺሑ",
+    "completed": "ተዛዚሙ"
   },
   "delete": {
     "title": "ኮንተይነር ክድምሰስ?",

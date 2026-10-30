@@ -21,5 +21,191 @@
   "price_requested_for": "ንጽዕነት #{{id}} ዋጋ ተሓቲቱ",
   "review_quotes": "ናይ ቀረባ ዋጋታት ካብ መጓዓዝቲ ርአዩ።",
   "review_now": "ሕጂ ርአ >",
-  "view_all_priced": "ኩሎም ዋጋ ዝተገብረሎም ጽዕነታት ርአ"
+  "view_all_priced": "ኩሎም ዋጋ ዝተገብረሎም ጽዕነታት ርአ",
+  "optional": "ኣማራጺ",
+  "unavailable": "ሕጂ ኣይርከብን",
+  "no_data_period": "ነዚ እዋን ዝኸውን ሓበሬታ የለን",
+  "partial_data": "ገለ ኣሃዛት ክጽዓኑ ስለዘይከኣሉ ከም ዘይርከቡ ተራእዮም ኣለዉ።",
+  "errors": {
+    "network": "ምስ ሰርቨር ክራኸብ ኣይተኻእለን። ርክብኩም ኣረጋግጹ።",
+    "request_failed": "ሕቶ ኣይተዓወተን",
+    "load_failed": "እዚ ሓበሬታ ክጽዓን ኣይተኻእለን"
+  },
+  "nav": {
+    "dashboard": "ዳሽቦርድ",
+    "claims": "ሓደጋታትን ጠለባት ካሕሳን",
+    "ratings": "ገምጋም",
+    "settings": "ቅጥዕታት መፍለጢ"
+  },
+  "period": {
+    "label": "እዋን",
+    "last_days": "ዝሓለፉ {{count}} መዓልታት",
+    "custom": "ብሕታዊ",
+    "from": "ካብ",
+    "to": "ክሳብ",
+    "apply": "ተግብር",
+    "showing": "{{from}} – {{to}}"
+  },
+  "units": {
+    "hours": "{{count}} ሰዓት",
+    "days": "{{count}} መዓልቲ",
+    "days_hours": "{{days}} መዓልቲ {{hours}} ሰዓት"
+  },
+  "status": {
+    "unknown": "ዘይፍለጥ",
+    "created": "ተፈጢሩ",
+    "price_requested": "ዋጋ ተሓቲቱ",
+    "priced": "ዋጋ ተዋሂቡ",
+    "accepted_by_shipper": "ተቐቢሉ",
+    "rejected_by_shipper": "ተነጺጉ",
+    "allocated": "ተመዲቡ",
+    "ready_for_pickup": "ንምጽዓን ድሉው",
+    "in_transit": "ኣብ መገዲ",
+    "delivered": "በጺሑ",
+    "completed": "ተዛዚሙ",
+    "started": "ጀሚሩ",
+    "picked_up": "ተጻዒኑ",
+    "cancelled": "ተሰሪዙ",
+    "not_started": "ኣይጀመረን",
+    "documents_submitted": "ሰነዳት ቀሪቦም",
+    "under_assessment": "ኣብ ገምጋም",
+    "duty_assessed": "ቀረጽ ተገሚቱ",
+    "duty_paid": "ቀረጽ ተኸፊሉ",
+    "inspection": "ምርመራ",
+    "released": "ተለቒቑ",
+    "held": "ተታሒዙ"
+  },
+  "kpi": {
+    "shipments": "ጽዕነታት",
+    "shipments_hint": "{{created}} ተፈጢሮም · {{completed}} ተዛዚሞም",
+    "in_transit": "ኣብ መገዲ",
+    "in_transit_hint": "ሕጂ ኣብ መገዲ ዘለዉ ኮንተይነራት",
+    "late": "ዝደንጐዩ",
+    "late_hint": "{{count}} ድሕሪ ግዜኦም ክበጽሑ ይጽበዩ",
+    "on_time": "ብግዜኡ ዝበጽሑ",
+    "on_time_hint": "ካብ {{total}} {{on_time}}",
+    "spend": "ወጻኢ",
+    "spend_hint": "{{count}} ዝተቐበልኩምዎም ጉጅለታት መካይን",
+    "invoices_due": "ዝኽፈሉ ፋክቱራታት",
+    "invoices_overdue": "{{count}} ግዜኦም ዝሓለፈ ({{amount}})",
+    "invoices_outstanding": "{{count}} ክፉታት ፋክቱራታት",
+    "demurrage": "ሓደጋ ዲመረጅ",
+    "demurrage_hint": "{{accruing}} ዝውስኹ · {{warning}} ናብ ገደብ ዝቐረቡ",
+    "customs": "ካብ ጉምሩክ ዝተለቐቑ",
+    "customs_hint": "{{held}} ዝተታሕዙ · {{in_progress}} ኣብ መስርሕ"
+  },
+  "in_transit": {
+    "title": "ኣብ መገዲ",
+    "subtitle": "ዝደንጐዩ ቅድም፣ ድሕሪኡ ብግዜ ምብጻሕ",
+    "empty": "ኣብ መገዲ ዘሎ የለን",
+    "empty_hint": "ኣብ መገዲ ዘለዉ ኮንተይነራት ኣብዚ ክርኣዩ እዮም።",
+    "late": "ደንጒዩ",
+    "eta": "ግዜ ምብጻሕ",
+    "due": "ገደብ",
+    "remaining_km": "{{km}} ኪ.ሜ ተሪፉ",
+    "more": "+{{count}} ተወሳኺ"
+  },
+  "by_status": {
+    "title": "ጽዕነታት ብኩነታት"
+  },
+  "delivery": {
+    "title": "ኣፈጻጽማ ምብጻሕ",
+    "delivered": "ዝበጽሑ",
+    "on_time": "ብግዜኡ",
+    "avg_late": "ማእከላይ ምድንጓይ"
+  },
+  "routes": {
+    "title": "ማእከላይ ግዜ ጉዕዞ ብመስመር",
+    "subtitle": "ካብ ምጽዓን ክሳብ ምብጻሕ",
+    "empty": "ኣብዚ እዋን ዝበጽሐ የለን",
+    "delivered": "{{count}} በጺሖም",
+    "median": "ማእከላይ",
+    "on_time": "ብግዜኡ"
+  },
+  "money": {
+    "title": "ገንዘብ",
+    "freight": "ክፍሊት መጓዓዝያ",
+    "returning_fees": "ክፍሊት ምምላስ ኮንተይነር",
+    "total": "ጠቕላላ ወጻኢ",
+    "outstanding": "ዘይተኸፍለ",
+    "overdue": "ግዜኡ ዝሓለፈ",
+    "due_7_days": "ኣብ 7 መዓልቲ",
+    "next_due": "ዝቕጽል ዕለት ክፍሊት",
+    "demurrage_to_date": "ክሳብ ሕጂ ዲመረጅ",
+    "demurrage_projected": "ክሳብ {{date}} ዝግመት"
+  },
+  "customs": {
+    "title": "ኩነታት ጉምሩክ"
+  },
+  "ratings": {
+    "title": "ገምጋም",
+    "subtitle": "ንዘብጽሑልኩም ኣጓዓዝቲ ገምግሙ፣ ካልኦት ከመይ ከም ዝገምገሙኹም ርኣዩ።",
+    "my_summary": "ናተይ ትካል",
+    "summary_title": "ጽማቕ ገምጋም",
+    "summary_unavailable": "ጽማቕ ትካልኩም ሕጂ ኣይርከብን።",
+    "tab_pending": "ዝግምገሙ",
+    "tab_given": "ዝሃብክዎ",
+    "tab_received": "ዝተቐበልክዎ",
+    "pending_empty": "ዝግምገም የለን",
+    "pending_empty_hint": "ዝበጽሑን ገና ዘይገምገምኩምዎምን መካይን ኣብዚ ክርኣዩ እዮም።",
+    "given_empty": "ገና ንሓደ እኳ ኣይገምገምኩምን",
+    "received_empty": "ገና ዝተቐበልኩምዎ ገምጋም የለን",
+    "transporter_n": "ኣጓዓዚ #{{id}}",
+    "item_n": "ጉጅለ መካይን #{{id}}",
+    "shipment": "ጽዕነት #{{id}}",
+    "given_line": "ትካል #{{org}} · ጉጅለ #{{item}}",
+    "received_line": "ካብ {{role}} · ጉጅለ #{{item}}",
+    "role": {
+      "shipper": "ለኣኺ",
+      "transporter": "ኣጓዓዚ"
+    },
+    "rate_button": "ንኣጓዓዚ ገምግም",
+    "dialog_title": "ንኣጓዓዚ ገምግም",
+    "dialog_title_named": "{{name}} ገምግም",
+    "dialog_subtitle": "ጉጅለ #{{item}}",
+    "dialog_subtitle_tracking": "{{tracking}} · ጉጅለ #{{item}}",
+    "your_rating": "ናትኩም ገምጋም",
+    "stars_label": "ኮኾባት",
+    "star_n": "{{count}} ኮኾብ",
+    "stars_required": "ካብ 1 ክሳብ 5 ኮኾብ ምረጹ",
+    "star_label": {
+      "1": "ኣዝዩ ድኹም",
+      "2": "ድኹም",
+      "3": "ማእከላይ",
+      "4": "ጽቡቕ",
+      "5": "ኣዝዩ ጽቡቕ"
+    },
+    "tags_label": "እንታይ ተራእዩ?",
+    "tags_hint": "ኣማራጺ፣ ዝምልከቱ ምረጹ",
+    "comment": "ርእይቶ",
+    "comment_placeholder": "ኣጓዓዚ ወይ ካልኦት ክፈልጥዎ ዘለዎም",
+    "submit": "ገምጋም ስደድ",
+    "saved": "የቐንየልና፣ ገምጋምኩም ተዓቂቡ",
+    "already_rated": "ነዚ ኣቐዲምኩም ገምጊምኩምዎ",
+    "not_delivered": "ገምጋም ዝከኣል ድሕሪ ምብጻሕ ጥራይ እዩ",
+    "count": "{{count}} ገምጋማት",
+    "verified": "ዝተረጋገጸ",
+    "not_verified": "ዘይተረጋገጸ",
+    "missing_docs": "ዝጎደሉ፦ {{docs}}",
+    "docs": {
+      "trade_licence": "ፍቓድ ንግዲ",
+      "authorised_contact_person_company_id": "መንነት ወኪል"
+    },
+    "tags": {
+      "on_time": "ብግዜኡ",
+      "late": "ደንጒዩ",
+      "damage": "ጽዕነት ተጎዲኡ",
+      "no_damage": "ጉድኣት የለን",
+      "communication": "ጽቡቕ ርክብ",
+      "poor_communication": "ድኹም ርክብ",
+      "professional_driver": "ብቑዕ መራሕ መኪና",
+      "documents_complete": "ሰነዳት ምሉኣት",
+      "good_condition_truck": "መኪና ብጽቡቕ ኩነታት",
+      "cargo_ready": "ጽዕነት ድሉው",
+      "loading_delay": "ምድንጓይ ምጽዓን",
+      "clear_instructions": "ንጹር መምርሒ",
+      "fast_payment": "ቅልጡፍ ክፍሊት",
+      "documents_ready": "ሰነዳት ድሉዋት"
+    }
+  }
 }

@@ -40,7 +40,11 @@ export function ContainerDetailsCard({ container }: { container: Container }) {
           </div>
 
           <Badge variant="outline" className="capitalize">
-            {container.status}
+            {container.status
+              ? t(`container:statuses.${container.status}`, {
+                  defaultValue: container.status.replace(/_/g, " "),
+                })
+              : null}
           </Badge>
         </div>
       </div>

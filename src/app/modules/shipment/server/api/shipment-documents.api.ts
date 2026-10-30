@@ -1,9 +1,6 @@
-import { getAuthToken } from "@/lib/auth-token";
-import i18n from "@/i18n";
+import { authFetch, toApiError } from "@/lib/api-client";
 import type { ShipmentDocument } from "../types/shipment-document";
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
-const API_PREFIX = "/api/v1";
 const API_PATH = "/ship";
 
 type ShipmentDocumentListResponse = {
@@ -16,48 +13,17 @@ type ShipmentDocumentListResponse = {
   items: ShipmentDocument[];
 };
 
-async function apiRequest<T>(
-  endpoint: string,
-  options: RequestInit = {},
-): Promise<T> {
-  const url = `${BASE_URL.replace(
-    /\/api\/v1\/?$/,
-    "",
-  )}${API_PREFIX}${endpoint}`;
-  console.log(
-    `[shipmentDocumentsApi] Requesting: ${options.method || "GET"} ${url}`,
-  );
-
-  const token = getAuthToken();
-  const headers: HeadersInit = new Headers(options.headers);
-  headers.set("Accept-Language", i18n.language || "en");
-  if (token) {
-    headers.set("Authorization", `Bearer ${token}`);
-  }
-
-  const res = await fetch(url, {
-    ...options,
-    headers,
-    credentials: "include",
-  });
-
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    console.error(`[shipmentDocumentsApi] Request failed for ${url}:`, err);
-    throw new Error(
-      err?.detail || err?.message || err?.error || "Request failed",
-    );
-  }
-
+/** Request through the shared authFetch; throws ApiError (status + code preserved). */
+async function apiRequest<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
+  const res = await authFetch(endpoint, options);
+  if (!res.ok) throw await toApiError(res);
   if (res.status === 204) return {} as T;
-  const data = await res.json();
-  console.log(`[shipmentDocumentsApi] Response for ${url}:`, data);
-  return data;
+  const text = await res.text();
+  return (text ? JSON.parse(text) : {}) as T;
 }
 
 export const shipmentDocumentsApi = {
   async list(shipId: number): Promise<ShipmentDocument[]> {
-    console.log(`[shipmentDocumentsApi.list] shipId: ${shipId}`);
     const res = await apiRequest<ShipmentDocumentListResponse>(
       `${API_PATH}/${shipId}/documents/`,
     );
@@ -65,11 +31,14 @@ export const shipmentDocumentsApi = {
   },
 
   async get(shipId: number, documentId: number): Promise<ShipmentDocument> {
-    return apiRequest<ShipmentDocument>(
-      `${API_PATH}/${shipId}/documents/${documentId}`,
-    );
+    return apiRequest<ShipmentDocument>(`${API_PATH}/${shipId}/documents/${documentId}`);
   },
 
+  /**
+   * Upload a Bill of Lading / Packing List. The document starts PENDING until CS reviews it.
+   * Uploading a type that already exists replaces the file and sends it back to PENDING
+   * (only while the ship is `created`).
+   */
   upload(
     shipId: number,
     payload: { document_type: string; file: File },
@@ -85,9 +54,8 @@ export const shipmentDocumentsApi = {
   },
 
   delete(shipId: number, documentId: number): Promise<ShipmentDocument> {
-    return apiRequest<ShipmentDocument>(
-      `${API_PATH}/${shipId}/documents/${documentId}`,
-      { method: "DELETE" },
-    );
+    return apiRequest<ShipmentDocument>(`${API_PATH}/${shipId}/documents/${documentId}`, {
+      method: "DELETE",
+    });
   },
 };

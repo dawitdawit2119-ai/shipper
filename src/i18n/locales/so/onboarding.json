@@ -1,0 +1,204 @@
+{
+  "pending_toast": {
+    "title": "Shirkaddaada weli lama ansixin",
+    "description": "Dhammee diiwaangelinta si aad u isticmaasho adeeggan. Waxaanu kuu wadnaa bogga xaaladda diiwaangelinta."
+  },
+  "common": {
+    "go_to_sign_in": "U gudub galitaanka",
+    "retry": "Isku day mar kale",
+    "refresh": "Cusboonaysii"
+  },
+  "signup": {
+    "title": "Diiwaangeli shirkaddaada",
+    "subtitle": "Samee akoon shixneeye (shipper). Kadib markaad xaqiijiso iimaylkaaga, soo geli dukumentiyada shirkadda si loo eego.",
+    "company_section": "Shirkadda",
+    "company_name": "Magaca shirkadda",
+    "company_name_placeholder": "tusaale Abebe Import & Export PLC",
+    "company_email": "Iimaylka shirkadda",
+    "company_phone": "Taleefanka shirkadda",
+    "phone_hint": "Lambarrada Itoobiya: +2519…, 09… ama 9…",
+    "tin": "TIN",
+    "tin_hint": "Lambarka aqoonsiga canshuur-bixiyaha, 10 lambar",
+    "trade_licence": "Lambarka shatiga ganacsiga",
+    "contact_section": "Milkiilaha akoonka",
+    "contact_hint": "Qofkani wuxuu ku galayaa iimaylka iyo furaha hoose, wuxuuna maamulayaa akoonka shirkadda.",
+    "first_name": "Magaca koowaad",
+    "last_name": "Magaca aabbaha",
+    "contact_email": "Iimayl (galitaanka)",
+    "contact_phone": "Taleefanka gacanta",
+    "password": "Furaha sirta ah",
+    "confirm_password": "Xaqiiji furaha sirta ah",
+    "submit": "Samee akoon",
+    "submitting": "Akoonka waa la samaynayaa…",
+    "have_account": "Hore ma u diiwaangashantay?",
+    "success_title": "Eeg iimaylkaaga",
+    "success_message": "Mahadsanid. Haddii xogtu sax tahay, waxaanu xiriir xaqiijin ah u dirnay {{email}}. Fur si aad u hawlgeliso akoonkaaga, kadibna gal oo soo geli dukumentiyada shirkadda. Sidoo kale eeg galka spam-ka.",
+    "resend_link": "Dib u dir iimaylka xaqiijinta",
+    "failed": "Diiwaangelintu way fashilantay. Fadlan hubi xogtaada oo isku day mar kale."
+  },
+  "resend": {
+    "title": "Dib u dir iimaylka xaqiijinta",
+    "subtitle": "Geli iimaylka aad ku diiwaangashantay, waxaanu soo diri doonaa xiriir cusub.",
+    "submit": "Dir xiriirka",
+    "sending": "Waa la dirayaa…",
+    "success": "Haddii diiwaangelin aan la xaqiijin ay jirto, xiriir cusub ayaa la diray. Eeg sanduuqa fariimaha iyo galka spam-ka.",
+    "failed": "Ma aanu diri karin xiriirka. Fadlan isku day mar kale."
+  },
+  "verify_email": {
+    "title": "Xaqiijinta iimaylka",
+    "verifying": "Iimaylkaaga waa la xaqiijinayaa…",
+    "success": "Iimaylkaaga waa la xaqiijiyay. Gal oo soo geli dukumentiyada shirkadda si aad u sii wadato.",
+    "invalid": "Xiriirkan sax ma aha, wuu dhacay ama hore ayaa loo isticmaalay. Hoos ka codso xiriir cusub.",
+    "failed": "Ma aanu xaqiijin karin iimaylkaaga. Fadlan isku day mar kale.",
+    "missing_token": "Xiriirka xaqiijinta ma dhammaystirna. Fur xiriirka oo dhan ee iimaylka, ama codso mid cusub."
+  },
+  "accept_invite": {
+    "title": "Ku biir kooxdaada",
+    "subtitle": "Diyaari akoonkaaga si aad u aqbasho martiqaadka.",
+    "unknown_company": "Shirkaddaada",
+    "invited_as": "Martiqaad loogu talagalay {{email}}",
+    "expires": "Wuu shaqeynayaa ilaa {{date}}",
+    "phone_optional": "Taleefanka gacanta (ikhtiyaari)",
+    "submit": "Aqbal martiqaadka",
+    "submitting": "Akoonka waa la samaynayaa…",
+    "success": "Akoonkaaga waa la sameeyay. Hadda waxaad ku geli kartaa {{email}}.",
+    "invalid": "Xiriirka martiqaadku sax ma aha, wuu dhacay ama hore ayaa loo isticmaalay. Weydii milkiilaha shirkadda martiqaad cusub.",
+    "failed": "Ma aanu aqbali karin martiqaadka. Fadlan isku day mar kale."
+  },
+  "status": {
+    "email_unverified": {
+      "label": "Iimaylka lama xaqiijin",
+      "title": "Xaqiiji iimaylkaaga",
+      "description": "Fur xiriirka xaqiijinta ee aanu kuu soo dirnay."
+    },
+    "documents_required": {
+      "label": "Dukumentiyo ayaa loo baahan yahay",
+      "title": "Soo geli dukumentiyada shirkadda",
+      "description": "Soo geli dukumentiyada loo baahan yahay ee hoose oo dhan, kadibna u gudbi codsigaaga dib-u-eegis."
+    },
+    "submitted": {
+      "label": "Dib-u-eegis ayuu ku jiraa",
+      "title": "Codsigaaga waa la eegayaa",
+      "description": "Kooxdayadu waxay hubinaysaa dukumentiyadaada. Waxaanu kuu soo diri doonaa iimayl marka shirkaddaada la ansixiyo; badanaa waxay qaadataa hal ilaa laba maalmood oo shaqo."
+    },
+    "changes_requested": {
+      "label": "Isbeddel ayaa la codsaday",
+      "title": "Isbeddel ayaa la codsaday",
+      "description": "Kooxdayadu waxay u baahan tahay isbeddello. Akhri qoraalka hoose, cusboonaysii dukumentiyada oo mar kale gudbi."
+    },
+    "rejected": {
+      "label": "Waa la diiday",
+      "title": "Codsiga waa la diiday",
+      "description": "Codsigaaga lama ansixin. Akhri sababta hoose, sax dhibaatooyinka oo mar kale gudbi."
+    },
+    "approved": {
+      "label": "Waa la ansixiyay",
+      "title": "Shirkaddaada waa la ansixiyay",
+      "description": "Waxaad si buuxda u isticmaali kartaa WeTruck."
+    }
+  },
+  "banner": {
+    "email_unverified": "Xaqiiji iimaylkaaga si aad u sii wadato.",
+    "documents_required": "Soo geli dukumentiyada shirkadda oo u gudbi dib-u-eegis si aad u bilowdo shixnadaha.",
+    "submitted": "Waxaanu eegaynaa dukumentiyadaada. Adeegyada shixnadda waxay furmayaan kadib ansixinta.",
+    "changes_requested": "Kooxdayadu waxay codsatay isbeddello codsigaaga.",
+    "rejected": "Codsigaaga waa la diiday. Eeg sababta oo mar kale gudbi.",
+    "approved": "Shirkaddaada waa la ansixiyay.",
+    "view_status": "Eeg xaaladda diiwaangelinta"
+  },
+  "steps": {
+    "verify_email": "Xaqiiji iimaylka",
+    "upload_documents": "Soo geli dukumentiyada",
+    "submit": "U gudbi dib-u-eegis",
+    "approval": "Ansixin"
+  },
+  "page": {
+    "title": "Diiwaangelinta shirkadda",
+    "subtitle": "Xaaladda xaqiijinta shirkaddaada",
+    "load_failed": "Lama soo rari karin xaaladda diiwaangelinta",
+    "review_reason": "Qoraal ka yimid kooxda dib-u-eegista",
+    "submitted_at": "La gudbiyay",
+    "approved_at": "La ansixiyay",
+    "go_to_dashboard": "U gudub dashboard-ka",
+    "upload_documents": "Soo geli dukumentiyada"
+  },
+  "submit": {
+    "button": "U gudbi dib-u-eegis",
+    "resubmit": "Mar kale gudbi",
+    "success": "Codsiga waa la gudbiyay. Waxaanu kuu soo diri doonaa iimayl marka dib-u-eegistu dhammaato.",
+    "failed": "Gudbintu way fashilantay. Fadlan isku day mar kale.",
+    "disabled_hint": "Soo geli dukumentiyada loo baahan yahay oo dhan (kuwa maqan, la diiday ama dhacay) si aad u gudbiso.",
+    "errors": {
+      "documents_missing": "Qaar ka mid ah dukumentiyada loo baahan yahay ayaa maqan. Soo geli oo isku day mar kale.",
+      "already_submitted": "Codsigaaga horeba waa la eegayaa.",
+      "already_approved": "Shirkaddaada horeba waa la ansixiyay.",
+      "email_not_verified": "Fadlan marka hore xaqiiji iimaylkaaga.",
+      "invalid_state": "Codsigaaga hadda lama gudbin karo. Cusboonaysii bogga oo isku day mar kale."
+    }
+  },
+  "documents": {
+    "title": "Dukumentiyada loo baahan yahay",
+    "subtitle": "Dukumenti kasta waxaa hubinaysa kooxdayada.",
+    "none": "Dukumenti looma baahna.",
+    "uploaded_at": "La soo geliyay {{date}}",
+    "expired_at": "Wuxuu dhacay {{date}}",
+    "rejection_reason": "Sababta: {{reason}}",
+    "action_missing": "Weli lama soo gelin.",
+    "action_rejected": "Soo geli dukumenti la saxay.",
+    "action_expired": "Soo geli dukumenti ansax ah oo cusub.",
+    "manage_link": "Maamul dukumentiyada"
+  },
+  "document_state": {
+    "missing": "Maqan",
+    "pending": "Sugaya dib-u-eegis",
+    "approved": "La ansixiyay",
+    "rejected": "La diiday",
+    "expired": "Dhacay"
+  },
+  "document_types": {
+    "trade_licence": "Shatiga ganacsiga",
+    "authorised_contact_person_company_id": "Aqoonsiga qofka la oggolaaday",
+    "libre": "Liibraha gaadiidka",
+    "driver_id": "Aqoonsiga darawalka",
+    "driver_license": "Shatiga darawalnimada",
+    "other": "Dukumenti kale"
+  },
+  "team": {
+    "title": "Kooxda",
+    "subtitle": "Ku martiqaad asxaabtaada inay isticmaalaan akoonka WeTruck ee shirkaddaada.",
+    "invite_title": "Martiqaad xubin kooxda ah",
+    "invite_subtitle": "Waxaanu u diraynaa xiriir ay ku samaystaan galitaankooda.",
+    "first_name_optional": "Magaca koowaad (ikhtiyaari)",
+    "last_name_optional": "Magaca aabbaha (ikhtiyaari)",
+    "send_invite": "Dir martiqaadka",
+    "invite_sent": "Haddii iimaylkan la martiqaadi karo, martiqaad ayaa la diray.",
+    "invite_failed": "Martiqaadka lama diri karin. Fadlan isku day mar kale.",
+    "open_invitations": "Martiqaadyada furan",
+    "open_invitations_hint": "Martiqaadyada aan weli la aqbalin.",
+    "no_invitations": "Martiqaad furan ma jiro.",
+    "expires": "wuu dhacayaa {{date}}",
+    "revoke": "Ka noqo",
+    "revoke_title": "Ka noqo martiqaadka?",
+    "revoke_message": "Xiriirka loo diray {{email}} wuu joojin doonaa shaqada.",
+    "revoked": "Martiqaadka waa laga noqday.",
+    "revoke_failed": "Lagama noqon karin martiqaadka.",
+    "load_failed": "Lama soo rari karin martiqaadyada.",
+    "owner_only_title": "Milkiilaha akoonka oo keliya ayaa maamuli kara kooxda",
+    "owner_only": "Weydii qofka diiwaangeliyay shirkaddaada inuu martiqaado xubnaha kooxda.",
+    "not_approved_title": "Weli lama heli karo",
+    "errors": {
+      "too_many": "Martiqaadyo badan ayaa maanta la diray. Fadlan isku day berri.",
+      "limit": "Kooxdaadu waxay gaadhay tirada ugu badan ee xubnaha.",
+      "not_owner": "Milkiilaha shirkadda oo keliya ayaa maamuli kara martiqaadyada.",
+      "not_approved": "Shirkaddaadu waa inay ansixisaa ka hor intaadan martiqaadin xubno.",
+      "not_found": "Martiqaadkan mar dambe ma jiro."
+    }
+  },
+  "menu": {
+    "onboarding_status": "Xaaladda diiwaangelinta",
+    "team": "Kooxda",
+    "sign_out_all": "Ka bax dhammaan qalabka",
+    "sign_out_all_title": "Ka bax meel kasta?",
+    "sign_out_all_message": "Waxaad ka bixi doontaa qalabkan iyo dhammaan qalabka kale, oo ay ku jirto app-ka mobilka."
+  }
+}

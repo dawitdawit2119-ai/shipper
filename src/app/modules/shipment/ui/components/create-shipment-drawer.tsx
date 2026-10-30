@@ -32,6 +32,7 @@ import {
   CreateShipmentInput,
 } from "@/lib/zod/shipment.schema";
 import { format, startOfDay } from "date-fns";
+import { RoutePriceEstimate } from "./price-estimate-card";
 import { useCreateShipment } from "@/app/modules/shipment/server/hooks/use-create-shipment";
 import { Package, ChevronRight, ChevronLeft, Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -138,6 +139,8 @@ export function CreateShipmentDrawer({
 
   const pickupCountry = watch("pickup_facility.country");
   const deliveryCountry = watch("delivery_facility.country");
+  const watchedOrigin = watch("origin") as string | undefined;
+  const watchedDestination = watch("destination") as string | undefined;
 
   const pickupRegions = pickupCountry
     ? getRegionsByCountryCode(pickupCountry).map((r: Region) => ({
@@ -527,6 +530,7 @@ export function CreateShipmentDrawer({
                     </p>
                   )}
                 </div>
+                <RoutePriceEstimate origin={watchedOrigin} destination={watchedDestination} />
               </div>
             )}
 

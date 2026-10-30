@@ -78,6 +78,23 @@ import type { Container } from "@/app/modules/container/server/types/container.t
 import type { ShipperShipItemsItem, ShipItem } from "@/lib/zod/shipment.schema";
 import { useTranslation } from "react-i18next";
 import { formatDateShort, formatDateLong } from "@/lib/format";
+import {
+  hasTrackingHistory,
+  isActiveShipStatus,
+} from "@/app/modules/shipment/server/types/ship-status";
+import { isMissingShipDocumentsError } from "@/app/modules/shipment/server/hooks/use-request-price";
+import { ShipStatusBadge } from "../components/ship-status-badge";
+import { ShipPriceEstimateCard } from "../components/price-estimate-card";
+import { ShipQuotePanel, QuoteTotalSummary } from "../components/ship-quote-panel";
+import { ClearingAgentCard } from "../components/clearing-agent-card";
+import { ShareTrackingButton } from "../components/share-tracking-dialog";
+import { SaveAsTemplateButton } from "../components/templates/save-as-template-dialog";
+import {
+  ShipCustomsCard,
+  ShipDemurrageCard,
+  ShipDocumentVaultCard,
+} from "@/app/modules/operations";
+import { ReportIncidentButton } from "@/app/modules/claims/ui/components/report-incident-button";
 
 interface ShipmentDetailViewProps {
   shipmentId: number;
@@ -90,29 +107,6 @@ function formatLocation(s: string) {
     .join(" ");
 }
 
-// Helper function to get status badge variant
-const getStatusVariant = (status: string) => {
-  const statusLower = status.toLowerCase();
-  if (statusLower.includes("completed") || statusLower.includes("delivered")) {
-    return "success";
-  }
-  if (statusLower.includes("rejected")) {
-    return "destructive";
-  }
-  if (statusLower.includes("accepted") || statusLower.includes("allocated")) {
-    return "default";
-  }
-  if (statusLower.includes("in_transit") || statusLower.includes("ready")) {
-    return "warning";
-  }
-  if (
-    statusLower.includes("price_requested") ||
-    statusLower.includes("priced")
-  ) {
-    return "default";
-  }
-  return "secondary";
-};
 
 export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
   const router = useRouter();
@@ -172,17 +166,15 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
   const transporterGroups: ShipperShipItemsItem[] = shipItemsData?.items ?? [];
 
   // Accepted & rejected items for mobile
+  const isActive = isActiveShipStatus(shipment?.status);
   const { data: acceptedShipItems = [] } = useAcceptedShipItems(
-    shipment?.status === "accepted_by_shipper" ? shipmentId : null,
+    isActive ? shipmentId : null,
   );
   const { data: rejectedData } = useRejectedShipItems({
     page: 1,
     per_page: 100,
     ship_id:
-      shipment?.status === "priced" ||
-      shipment?.status === "accepted_by_shipper"
-        ? shipmentId
-        : undefined,
+      shipment?.status === "priced" || isActive ? shipmentId : undefined,
   });
   const rejectedItems = rejectedData?.items ?? [];
 
@@ -364,19 +356,21 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
             {t("shipment:title")}
           </Link>
           <div className="flex items-center gap-1">
-            <Button
-              variant="ghost"
-              size="sm"
-              className="h-9 gap-1.5 text-primary hover:text-primary hover:bg-primary/10"
-              asChild
-            >
-              <Link
-                href={`/dashboard/shipments/placeholder/tracking?id=${shipmentId}`}
+            {hasTrackingHistory(shipment.status) && (
+              <Button
+                variant="ghost"
+                size="sm"
+                className="h-9 gap-1.5 text-primary hover:text-primary hover:bg-primary/10"
+                asChild
               >
-                <Navigation className="h-4 w-4" />
-                {t("shipment:track.track")}
-              </Link>
-            </Button>
+                <Link
+                  href={`/dashboard/shipments/placeholder/tracking?id=${shipmentId}`}
+                >
+                  <Navigation className="h-4 w-4" />
+                  {t("shipment:track.track")}
+                </Link>
+              </Button>
+            )}
             {shipment.status === "created" && (
               <>
                 <Button
@@ -475,6 +469,48 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
 
         {/* Documents — folder + Documents, Upload right, list (no outer card) */}
         <ShipmentDocumentsCard shipId={shipment.id} variant="mobile" />
+
+        {/* Quick actions */}
+        <div className="flex flex-wrap gap-2">
+          <ShareTrackingButton
+            shipId={shipment.id}
+            trackingNumber={shipment.tracking_number}
+            shipStatus={shipment.status}
+          />
+          <SaveAsTemplateButton
+            shipId={shipment.id}
+            defaultName={`${formatLocation(shipment.origin)} → ${formatLocation(shipment.destination)}`}
+          />
+          {(isActiveShipStatus(shipment.status) || shipment.status === "completed") && (
+            <ReportIncidentButton shipId={shipment.id} variant="outline" size="sm" />
+          )}
+        </div>
+
+        {/* Instant price estimate while the ship is being prepared */}
+        {shipment.status === "created" && (
+          <ShipPriceEstimateCard
+            shipId={shipment.id}
+            origin={shipment.origin}
+            destination={shipment.destination}
+            hasContainers={assignedContainers.length > 0}
+          />
+        )}
+
+        {/* Quote (PDF, totals, insurance) for priced shipments */}
+        {shipment.status === "priced" && (
+          <ShipQuotePanel shipId={shipment.id} trackingNumber={shipment.tracking_number} />
+        )}
+
+        <ClearingAgentCard shipId={shipment.id} editable={shipment.status !== "completed"} />
+
+        {/* Customs, demurrage and the document vault */}
+        {shipment.status !== "created" && (
+          <>
+            <ShipCustomsCard shipId={shipment.id} />
+            <ShipDemurrageCard shipId={shipment.id} trackingNumber={shipment.tracking_number} />
+          </>
+        )}
+        <ShipDocumentVaultCard shipId={shipment.id} />
 
         {/* Transporter Quotes — only for priced shipments */}
         {shipment.status === "priced" && (
@@ -651,8 +687,8 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
           </Card>
         )}
 
-        {/* Proof of Payment — only for accepted shipments */}
-        {shipment.status === "accepted_by_shipper" && (
+        {/* Proof of Payment — for accepted / active shipments */}
+        {isActive && (
           <ProofOfPaymentSection
             activeShipmentId={shipmentId}
             shipItems={acceptedShipItems}
@@ -747,18 +783,16 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
                 <CardTitle className="flex items-center gap-2 text-base font-semibold">
                   <div
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
-                      shipment.status === "accepted_by_shipper"
-                        ? "bg-emerald-500/10"
-                        : "bg-primary/10"
+                      isActive ? "bg-emerald-500/10" : "bg-primary/10"
                     }`}
                   >
-                    {shipment.status === "accepted_by_shipper" ? (
+                    {isActive ? (
                       <CheckCircle2 className="h-4 w-4 text-emerald-500" />
                     ) : (
                       <ContainerIcon className="h-4 w-4 text-primary" />
                     )}
                   </div>
-                  {shipment.status === "accepted_by_shipper"
+                  {isActive
                     ? t("shipment:accepted.title")
                     : t("shipment:containers.title")}
                   {assignedContainers.length > 0 && (
@@ -817,24 +851,19 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
                         </p>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        <Badge
-                          variant={
-                            shipment.status === "accepted_by_shipper"
-                              ? "default"
-                              : isContainerInTransit(c.status)
-                              ? "secondary"
-                              : "default"
-                          }
-                          className={`text-[10px] uppercase font-medium ${
-                            shipment.status === "accepted_by_shipper"
-                              ? "bg-emerald-500 text-white"
-                              : ""
-                          }`}
-                        >
-                          {shipment.status === "accepted_by_shipper"
-                            ? t("common:status.accepted")
-                            : containerStatusLabel(c.status)}
-                        </Badge>
+                        {isActive ? (
+                          <ShipStatusBadge
+                            status={shipment.status}
+                            className="text-[10px] uppercase font-medium"
+                          />
+                        ) : (
+                          <Badge
+                            variant={isContainerInTransit(c.status) ? "secondary" : "default"}
+                            className="text-[10px] uppercase font-medium"
+                          >
+                            {containerStatusLabel(c.status)}
+                          </Badge>
+                        )}
                         {shipment.status === "created" && (
                           <Button
                             size="icon"
@@ -1147,6 +1176,7 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
                     </span>
                   </div>
                 ))}
+              <QuoteTotalSummary shipId={shipmentId} />
             </div>
             <SheetFooter className="flex flex-row gap-2 border-t p-4">
               <Button
@@ -1296,14 +1326,7 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
           <div className="flex items-center gap-3 mb-1">
             <h1 className="text-3xl font-bold">Shipment #{shipment.id}</h1>
 
-            <Badge
-              variant={getStatusVariant(shipment.status ?? "created")}
-              className="text-xs"
-            >
-              {(shipment.status ?? "created")
-                .replace(/_/g, " ")
-                .replace(/\b\w/g, (l) => l.toUpperCase())}
-            </Badge>
+            <ShipStatusBadge status={shipment.status} className="text-xs" />
           </div>
           <span className="text-sm font-mono font-medium text-primary">
             {shipment.tracking_number ?? t("shipment:no_tracking_number")}
@@ -1315,16 +1338,29 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
             })}
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          {/* Track Shipment button */}
-          <Button variant="outline" className="shrink-0 gap-2" asChild>
-            <Link
-              href={`/dashboard/shipments/placeholder/tracking?id=${shipmentId}`}
-            >
-              <Navigation className="h-4 w-4" />
-              {t("shipment:track.track_shipment")}
-            </Link>
-          </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Track Shipment button — tracking exists once the ship is accepted */}
+          {hasTrackingHistory(shipment.status) && (
+            <Button variant="outline" className="shrink-0 gap-2" asChild>
+              <Link
+                href={`/dashboard/shipments/placeholder/tracking?id=${shipmentId}`}
+              >
+                <Navigation className="h-4 w-4" />
+                {t("shipment:track.track_shipment")}
+              </Link>
+            </Button>
+          )}
+          <ShareTrackingButton
+            shipId={shipment.id}
+            trackingNumber={shipment.tracking_number}
+            shipStatus={shipment.status}
+            size="default"
+          />
+          <SaveAsTemplateButton
+            shipId={shipment.id}
+            defaultName={`${formatLocation(shipment.origin)} → ${formatLocation(shipment.destination)}`}
+            size="default"
+          />
           {/* Request Price Button - Only show when status is "created" and has containers */}
           {shipment.status === "created" && assignedContainers.length > 0 && (
             <Button
@@ -1346,24 +1382,28 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
               )}
             </Button>
           )}
-          <Button
-            variant="outline"
-            onClick={() => setIsEditMode(!isEditMode)}
-            className="shrink-0"
-          >
-            <Edit className="h-4 w-4 mr-2" />
-            {isEditMode
-              ? t("shipment:edit.cancel_edit")
-              : t("shipment:edit.edit_shipment")}
-          </Button>
-          <Button
-            variant="destructive"
-            onClick={() => setShowDeleteDialog(true)}
-            className="shrink-0"
-          >
-            <Trash2 className="h-4 w-4 mr-2" />
-            {t("common:buttons.delete")}
-          </Button>
+          {shipment.status === "created" && (
+            <>
+              <Button
+                variant="outline"
+                onClick={() => setIsEditMode(!isEditMode)}
+                className="shrink-0"
+              >
+                <Edit className="h-4 w-4 mr-2" />
+                {isEditMode
+                  ? t("shipment:edit.cancel_edit")
+                  : t("shipment:edit.edit_shipment")}
+              </Button>
+              <Button
+                variant="destructive"
+                onClick={() => setShowDeleteDialog(true)}
+                className="shrink-0"
+              >
+                <Trash2 className="h-4 w-4 mr-2" />
+                {t("common:buttons.delete")}
+              </Button>
+            </>
+          )}
         </div>
       </div>
 
@@ -1384,6 +1424,11 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
                 <p className="text-sm text-red-700 dark:text-red-300 whitespace-pre-line">
                   {priceRequestError?.message || "Failed to request price"}
                 </p>
+                {isMissingShipDocumentsError(priceRequestError) && (
+                  <p className="mt-1 text-xs text-red-700/80 dark:text-red-300/80">
+                    {t("shipment:doc_review.required_hint")}
+                  </p>
+                )}
               </div>
               <button
                 onClick={() => resetPriceRequestError()}
@@ -1694,6 +1739,33 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
             </div>
             {/* Shipment Documents */}
             <ShipmentDocumentsCard shipId={shipment.id} />
+
+            {shipment.status === "created" && (
+              <ShipPriceEstimateCard
+                shipId={shipment.id}
+                origin={shipment.origin}
+                destination={shipment.destination}
+                hasContainers={assignedContainers.length > 0}
+              />
+            )}
+
+            {shipment.status === "priced" && (
+              <div className="space-y-2">
+                <ShipQuotePanel shipId={shipment.id} trackingNumber={shipment.tracking_number} />
+                <Button variant="outline" className="w-full" asChild>
+                  <Link href={`/dashboard/shipments/priced/placeholder?shipId=${shipment.id}`}>
+                    {t("shipment:quote.review_and_accept")}
+                  </Link>
+                </Button>
+              </div>
+            )}
+
+            {isActive && (
+              <ProofOfPaymentSection
+                activeShipmentId={shipmentId}
+                shipItems={acceptedShipItems}
+              />
+            )}
           </div>
 
           {/* Sidebar - Takes 1/3 width */}
@@ -1737,23 +1809,21 @@ export function ShipmentDetailView({ shipmentId }: ShipmentDetailViewProps) {
                     {t("common:labels.status")}
                   </p>
 
-                  {shipment.status ? (
-                    <Badge
-                      variant={getStatusVariant(shipment.status)}
-                      className="mt-1"
-                    >
-                      {shipment.status
-                        .replace(/_/g, " ")
-                        .replace(/\b\w/g, (l) => l.toUpperCase())}
-                    </Badge>
-                  ) : (
-                    <Badge variant="secondary" className="mt-1">
-                      N/A
-                    </Badge>
-                  )}
+                  <ShipStatusBadge status={shipment.status} className="mt-1" />
                 </div>
               </CardContent>
             </Card>
+
+            <ClearingAgentCard shipId={shipment.id} editable={shipment.status !== "completed"} />
+
+            {/* Customs, demurrage and the document vault */}
+            {shipment.status !== "created" && (
+              <>
+                <ShipCustomsCard shipId={shipment.id} />
+                <ShipDemurrageCard shipId={shipment.id} trackingNumber={shipment.tracking_number} />
+              </>
+            )}
+            <ShipDocumentVaultCard shipId={shipment.id} />
           </div>
         </div>
       )}

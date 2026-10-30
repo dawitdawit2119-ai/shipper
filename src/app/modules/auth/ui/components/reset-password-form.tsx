@@ -1,76 +1,71 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import {
-  Loader2,
-  CheckCircle,
-  Eye,
-  EyeOff,
-  KeyRound,
-} from "lucide-react";
+import { Loader2, CheckCircle, Mail, KeyRound } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useTranslation } from "react-i18next";
 
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { PasswordInput, PasswordPolicyHint } from "@/components/auth/password-input";
+import { createResetPasswordSchema } from "@/lib/zod/auth.schema";
+import { ApiError } from "@/lib/api-client";
+import { applyFieldErrors, getApiErrorMessage } from "../../lib/auth-errors";
 import { useConfirmPasswordReset } from "../../server/hooks/use-confirm-password-reset";
-import { useTranslation } from "react-i18next";
 
+type FormData = z.infer<ReturnType<typeof createResetPasswordSchema>>;
 
-const passwordSchema = z
-  .object({
-    code: z.string().min(1, "Reset code is required"),
-    new_password: z
-      .string()
-      .min(8, "Password must be at least 8 characters"),
-    confirm_password: z.string(),
-  })
-  .refine((data) => data.new_password === data.confirm_password, {
-    message: "Passwords do not match",
-    path: ["confirm_password"],
-  });
+const LABEL = "text-xs font-semibold uppercase tracking-wider text-gray-500";
+const FIELDS = ["email", "code", "new_password", "confirm_password"] as const;
 
-type FormData = z.infer<typeof passwordSchema>;
-
-export function ResetPasswordForm() {
+export function ResetPasswordForm({ initialEmail = "" }: { initialEmail?: string }) {
   const router = useRouter();
   const mutation = useConfirmPasswordReset();
   const { t } = useTranslation("auth");
-
-  const [step, setStep] = useState<"otp" | "password">("otp");
-  const [showNew, setShowNew] = useState(false);
-  const [showConfirm, setShowConfirm] = useState(false);
+  const schema = useMemo(() => createResetPasswordSchema(t), [t]);
 
   const form = useForm<FormData>({
-    resolver: zodResolver(passwordSchema),
+    resolver: zodResolver(schema),
     defaultValues: {
+      email: initialEmail,
       code: "",
       new_password: "",
       confirm_password: "",
     },
   });
 
-  const { errors } = form.formState;
   const onSubmit = async (data: FormData) => {
-    await mutation.mutateAsync({
-      code: data.code,
-      new_password: data.new_password,
-    });
+    try {
+      await mutation.mutateAsync({
+        email: data.email,
+        code: data.code,
+        new_password: data.new_password,
+      });
+    } catch (err) {
+      applyFieldErrors(err, form.setError, FIELDS);
+    }
   };
 
   useEffect(() => {
     if (mutation.isSuccess) {
-      const timer = setTimeout(() => {
-        router.push("/sign-in");
-      }, 2000);
+      const timer = setTimeout(() => router.push("/sign-in"), 2000);
       return () => clearTimeout(timer);
     }
   }, [mutation.isSuccess, router]);
 
-  /* ------------------ Success UI ------------------ */
   if (mutation.isSuccess) {
     return (
       <Alert className="bg-green-50 border-green-200">
@@ -82,132 +77,141 @@ export function ResetPasswordForm() {
     );
   }
 
-  /* ------------------ Error UI ------------------ */
-  const apiError = mutation.error
-    ? (mutation.error as Error).message
-    : null;
+  const err = mutation.error;
+  const apiError = !err
+    ? null
+    : err instanceof ApiError && err.status === 400
+      ? t("errors.reset_code_invalid")
+      : getApiErrorMessage(err, t, "errors.password_reset_failed");
 
-  /* ------------------ Render ------------------ */
+  const email = form.watch("email");
+
   return (
-    <form
-      onSubmit={form.handleSubmit(onSubmit)}
-      className="space-y-4"
-    >
-      {/* ---------------- OTP STEP ---------------- */}
-      {step === "otp" && (
-        <>
-          <div className="space-y-1">
-            <label className="text-xs font-semibold uppercase tracking-wider text-gray-500">
-              {t("reset_password.otp_label")} <span className="text-destructive">*</span>
-            </label>
-            <Input
-              placeholder={t("reset_password.otp_placeholder")}
-              {...form.register("code")}
-            />
-            <p className="text-xs text-muted-foreground">
-              {t("reset_password.otp_hint")}
-            </p>
-            {errors.code && (
-              <p className="text-xs text-red-600">
-                {errors.code.message}
-              </p>
-            )}
-          </div>
-
-          <Button
-            type="button"
-            className="w-full"
-            onClick={() => setStep("password")}
-            disabled={!form.watch("code")}
-          >
-            <KeyRound className="mr-2 h-4 w-4" />
-            {t("reset_password.verify_code")}
-          </Button>
-        </>
-      )}
-
-
-      {step === "password" && (
-        <>
-          <div className="space-y-2">
-            <label className="text-xs font-semibold uppercase tracking-wider text-gray-500">
-              {t("reset_password.new_password_label")} <span className="text-destructive">*</span>
-            </label>
-            <Input
-              type={showNew ? "text" : "password"}
-              placeholder={t("reset_password.new_password_placeholder")}
-              {...form.register("new_password")}
-              className="pr-10"
-            />
-            <button
-              type="button"
-              onClick={() => setShowNew(!showNew)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
-              tabIndex={-1}
-            >
-              {showNew ? <EyeOff size={16} /> : <Eye size={16} />}
-            </button>
-          </div>
-          {errors.new_password && (
-            <p className="text-xs text-red-600">
-              {errors.new_password.message}
-            </p>
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4" noValidate>
+        <FormField
+          control={form.control}
+          name="email"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className={LABEL} required>
+                {t("reset_password.email_label")}
+              </FormLabel>
+              <FormControl>
+                <div className="relative">
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+                  <Input
+                    type="email"
+                    autoComplete="email"
+                    placeholder={t("forgot_password.email_placeholder")}
+                    className="pl-9"
+                    {...field}
+                  />
+                </div>
+              </FormControl>
+              <FormMessage className="text-xs" />
+            </FormItem>
           )}
+        />
 
-          {/* Confirm password */}
-          <div className="space-y-2">
-            <label className="text-xs font-semibold uppercase tracking-wider text-gray-500">
-              {t("reset_password.confirm_password_label")} <span className="text-destructive">*</span>
-            </label>
-            <div className="relative">
-              <Input
-                type={showConfirm ? "text" : "password"}
-                placeholder={t("reset_password.confirm_password_placeholder")}
-                {...form.register("confirm_password")}
-                className="pr-10"
-              />
-              <button
-                type="button"
-                onClick={() => setShowConfirm(!showConfirm)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
-                tabIndex={-1}
-              >
-                {showConfirm ? (
-                  <EyeOff size={16} />
-                ) : (
-                  <Eye size={16} />
-                )}
-              </button>
-            </div>
-            {errors.confirm_password && (
-              <p className="text-xs text-red-600">
-                {errors.confirm_password.message}
+        <FormField
+          control={form.control}
+          name="code"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className={LABEL} required>
+                {t("reset_password.otp_label")}
+              </FormLabel>
+              <FormControl>
+                <div className="relative">
+                  <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+                  <Input
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    maxLength={6}
+                    placeholder={t("reset_password.otp_placeholder")}
+                    className="pl-9 tracking-[0.3em] font-mono"
+                    {...field}
+                    onChange={(e) =>
+                      field.onChange(e.target.value.replace(/\D/g, "").slice(0, 6))
+                    }
+                  />
+                </div>
+              </FormControl>
+              <p className="text-xs text-muted-foreground">
+                {t("reset_password.otp_hint_v2")}
               </p>
-            )}
-          </div>
-
-          {apiError && (
-            <Alert variant="destructive">
-              <AlertDescription>{apiError}</AlertDescription>
-            </Alert>
+              <FormMessage className="text-xs" />
+            </FormItem>
           )}
+        />
 
-          <Button
-            type="submit"
-            className="w-full"
-            disabled={mutation.isPending}
+        <FormField
+          control={form.control}
+          name="new_password"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className={LABEL} required>
+                {t("reset_password.new_password_label")}
+              </FormLabel>
+              <FormControl>
+                <PasswordInput
+                  placeholder={t("reset_password.new_password_placeholder")}
+                  {...field}
+                />
+              </FormControl>
+              <PasswordPolicyHint />
+              <FormMessage className="text-xs" />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="confirm_password"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className={LABEL} required>
+                {t("reset_password.confirm_password_label")}
+              </FormLabel>
+              <FormControl>
+                <PasswordInput
+                  placeholder={t("reset_password.confirm_password_placeholder")}
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage className="text-xs" />
+            </FormItem>
+          )}
+        />
+
+        {apiError && (
+          <Alert variant="destructive">
+            <AlertDescription>{apiError}</AlertDescription>
+          </Alert>
+        )}
+
+        <Button type="submit" className="w-full" disabled={mutation.isPending}>
+          {mutation.isPending ? (
+            <>
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              {t("reset_password.updating")}
+            </>
+          ) : (
+            t("reset_password.submit")
+          )}
+        </Button>
+
+        <p className="text-center text-xs text-muted-foreground">
+          {t("reset_password.no_code")}{" "}
+          <Link
+            href={`/forgot-password?email=${encodeURIComponent(email.trim())}`}
+            className="text-primary hover:underline font-medium"
           >
-            {mutation.isPending ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                {t("reset_password.updating")}
-              </>
-            ) : (
-              t("reset_password.submit")
-            )}
-          </Button>
-        </>
-      )}
-    </form>
+            {t("reset_password.request_new_code")}
+          </Link>
+        </p>
+      </form>
+    </Form>
   );
 }

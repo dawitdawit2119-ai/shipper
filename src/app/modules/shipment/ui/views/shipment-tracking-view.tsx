@@ -31,6 +31,16 @@ import { useShipment } from "@/app/modules/shipment/server/hooks/use-shipment";
 import { ShipmentTrackingMap } from "../components/shipment-tracking-map";
 import { useTranslation } from "react-i18next";
 import { formatDateShort, formatDateLong } from "@/lib/format";
+import {
+    isTrackableShipStatus,
+    shipStatusVariant,
+} from "@/app/modules/shipment/server/types/ship-status";
+import { useShipStatusLabel } from "../components/ship-status-badge";
+import { ShipmentMilestonesCard } from "../components/shipment-milestones-card";
+import {
+    CopyTrackingLinkButton,
+    ShareTrackingButton,
+} from "../components/share-tracking-dialog";
 
 interface ShipmentTrackingViewProps {
     shipId: number;
@@ -46,7 +56,6 @@ const STATUS_STEP_KEYS = [
     { key: "allocated", labelKey: "tracking.statuses.allocated", icon: Truck },
     { key: "ready_for_pickup", labelKey: "tracking.statuses.ready_for_pickup", icon: Navigation },
     { key: "in_transit", labelKey: "tracking.statuses.in_transit", icon: Truck },
-    { key: "delivered", labelKey: "tracking.statuses.delivered", icon: MapPin },
     { key: "completed", labelKey: "tracking.statuses.completed", icon: CheckCircle2 },
 ] as const;
 
@@ -54,12 +63,7 @@ function getStatusIndex(status: string): number {
     return STATUS_STEP_KEYS.findIndex((s) => s.key === status);
 }
 
-const getStatusBadgeVariant = (status: string) => {
-    const s = status.toLowerCase();
-    if (s.includes("completed") || s.includes("delivered")) return "default" as const;
-    if (s.includes("accepted") || s.includes("allocated")) return "default" as const;
-    return "secondary" as const;
-};
+const getStatusBadgeVariant = (status: string) => shipStatusVariant(status);
 
 /* ── Helpers ────────────────────────────────────────────────────────────── */
 
@@ -120,7 +124,13 @@ export function ShipmentTrackingView({ shipId }: ShipmentTrackingViewProps) {
     const { data: shipment, isLoading: shipmentLoading, error: shipmentError } = useShipment(shipId);
 
     // Fetch the tracking data (truck assignments, location logs)
-    const { data: trackingData, isLoading: trackingLoading, error: trackingError } = useTrackShipment(shipId);
+    // GPS tracking is served for active ships only (accepted_by_shipper … in_transit)
+    const canTrackGps = isTrackableShipStatus(shipment?.status);
+    const { data: trackingData, isLoading: trackingLoading, error: trackingError } = useTrackShipment(
+        shipId,
+        canTrackGps,
+    );
+    const statusLabel = useShipStatusLabel();
 
     // Parse tracking items from the API response
     const trackingItems: TrackingItem[] = useMemo(() => {
@@ -209,6 +219,14 @@ export function ShipmentTrackingView({ shipId }: ShipmentTrackingViewProps) {
                         <ArrowLeft className="h-4 w-4" />
                         {t("shipment:tracking.back_to_shipment")}
                     </Link>
+                    <div className="flex items-center gap-1.5">
+                        <CopyTrackingLinkButton trackingNumber={trackingNumber} variant="ghost" />
+                        <ShareTrackingButton
+                            shipId={shipId}
+                            trackingNumber={trackingNumber}
+                            shipStatus={status}
+                        />
+                    </div>
                 </header>
 
                 {/* Tracking info card */}
@@ -223,7 +241,7 @@ export function ShipmentTrackingView({ shipId }: ShipmentTrackingViewProps) {
                             </span>
                         </div>
                         <Badge variant={getStatusBadgeVariant(status)} className="shrink-0 text-[10px] uppercase font-medium">
-                            {status.replace(/_/g, " ")}
+                            {statusLabel(status)}
                         </Badge>
                     </div>
                     <div className="p-4 space-y-3">
@@ -334,6 +352,9 @@ export function ShipmentTrackingView({ shipId }: ShipmentTrackingViewProps) {
                     </CardContent>
                 </Card>
 
+                {/* Corridor milestones + ETA */}
+                <ShipmentMilestonesCard shipId={shipId} shipStatus={status} />
+
                 {/* Truck Assignments */}
                 {trackingItems.length > 0 && (
                     <Card>
@@ -430,9 +451,17 @@ export function ShipmentTrackingView({ shipId }: ShipmentTrackingViewProps) {
                         </p>
                     </div>
                 </div>
-                <Badge variant={getStatusBadgeVariant(status)} className="text-sm uppercase font-medium px-3 py-1">
-                    {status.replace(/_/g, " ")}
-                </Badge>
+                <div className="flex flex-wrap items-center gap-2">
+                    <CopyTrackingLinkButton trackingNumber={trackingNumber} />
+                    <ShareTrackingButton
+                        shipId={shipId}
+                        trackingNumber={trackingNumber}
+                        shipStatus={status}
+                    />
+                    <Badge variant={getStatusBadgeVariant(status)} className="text-sm uppercase font-medium px-3 py-1">
+                        {statusLabel(status)}
+                    </Badge>
+                </div>
             </div>
 
             {/* Info cards row */}
@@ -589,6 +618,9 @@ export function ShipmentTrackingView({ shipId }: ShipmentTrackingViewProps) {
                 </CardContent>
             </Card>
 
+            {/* Corridor milestones + ETA */}
+            <ShipmentMilestonesCard shipId={shipId} shipStatus={status} />
+
             {/* Truck Assignments */}
             {trackingItems.length > 0 && (
                 <Card>
@@ -677,7 +709,7 @@ export function ShipmentTrackingView({ shipId }: ShipmentTrackingViewProps) {
             )}
 
             {/* No tracking items and no error: show info */}
-            {!trackingError && trackingItems.length === 0 && (
+            {canTrackGps && !trackingError && trackingItems.length === 0 && (
                 <Card>
                     <CardContent className="py-8">
                         <div className="flex flex-col items-center justify-center text-center">

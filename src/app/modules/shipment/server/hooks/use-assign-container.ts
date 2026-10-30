@@ -97,6 +97,10 @@ export function useAssignContainers(options?: UseAssignContainersOptions) {
       queryClient.invalidateQueries({
         queryKey: ["containers", { ship_id: variables.shipmentId }],
       });
+      // The ship estimate is built from its containers
+      queryClient.invalidateQueries({
+        queryKey: ["pricing-estimate-ship", variables.shipmentId],
+      });
     },
   });
 }

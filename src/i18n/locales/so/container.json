@@ -26,7 +26,14 @@
     "created": "LA SAMEEYAY",
     "price_requested": "QIIMO LA CODSADAY",
     "priced": "QIIMO LA BIXIYAY",
-    "accepted": "LA AQBALAY"
+    "accepted": "LA AQBALAY",
+    "accepted_by_shipper": "LA AQBALAY",
+    "rejected_by_shipper": "LA DIIDAY",
+    "allocated": "LA QOONDEEYAY",
+    "ready_for_pickup": "DIYAAR U AH QAADIS",
+    "in_transit": "SOCDAAL KU JIRA",
+    "delivered": "LA GAARSIIYAY",
+    "completed": "LA DHAMMEEYAY"
   },
   "delete": {
     "title": "Tirtir Kontaynarka?",

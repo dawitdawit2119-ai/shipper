@@ -1,0 +1,160 @@
+{
+  "title": "Incidents & claims",
+  "subtitle": "Report problems with a shipment and claim compensation.",
+  "tabs": {
+    "incidents": "Incidents",
+    "claims": "Claims"
+  },
+  "filters": {
+    "all_statuses": "All statuses"
+  },
+  "incident_type": {
+    "breakdown": "Breakdown",
+    "accident": "Accident",
+    "theft": "Theft",
+    "damage": "Damage",
+    "delay": "Delay",
+    "customs": "Customs",
+    "other": "Other"
+  },
+  "severity": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "critical": "Critical"
+  },
+  "incident_status": {
+    "open": "Open",
+    "investigating": "Investigating",
+    "resolved": "Resolved",
+    "closed": "Closed"
+  },
+  "claim_type": {
+    "cargo_damage": "Cargo damage",
+    "cargo_loss": "Cargo loss",
+    "delay": "Delay",
+    "other": "Other"
+  },
+  "claim_status": {
+    "draft": "Draft",
+    "submitted": "Submitted",
+    "under_review": "Under review",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "settled": "Settled"
+  },
+  "against": {
+    "transporter": "Transporter",
+    "insurer": "Insurer",
+    "platform": "Platform"
+  },
+  "roles": {
+    "shipper": "Shipper",
+    "transporter": "Transporter",
+    "customer_support": "Customer support",
+    "admin": "Admin"
+  },
+  "report": {
+    "button": "Report incident",
+    "title": "Report an incident",
+    "subtitle": "Tell us what happened. You can add photos and documents.",
+    "submit": "Report incident",
+    "uploading": "Uploading files…",
+    "success": "Incident reported",
+    "uploaded_partial": "Incident reported, but {{count}} file(s) could not be uploaded. Add them from the incident page."
+  },
+  "fields": {
+    "shipment": "Shipment",
+    "shipment_placeholder": "Choose a shipment",
+    "no_shipments": "No shipments found",
+    "ship_item": "Truck group",
+    "ship_item_hint": "Pick the transporter's group if the problem is with one truck",
+    "ship_item_option": "Group #{{id}} · {{count}} container(s)",
+    "whole_shipment": "Whole shipment",
+    "container": "Container",
+    "no_container": "No specific container",
+    "type": "Type",
+    "type_placeholder": "What happened?",
+    "severity": "Severity",
+    "occurred_at": "When did it happen?",
+    "location": "Location",
+    "location_placeholder": "e.g. near Galafi border",
+    "title": "Short title",
+    "description": "Description",
+    "description_placeholder": "Describe what happened, damage seen, people involved…",
+    "optional": "optional",
+    "against": "Claim against",
+    "against_hint": "Transporter claims are deducted from their payment; insurer claims use your cargo insurance.",
+    "against_no_item": "Not linked to a truck group, so only the insurer can be claimed.",
+    "claim_type": "Claim type",
+    "claim_type_placeholder": "Choose a claim type",
+    "claimed_amount": "Claimed amount",
+    "claim_description": "Details",
+    "claim_description_placeholder": "How did you calculate the amount? List damaged or lost items."
+  },
+  "validation": {
+    "ship_required": "Choose a shipment",
+    "type_required": "Choose the incident type",
+    "occurred_required": "Enter the date and time",
+    "occurred_future": "The time cannot be in the future",
+    "too_long": "Too long (max {{max}} characters)",
+    "claim_type_required": "Choose a claim type",
+    "amount_format": "Enter an amount like 15000 or 15000.50",
+    "amount_positive": "The amount must be greater than 0"
+  },
+  "attachments": {
+    "title": "Photos & documents",
+    "take_photo": "Take photo",
+    "choose_files": "Choose files",
+    "allowed_types": "JPG, PNG, TIFF or PDF, up to {{mb}} MB each",
+    "remove": "Remove",
+    "too_big": "Files larger than {{mb}} MB were skipped",
+    "uploaded": "{{count}} file(s) uploaded",
+    "none": "No attachments yet",
+    "photo": "Photo",
+    "open": "Open",
+    "delete": "Delete",
+    "delete_confirm": "Delete this attachment?",
+    "deleted": "Attachment deleted",
+    "upload_count": "Upload {{count}} file(s)"
+  },
+  "incident": {
+    "number": "Incident #{{id}}",
+    "shipment": "Shipment #{{id}}",
+    "item": "Group #{{id}}",
+    "back": "All incidents",
+    "not_found": "This incident was not found or you cannot see it.",
+    "reported_by": "Reported by",
+    "resolution": "Resolution",
+    "empty": "No incidents reported",
+    "empty_hint": "If something goes wrong with a shipment, report it here."
+  },
+  "claim": {
+    "title": "Claims",
+    "create": "File a claim",
+    "none_for_incident": "No claim filed for this incident yet.",
+    "empty": "No claims yet",
+    "empty_hint": "Open an incident to file a claim.",
+    "save_draft": "Save draft",
+    "submit": "Submit claim",
+    "submit_note": "A draft can still be edited. Once submitted, our team reviews it and the amount can no longer be changed.",
+    "saved_toast": "Claim saved as draft",
+    "submitted_toast": "Claim submitted",
+    "edit": "Edit",
+    "edit_title": "Edit claim {{number}}",
+    "claimed": "Claimed",
+    "approved": "Approved amount",
+    "submitted_at": "Submitted",
+    "decided_at": "Decided",
+    "settled_at": "Settled",
+    "settlement_reference": "Settlement reference",
+    "decision_note": "Decision note",
+    "view_incident": "View incident",
+    "progress": "Claim progress"
+  },
+  "errors": {
+    "report_failed": "Could not report the incident",
+    "upload_failed": "Upload failed",
+    "claim_failed": "Could not save the claim"
+  }
+}
