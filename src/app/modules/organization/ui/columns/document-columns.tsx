@@ -22,6 +22,8 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import type { OrganizationDocument } from "@/lib/api/organization";
 import i18next from "i18next";
+import { VerificationStatusBadge } from "@/components/verification/verification-status-badge";
+import { verificationIssues } from "@/components/verification/types";
 
 export type OrganizationDocumentTableRow = OrganizationDocument;
 
@@ -143,31 +145,43 @@ export const organizationDocumentColumns = (
     cell: ({ row }) => {
       const doc = row.original;
       const status = doc.status || "pending";
-
-      const getStatusColor = (status: string) => {
-        switch (status.toLowerCase()) {
-          case "approved":
-            return "bg-green-100 text-green-700 hover:bg-green-100";
-          case "rejected":
-            return "bg-red-100 text-red-700 hover:bg-red-100";
-          case "pending":
-            return "bg-amber-100 text-amber-700 hover:bg-amber-100";
-          default:
-            return "bg-gray-100 text-gray-700 hover:bg-gray-100";
-        }
-      };
+      const rejected =
+        status === "in_active" ||
+        status === "rejected" ||
+        doc.verification?.status === "rejected";
+      const issues = status === "approved" ? [] : verificationIssues(doc.verification);
+      const failed = issues.filter((c) => c.status === "fail").length;
 
       return (
-        <div className="min-w-[80px]">
-          <Badge
-            variant="secondary"
-            className={cn(
-              "font-semibold text-[10px] px-1.5 py-0.5 h-5 capitalize",
-              getStatusColor(status)
-            )}
-          >
-            {status}
-          </Badge>
+        <div className="min-w-[80px] max-w-[220px] space-y-0.5">
+          <VerificationStatusBadge
+            verification={doc.verification}
+            documentStatus={status}
+            className="text-[10px] px-1.5 py-0.5 h-5"
+          />
+          {rejected && (
+            <p className="text-[11px] text-destructive line-clamp-2" title={doc.rejection_reason ?? undefined}>
+              {doc.rejection_reason
+                ? i18next.t("organization:verification.rejected_reason", {
+                    reason: doc.rejection_reason,
+                  })
+                : i18next.t("organization:verification.rejected_no_reason")}
+            </p>
+          )}
+          {!rejected && issues.length > 0 && (
+            <button
+              type="button"
+              onClick={() => onEdit(String(doc.id))}
+              className={cn(
+                "text-[11px] underline-offset-2 hover:underline",
+                failed > 0 ? "text-destructive" : "text-amber-700 dark:text-amber-300",
+              )}
+            >
+              {i18next.t("organization:verification.issues", { count: issues.length })}
+              {" · "}
+              {i18next.t("organization:verification.fix_and_reupload")}
+            </button>
+          )}
         </div>
       );
     },

@@ -582,5 +582,32 @@
     "next_agent_assigned": "Bakka bu'aan gumruukii fakkeenyichaa ramadameera.",
     "next_insurance_added": "Inshuraansiin dhiyeessii gatiitti dabalameera.",
     "open_shipment": "Fe'iinsa bani"
+  },
+  "declared": {
+    "title": "Odeeffannoo sanadaa",
+    "hint": "Akkuma sanadicha irratti barreeffametti sirriitti galchaa.",
+    "bl_number": "Lakkoofsa Bill of Lading",
+    "consignee_name": "Maqaa fudhataa (consignee)",
+    "vessel_name": "Maqaa doonii",
+    "port_of_loading": "Buufata fe'umsaa",
+    "optional": "(filannoo)",
+    "container_numbers": "Lakkoofsota konteenaraa",
+    "container_numbers_hint": "Konteenaroota fe'umsa kanaa irraa guutameera. Sanadni yoo adda ta'e sirreessaa.",
+    "container_n": "Konteenara {{n}}",
+    "add_container": "Konteenara dabali",
+    "remove_container": "Konteenara haqi",
+    "check_digit_wrong": "Lakkoofsi mirkaneessaa dogoggora fakkaata. Maaloo lakkoofsa kana irra deebi'aa mirkaneeffadhaa.",
+    "format_wrong": "Qubee 4 fi lakkoofsa 7 ta'uu qaba (fkn. MSKU1234565).",
+    "duplicate": "Al lama tarreeffameera.",
+    "not_on_ship": "Fe'umsa kana irra hin jiru.",
+    "total_gross_weight": "Ulfaatina waliigalaa (kg)",
+    "containers_total": "Konteenaroota fe'umsa kanaa ({{containers}}): {{total}} kg",
+    "weight_differs": "Ulfaatina waliigalaa konteenarootaa irraa %5 ol adda.",
+    "errors": {
+      "required": "Bakki kun barbaachisaadha.",
+      "containers_required": "Yoo xiqqaate lakkoofsa konteenaraa tokko galchaa.",
+      "weight_positive": "Ulfaatina 0 caalu galchaa.",
+      "fix_fields": "Maaloo bakkeewwan mallattoo qaban sirreessaa."
+    }
   }
 }

@@ -69,5 +69,93 @@
     "entity_type": "Gosa Qaama",
     "status": "Haala",
     "uploaded_date": "Guyyaa Olfe'amee"
+  },
+  "verification": {
+    "status": {
+      "pending_review": "Sakatta'iinsa eegaa jira",
+      "auto_approved": "Ofumaan mirkanaa'eera",
+      "approved": "Mirkanaa'eera",
+      "rejected": "Didameera"
+    },
+    "risk": {
+      "label": "Balaa",
+      "low": "Gadi aanaa",
+      "medium": "Giddugaleessa",
+      "high": "Ol'aanaa"
+    },
+    "uploaded": "Sanadni olkaa'ameera",
+    "checking": "Sanadni keessan mirkanaa'aa jira…",
+    "gave_up": "Mirkaneessi ammallee hin xumuramne. Bu'aan tarree sanadootaa irratti ni mul'ata.",
+    "fail_hint": "Maaloo rakkoolee armaan gadii sirreessaatii irra deebi'aa olkaa'aa.",
+    "warn_hint": "Maaloo qabxiilee armaan gadii irra deebi'aa mirkaneeffadhaa.",
+    "auto_approved_hint": "Sanadni keessan mirkanaa'eera.",
+    "pending_hint": "Rakkoon hin argamne. Tajaajilli maamiltootaa dhiheenyatti ni sakatta'a.",
+    "passed_count": "Mirkaneessa {{total}} keessaa {{passed}} darbaniiru",
+    "fix_and_reupload": "Sirreessaa irra deebi'aa olkaa'aa",
+    "done": "Xumurameera",
+    "rejected_reason": "Didameera: {{reason}}",
+    "rejected_no_reason": "Tajaajila maamiltootaatiin didameera.",
+    "issues": "Rakkoolee {{count}}",
+    "issues_one": "Rakkoo {{count}}",
+    "issues_other": "Rakkoolee {{count}}",
+    "detail": {
+      "missing": "Kan hir'atan",
+      "extra": "Dabalataa",
+      "invalid": "Kan hin sirrii taane",
+      "duplicates": "Kan irra deebi'aman"
+    },
+    "checks": {
+      "required_fields": {
+        "fail": "Odeeffannoon barbaachisaan tokko tokko hir'ateera. Bakka hunda guutaatii irra deebi'aa olkaa'aa."
+      },
+      "expiry_valid": {
+        "fail": "Yeroon sanadichaa darbeera.",
+        "warn": "Yeroon sanadichaa guyyoota 30 keessatti xumurama."
+      },
+      "tin_format": {
+        "fail": "TIN lakkoofsa 10 qofa ta'uu qaba."
+      },
+      "name_matches_org": {
+        "fail": "Maqaan maqaa dhaabbata keessanii galmaa'e waliin wal hin simu.",
+        "warn": "Maqaan maqaa dhaabbata keessanii waliin gartokkeen qofa wal sima."
+      },
+      "container_check_digit": {
+        "fail": "Lakkoofsi konteenaraa tokko ykn isaa ol lakkoofsa mirkaneessaa dogoggoraa qaba.",
+        "warn": "Lakkoofsonni konteenaraa tokko tokko dogoggora ta'uu danda'u."
+      },
+      "containers_match_ship": {
+        "fail": "Lakkoofsonni konteenaraa konteenaroota fe'umsa kanaa waliin wal hin siman.",
+        "warn": "Lakkoofsonni konteenaraa tokko tokko fe'umsa kana irraa adda."
+      },
+      "weights_match_ship": {
+        "fail": "Ulfaatinni waliigalaa konteenaroota fe'umsa kanaa irraa %5 ol garaagarummaa qaba.",
+        "warn": "Ulfaatinni waliigalaa konteenaroota fe'umsa kanaa irraa xiqqoo adda."
+      },
+      "bl_unique": {
+        "fail": "Lakkoofsi Bill of Lading kun fe'umsa biraa irratti fayyadameera."
+      }
+    }
+  },
+  "declared": {
+    "title": "Odeeffannoo sanadaa",
+    "hint": "Akkuma sanadicha irratti barreeffametti sirriitti galchaa.",
+    "licence_number": "Lakkoofsa hayyama daldalaa",
+    "tin": "TIN (Lakkoofsa Eenyummaa Kaffaltoota Gibiraa)",
+    "tin_hint": "Lakkoofsa 10",
+    "registered_name": "Maqaa dhaabbataa galmaa'e",
+    "expiry_date": "Guyyaa xumuraa",
+    "expiry_date_optional": "Guyyaa xumuraa (filannoo)",
+    "id_number": "Lakkoofsa eenyummaa",
+    "full_name": "Maqaa guutuu",
+    "expired_warning": "Guyyaan kun darbeera. Sanadni yeroon isaa darbe hin fudhatamu.",
+    "expiring_soon": "Sanadni kun guyyoota 30 keessatti xumurama.",
+    "reupload_notice": "Sirreeffamni keessan sanada amma olkaa'attaniif ergama. Faayilii haaraa yoo hin filanne, faayiliin duraa ni hafa.",
+    "errors": {
+      "required": "Bakki kun barbaachisaadha.",
+      "tin_format": "TIN lakkoofsa 10 qofa ta'uu qaba.",
+      "date_required": "Guyyaa galchaa.",
+      "date_invalid": "Guyyaa sirrii galchaa.",
+      "fix_fields": "Maaloo bakkeewwan mallattoo qaban sirreessaa."
+    }
   }
 }

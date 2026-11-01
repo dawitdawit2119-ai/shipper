@@ -69,5 +69,114 @@
     "entity_type": "Entity Type",
     "status": "Status",
     "uploaded_date": "Uploaded Date"
+  },
+  "verification": {
+    "status": {
+      "pending_review": "Pending review",
+      "auto_approved": "Auto-approved",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "risk": {
+      "label": "Risk",
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "uploaded": "Document uploaded",
+    "checking": "Checking your document…",
+    "gave_up": "Checks are still running. The result will show on the document list.",
+    "fail_hint": "Please fix the problems below and upload again, otherwise customer support may reject it.",
+    "warn_hint": "Please double-check the items below.",
+    "auto_approved_hint": "Your document has been approved.",
+    "pending_hint": "No problems found. Customer support will review it shortly.",
+    "passed_count": "{{passed}} of {{total}} checks passed",
+    "fix_and_reupload": "Fix and re-upload",
+    "done": "Done",
+    "rejected_reason": "Rejected: {{reason}}",
+    "rejected_no_reason": "Rejected by customer support.",
+    "issues": "{{count}} issues",
+    "issues_one": "{{count}} issue",
+    "issues_other": "{{count}} issues",
+    "detail": {
+      "missing": "Missing",
+      "extra": "Extra",
+      "invalid": "Invalid",
+      "duplicates": "Duplicates"
+    },
+    "checks": {
+      "required_fields": {
+        "fail": "Some required details are missing. Fill in all fields and upload again."
+      },
+      "expiry_valid": {
+        "fail": "The document has expired.",
+        "warn": "The document expires within 30 days."
+      },
+      "tin_format": {
+        "fail": "The TIN must be exactly 10 digits."
+      },
+      "tin_matches_org": {
+        "fail": "The TIN does not match the TIN you registered with.",
+        "warn": "The TIN could not be matched to your registration."
+      },
+      "name_matches_org": {
+        "fail": "The name does not match your organization's registered name.",
+        "warn": "The name only partly matches your organization's name."
+      },
+      "name_matches_person": {
+        "fail": "The name does not match the person on record.",
+        "warn": "The name only partly matches the person on record."
+      },
+      "licence_unique": {
+        "fail": "This licence number is already used by another organization.",
+        "warn": "This licence number has been used before."
+      },
+      "container_check_digit": {
+        "fail": "One or more container numbers have an invalid check digit.",
+        "warn": "Some container numbers may be invalid."
+      },
+      "containers_match_ship": {
+        "fail": "The container numbers don't match the containers on this shipment.",
+        "warn": "Some container numbers differ from this shipment."
+      },
+      "bl_unique": {
+        "fail": "This Bill of Lading number is already used on another shipment.",
+        "warn": "This Bill of Lading number has been used before."
+      },
+      "weights_match_ship": {
+        "fail": "The total gross weight differs by more than 5% from the containers on this shipment.",
+        "warn": "The total gross weight is slightly different from the containers on this shipment."
+      },
+      "file_duplicate": {
+        "fail": "This file has already been uploaded by another organization.",
+        "warn": "You already uploaded this same file for another record."
+      },
+      "external_carrier_lookup": {
+        "fail": "The shipping line could not confirm this Bill of Lading.",
+        "warn": "The shipping line lookup could not be completed."
+      }
+    }
+  },
+  "declared": {
+    "title": "Document details",
+    "hint": "Type these exactly as they appear on the document.",
+    "licence_number": "Trade licence number",
+    "tin": "TIN (Taxpayer Identification Number)",
+    "tin_hint": "10 digits",
+    "registered_name": "Registered company name",
+    "expiry_date": "Expiry date",
+    "expiry_date_optional": "Expiry date (optional)",
+    "id_number": "ID number",
+    "full_name": "Full name",
+    "expired_warning": "This date is in the past. An expired document will not be accepted.",
+    "expiring_soon": "This document expires within 30 days.",
+    "reupload_notice": "Your corrections are sent for the document you just uploaded. The earlier file is kept unless you choose a new one.",
+    "errors": {
+      "required": "This field is required.",
+      "tin_format": "The TIN must be exactly 10 digits.",
+      "date_required": "Enter a date.",
+      "date_invalid": "Enter a valid date.",
+      "fix_fields": "Please correct the highlighted fields."
+    }
   }
 }

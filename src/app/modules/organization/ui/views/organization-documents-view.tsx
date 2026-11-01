@@ -29,6 +29,10 @@ import { organizationApi } from "@/lib/api/organization";
 import { useDocumentPreviewContext } from "@/components/providers/DocumentPreviewProvider";
 import { extToMimeType } from "@/lib/utils/document-utils";
 import { useTranslation } from "react-i18next";
+import type { DeclaredFields } from "@/components/verification/types";
+import { useAuth } from "@/components/providers/AuthProvider";
+import { useOnboardingMe } from "@/app/modules/onboarding/server/hooks/use-onboarding";
+import type { OrgDeclaredValues } from "../components/org-declared-fields";
 
 export function OrganizationDocumentsView() {
   const { t } = useTranslation(["organization", "common"]);
@@ -73,54 +77,33 @@ export function OrganizationDocumentsView() {
     selectedDocumentId || "",
   );
 
-  const handleUploadDocument = async (file: File, documentType: string) => {
-    // Close modal optimistically
-    setIsUploadModalOpen(false);
-
-    uploadDocumentMutation.mutate(
-      {
-        file,
-        documentType,
-      },
-      {
-        onSuccess: () => {
-          toast.success(t("organization:upload_modal.success"));
-        },
-        onError: (error) => {
-          toast.error(
-            error instanceof Error
-              ? error.message
-              : t("organization:upload_modal.failed"),
-          );
-        },
-      },
-    );
+  // Pre-fill declared fields with what onboarding already knows (the user can change them).
+  const { user } = useAuth();
+  const { data: onboardingMe } = useOnboardingMe();
+  const declaredPrefill: Partial<OrgDeclaredValues> = {
+    registered_name: onboardingMe?.organization?.name ?? "",
+    tin: (onboardingMe?.tin ?? "").replace(/\D/g, "").slice(0, 10),
+    licence_number: onboardingMe?.trade_licence_number ?? "",
+    full_name: user?.name ?? "",
   };
 
-  const handleUpdateDocument = async (
+  // The modals stay open after upload to show the verification result, so these resolve
+  // with the document and reject with the error (shown inside the modal).
+  const handleUploadDocument = (
+    file: File,
+    documentType: string,
+    declaredFields?: DeclaredFields,
+  ) =>
+    uploadDocumentMutation.mutateAsync({
+      file,
+      documentType,
+      declaredFields,
+    });
+
+  const handleUpdateDocument = (
     id: string | number,
-    data: { document_type?: string; file?: File },
-  ) => {
-    // Close modal optimistically
-    setIsEditModalOpen(false);
-    setSelectedDocumentId(null);
-
-    updateDocumentMutation.mutate(
-      { id, data },
-      {
-        onSuccess: () => {
-          toast.success(t("organization:edit_modal.success"));
-        },
-        onError: (error) => {
-          toast.error(
-            error instanceof Error
-              ? error.message
-              : t("organization:edit_modal.failed"),
-          );
-        },
-      },
-    );
-  };
+    data: { document_type?: string; file?: File; declared_fields?: DeclaredFields },
+  ) => updateDocumentMutation.mutateAsync({ id, data });
 
   const handleDeleteDocument = (documentId: number) => {
     setDocumentToDelete(documentId);
@@ -403,16 +386,22 @@ export function OrganizationDocumentsView() {
         isOpen={isUploadModalOpen}
         onOpenChange={setIsUploadModalOpen}
         onUpload={handleUploadDocument}
-        isUploading={uploadDocumentMutation.isPending}
+        onReupload={handleUpdateDocument}
+        isUploading={
+          uploadDocumentMutation.isPending || updateDocumentMutation.isPending
+        }
+        prefill={declaredPrefill}
       />
 
-      {/* Edit Document Modal */}
+      {/* Edit Document Modal (re-upload) */}
       <EditDocumentModal
+        key={selectedDocumentId ?? "none"}
         isOpen={isEditModalOpen}
         onOpenChange={handleCloseEditModal}
         document={selectedDocument || null}
         onUpdate={handleUpdateDocument}
         isUpdating={updateDocumentMutation.isPending}
+        prefill={declaredPrefill}
       />
 
       {/* Delete Document Modal */}

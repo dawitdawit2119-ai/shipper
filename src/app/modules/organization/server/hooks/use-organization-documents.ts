@@ -3,6 +3,10 @@ import {
   organizationApi,
   type OrganizationDocument,
 } from "@/lib/api/organization";
+import type { DeclaredFields } from "@/components/verification/types";
+
+/** Onboarding shows the required-document states; refresh it after document changes. */
+const ONBOARDING_ME_KEY = ["onboarding", "me"] as const;
 
 export interface OrganizationDocumentWithUrl extends OrganizationDocument {
   presigned_url: string;
@@ -45,11 +49,17 @@ export function useUploadOrganizationDocument() {
     mutationFn: async ({
       file,
       documentType,
+      declaredFields,
     }: {
       file: File;
       documentType: string;
+      declaredFields?: DeclaredFields;
     }) => {
-      const response = await organizationApi.uploadDocument(file, documentType);
+      const response = await organizationApi.uploadDocument(
+        file,
+        documentType,
+        declaredFields,
+      );
       if (!response.data) {
         throw new Error(response.error || "Failed to upload document");
       }
@@ -103,6 +113,7 @@ export function useUploadOrganizationDocument() {
       queryClient.invalidateQueries({
         queryKey: ["organization-documents"],
       });
+      queryClient.invalidateQueries({ queryKey: ONBOARDING_ME_KEY });
     },
   });
 }
@@ -119,6 +130,7 @@ export function useUpdateOrganizationDocument() {
       data: {
         document_type?: string;
         file?: File;
+        declared_fields?: DeclaredFields;
       };
     }) => {
       const response = await organizationApi.updateDocument(id, data);
@@ -201,6 +213,10 @@ export function useUpdateOrganizationDocument() {
       });
       queryClient.invalidateQueries({
         queryKey: ["organization-document", String(variables.id)],
+      });
+      queryClient.invalidateQueries({ queryKey: ONBOARDING_ME_KEY });
+      queryClient.invalidateQueries({
+        queryKey: ["verification", "org_document", Number(variables.id)],
       });
     },
   });

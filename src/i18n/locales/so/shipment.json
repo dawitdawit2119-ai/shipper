@@ -582,5 +582,32 @@
     "next_agent_assigned": "Wakiilka kastamka ee qaabka waa la qoondeeyay.",
     "next_insurance_added": "Caymis ayaa lagu daray dalabka.",
     "open_shipment": "Fur shixnadda"
+  },
+  "declared": {
+    "title": "Faahfaahinta dukumeentiga",
+    "hint": "U qor sida ay ugu qoran yihiin dukumeentiga.",
+    "bl_number": "Lambarka Bill of Lading",
+    "consignee_name": "Magaca qaataha (consignee)",
+    "vessel_name": "Magaca markabka",
+    "port_of_loading": "Dekedda rarka",
+    "optional": "(ikhtiyaari)",
+    "container_numbers": "Lambarrada konteenarrada",
+    "container_numbers_hint": "Waxaa laga buuxiyay konteenarrada shixnaddan. Wax ka beddel haddii dukumeentigu ka duwan yahay.",
+    "container_n": "Konteenar {{n}}",
+    "add_container": "Ku dar konteenar",
+    "remove_container": "Ka saar konteenar",
+    "check_digit_wrong": "Godka hubinta wuxuu u egyahay mid khaldan. Fadlan dib u hubi lambarkan.",
+    "format_wrong": "Waxaa la filayaa 4 xaraf iyo 7 god (tusaale MSKU1234565).",
+    "duplicate": "Laba jeer ayaa la qoray.",
+    "not_on_ship": "Kuma jiro shixnaddan.",
+    "total_gross_weight": "Miisaanka guud (kg)",
+    "containers_total": "Konteenarrada shixnaddan ({{containers}}): {{total}} kg",
+    "weight_differs": "Wuxuu ka duwan yahay in ka badan 5% wadarta konteenarrada.",
+    "errors": {
+      "required": "Goobtan waa loo baahan yahay.",
+      "containers_required": "Geli ugu yaraan hal lambar konteenar.",
+      "weight_positive": "Geli miisaan ka weyn 0.",
+      "fix_fields": "Fadlan sax meelaha la calaamadeeyay."
+    }
   }
 }

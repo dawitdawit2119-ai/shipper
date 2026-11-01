@@ -1,5 +1,6 @@
 import { authFetch, toApiError } from "@/lib/api-client";
 import type { ShipmentDocument } from "../types/shipment-document";
+import type { DeclaredFields } from "@/components/verification/types";
 
 const API_PATH = "/ship";
 
@@ -37,15 +38,20 @@ export const shipmentDocumentsApi = {
   /**
    * Upload a Bill of Lading / Packing List. The document starts PENDING until CS reviews it.
    * Uploading a type that already exists replaces the file and sends it back to PENDING
-   * (only while the ship is `created`).
+   * (only while the ship is `created`) — this is also the re-upload path.
+   * `declared_fields` (BL number, container numbers, ...) is sent as ONE multipart field
+   * holding a JSON string; the response carries an optional `verification` summary.
    */
   upload(
     shipId: number,
-    payload: { document_type: string; file: File },
+    payload: { document_type: string; file: File; declared_fields?: DeclaredFields },
   ): Promise<ShipmentDocument> {
     const fd = new FormData();
     fd.append("document_type", payload.document_type);
     fd.append("file", payload.file);
+    if (payload.declared_fields && Object.keys(payload.declared_fields).length > 0) {
+      fd.append("declared_fields", JSON.stringify(payload.declared_fields));
+    }
 
     return apiRequest<ShipmentDocument>(`${API_PATH}/${shipId}/documents/`, {
       method: "POST",

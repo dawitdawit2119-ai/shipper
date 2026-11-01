@@ -69,5 +69,93 @@
     "entity_type": "Nooca Hay'adda",
     "status": "Xaalad",
     "uploaded_date": "Taariikhda Soo Rarida"
+  },
+  "verification": {
+    "status": {
+      "pending_review": "Dib-u-eegis ayuu sugayaa",
+      "auto_approved": "Si toos ah ayaa loo ansixiyay",
+      "approved": "La ansixiyay",
+      "rejected": "Waa la diiday"
+    },
+    "risk": {
+      "label": "Khatar",
+      "low": "Hoose",
+      "medium": "Dhexe",
+      "high": "Sare"
+    },
+    "uploaded": "Dukumeentiga waa la soo geliyay",
+    "checking": "Dukumeentigaaga ayaa la hubinayaa…",
+    "gave_up": "Hubintu weli ma dhammaan. Natiijada waxaa lagu arki doonaa liiska dukumeentiyada.",
+    "fail_hint": "Fadlan sax dhibaatooyinka hoose oo mar kale soo geli, haddii kale adeegga macaamiisha ayaa diidi kara.",
+    "warn_hint": "Fadlan dib u hubi qodobada hoose.",
+    "auto_approved_hint": "Dukumeentigaaga waa la ansixiyay.",
+    "pending_hint": "Dhib lama helin. Adeegga macaamiisha ayaa dhowaan dib u eegi doona.",
+    "passed_count": "{{passed}} ka mid ah {{total}} hubin ayaa gudbay",
+    "fix_and_reupload": "Sax oo dib u soo geli",
+    "done": "Dhammaad",
+    "rejected_reason": "Waa la diiday: {{reason}}",
+    "rejected_no_reason": "Adeegga macaamiisha ayaa diiday.",
+    "issues": "{{count}} dhibaatooyin",
+    "issues_one": "{{count}} dhibaato",
+    "issues_other": "{{count}} dhibaatooyin",
+    "detail": {
+      "missing": "Maqan",
+      "extra": "Dheeraad",
+      "invalid": "Khaldan",
+      "duplicates": "Laba jeer"
+    },
+    "checks": {
+      "required_fields": {
+        "fail": "Faahfaahin muhiim ah ayaa maqan. Buuxi dhammaan meelaha oo mar kale soo geli."
+      },
+      "expiry_valid": {
+        "fail": "Dukumeentigu wuu dhacay.",
+        "warn": "Dukumeentigu wuxuu dhacayaa 30 maalmood gudahood."
+      },
+      "tin_format": {
+        "fail": "TIN-ku waa inuu noqdaa 10 god oo keliya."
+      },
+      "name_matches_org": {
+        "fail": "Magacu kuma habboona magaca diiwaangashan ee ururkaaga.",
+        "warn": "Magacu qayb ahaan ayuu u dhigmaa magaca ururkaaga."
+      },
+      "container_check_digit": {
+        "fail": "Hal ama in ka badan lambarrada konteenarrada ayaa leh god hubin khaldan.",
+        "warn": "Lambarrada qaar ayaa laga yaabaa inay khaldan yihiin."
+      },
+      "containers_match_ship": {
+        "fail": "Lambarrada konteenarrada kuma habboona konteenarrada shixnaddan.",
+        "warn": "Lambarrada qaar way ka duwan yihiin shixnaddan."
+      },
+      "weights_match_ship": {
+        "fail": "Miisaanka guud wuxuu ka duwan yahay in ka badan 5% konteenarrada shixnaddan.",
+        "warn": "Miisaanka guud wax yar ayuu ka duwan yahay konteenarrada shixnaddan."
+      },
+      "bl_unique": {
+        "fail": "Lambarkan Bill of Lading waxaa loo isticmaalay shixnad kale."
+      }
+    }
+  },
+  "declared": {
+    "title": "Faahfaahinta dukumeentiga",
+    "hint": "U qor sida ay ugu qoran yihiin dukumeentiga.",
+    "licence_number": "Lambarka shatiga ganacsiga",
+    "tin": "TIN (Lambarka Aqoonsiga Canshuur-bixiyaha)",
+    "tin_hint": "10 god",
+    "registered_name": "Magaca shirkadda ee diiwaangashan",
+    "expiry_date": "Taariikhda dhicitaanka",
+    "expiry_date_optional": "Taariikhda dhicitaanka (ikhtiyaari)",
+    "id_number": "Lambarka aqoonsiga",
+    "full_name": "Magaca oo buuxa",
+    "expired_warning": "Taariikhdani way dhaaftay. Dukumeenti dhacay lama aqbali doono.",
+    "expiring_soon": "Dukumeentigan wuxuu dhacayaa 30 maalmood gudahood.",
+    "reupload_notice": "Saxitaankaaga waxaa loo dirayaa dukumeentiga aad hadda soo gelisay. Faylkii hore ayaa la hayaa haddii aadan dooran mid cusub.",
+    "errors": {
+      "required": "Goobtan waa loo baahan yahay.",
+      "tin_format": "TIN-ku waa inuu noqdaa 10 god oo keliya.",
+      "date_required": "Geli taariikh.",
+      "date_invalid": "Geli taariikh sax ah.",
+      "fix_fields": "Fadlan sax meelaha la calaamadeeyay."
+    }
   }
 }

@@ -22,6 +22,8 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import type { OrganizationDocument } from "@/lib/api/organization";
 import { useTranslation } from "react-i18next";
+import { VerificationStatusBadge } from "@/components/verification/verification-status-badge";
+import { VerificationIssues } from "@/components/verification/verification-issues";
 
 interface DocumentCardViewProps {
   documents: OrganizationDocument[];
@@ -41,18 +43,6 @@ export function DocumentCardView({
   isDeleting,
 }: DocumentCardViewProps) {
   const { t } = useTranslation(["organization", "common"]);
-  const getStatusColor = (status: string) => {
-    switch (status.toLowerCase()) {
-      case "approved":
-        return "bg-primary text-primary-foreground border-0";
-      case "rejected":
-        return "bg-red-500 text-white border-0";
-      case "pending":
-        return "bg-amber-500 text-white border-0";
-      default:
-        return "bg-muted text-muted-foreground";
-    }
-  };
 
   const formatDate = (dateString?: string) => {
     if (!dateString) return "—";
@@ -116,16 +106,31 @@ export function DocumentCardView({
                   {t("organization:card_view.organization")}
                 </p>
               </div>
-              <Badge
-                variant="secondary"
-                className={cn(
-                  "shrink-0 font-semibold text-[10px] px-2 py-0.5 capitalize",
-                  getStatusColor(status),
-                )}
-              >
-                {status}
-              </Badge>
+              <VerificationStatusBadge
+                verification={doc.verification}
+                documentStatus={status}
+                className="shrink-0 text-[10px] px-2 py-0.5"
+              />
             </div>
+
+            {(status === "in_active" || status === "rejected" ||
+              doc.verification?.status === "rejected") && (
+              <p className="text-xs text-destructive">
+                {doc.rejection_reason
+                  ? t("organization:verification.rejected_reason", {
+                      reason: doc.rejection_reason,
+                    })
+                  : t("organization:verification.rejected_no_reason")}
+              </p>
+            )}
+
+            {status !== "approved" && (
+              <VerificationIssues
+                verification={doc.verification}
+                compact
+                onFix={() => onEdit(String(doc.id))}
+              />
+            )}
 
             {/* Date row */}
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground pt-1 border-t border-border/50">

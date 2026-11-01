@@ -1,5 +1,7 @@
 // shipment/server/types/shipment-document.ts
 
+import type { VerificationSummary } from "@/components/verification/types";
+
 /**
  * Backend DocumentStatusEnum: pending (awaiting CS review), approved, in_active (rejected by CS).
  * "rejected" is accepted for older payloads.
@@ -29,6 +31,9 @@ export interface ShipmentDocument {
   rejection_reason?: string | null;
 
   presigned_url?: string | null;
+
+  /** Verification summary (document-verification contract section 5); absent on old uploads. */
+  verification?: VerificationSummary | null;
 
   created_at: string;
   updated_at?: string;

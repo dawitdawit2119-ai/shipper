@@ -1,46 +1,7 @@
-import { getAuthHeaders } from "@/lib/auth-token";
+import { authFetch, extractErrorMessage, isApiError } from "@/lib/api-client";
+import type { DeclaredFields, VerificationSummary } from "@/components/verification/types";
 
-// Support both NEXT_PUBLIC_API_URL and NEXT_PUBLIC_API_BASE_URL for compatibility
-const envApiUrl =
-  process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_API_BASE_URL;
-// If the env var includes /api/v1, use it as-is, otherwise add /api/v1
-const baseUrl = envApiUrl || "http://127.0.0.1:8000";
-const apiBaseUrl = baseUrl.includes("/api/v1") ? baseUrl : `${baseUrl}/api/v1`;
-const API_URL = apiBaseUrl;
-
-// Debug: Log the API URL in development
-if (typeof window !== "undefined" && process.env.NODE_ENV === "development") {
-  console.log("🔗 Organization API URL:", API_URL);
-}
-
-// Helper to parse response text and handle HTML errors
-function parseResponse(text: string, endpoint: string): unknown {
-  // Check if response is HTML (404 page) instead of JSON
-  if (text.trim().startsWith("<!DOCTYPE") || text.trim().startsWith("<html")) {
-    throw new Error(
-      `API endpoint not found. Check if backend is running and URL is correct: ${API_URL}${endpoint}`,
-    );
-  }
-
-  if (!text) return undefined;
-
-  try {
-    return JSON.parse(text);
-  } catch {
-    throw new Error(
-      `Invalid JSON response from ${endpoint}: ${text.substring(0, 100)}...`,
-    );
-  }
-}
-
-type ApiErrorResponse = {
-  detail?:
-    | string
-    | { message?: string }
-    | Array<{ msg?: string; message?: string }>;
-  message?: string;
-  error_message?: string;
-};
+type ApiResult<T> = { data: T; status: number; error?: undefined } | { data?: undefined; error: string; status: number };
 
 type ApiSuccessResponse<T> = T | { items: T[] } | T[];
 
@@ -55,19 +16,26 @@ export interface OrganizationDocument {
   organization_id?: number;
   entity_type?: string;
   status?: string;
+  rejection_reason?: string | null;
+  expired_at?: string | null;
   deleted?: boolean;
   created_at?: string;
   updated_at?: string;
+  /** Verification summary (document-verification contract §5); absent on old uploads. */
+  verification?: VerificationSummary | null;
 }
 
 export interface CreateOrganizationDocumentRequest {
   file: File;
   document_type: string;
+  declared_fields?: DeclaredFields;
 }
 
 export interface UpdateOrganizationDocumentRequest {
   document_type?: string;
   file?: File; // Optional file for overwrite
+  /** Sent as one multipart field `declared_fields` (JSON string). */
+  declared_fields?: DeclaredFields;
 }
 
 export interface OrganizationDocumentListResponse {
@@ -75,40 +43,64 @@ export interface OrganizationDocumentListResponse {
   total?: number;
 }
 
+/** Runs a request through authFetch and returns the legacy `{ data } | { error }` shape. */
+async function send<T>(
+  endpoint: string,
+  init: RequestInit,
+  fallbackError: string,
+): Promise<ApiResult<T>> {
+  let response: Response;
+  try {
+    response = await authFetch(endpoint, init);
+  } catch (err) {
+    return { error: isApiError(err) ? err.message : fallbackError, status: 0 };
+  }
+  const status = response.status;
+  const text = response.status === 204 ? "" : await response.text();
+  if (text.trim().startsWith("<!DOCTYPE") || text.trim().startsWith("<html")) {
+    return { error: `API endpoint not found: ${endpoint}`, status };
+  }
+  let body: unknown = undefined;
+  if (text) {
+    try {
+      body = JSON.parse(text);
+    } catch {
+      body = text;
+    }
+  }
+  if (!response.ok) {
+    return { error: extractErrorMessage(body) || fallbackError, status };
+  }
+  return { data: body as T, status };
+}
+
+function appendDeclaredFields(formData: FormData, declared?: DeclaredFields) {
+  if (declared && Object.keys(declared).length > 0) {
+    formData.append("declared_fields", JSON.stringify(declared));
+  }
+}
+
 export const organizationApi = {
   /**
    * Upload a document for the organization
    * POST /api/v1/organization/documents
    */
-  uploadDocument: async (file: File, documentType: string) => {
+  uploadDocument: async (
+    file: File,
+    documentType: string,
+    declaredFields?: DeclaredFields,
+  ) => {
     const formData = new FormData();
     formData.append("file", file);
     // Convert to lowercase as backend expects lowercase enum values
     formData.append("document_type", documentType.toLowerCase());
+    appendDeclaredFields(formData, declaredFields);
 
-    const response = await fetch(`${API_URL}/organization/documents`, {
-      method: "POST",
-      headers: getAuthHeaders(),
-      body: formData,
-      credentials: "include",
-    });
-
-    const status = response.status;
-    const text = await response.text();
-    const result = parseResponse(text, "/organization/documents");
-
-    if (!response.ok) {
-      const errorResult = result as ApiErrorResponse;
-      return {
-        error:
-          typeof errorResult?.detail === "string"
-            ? errorResult.detail
-            : errorResult?.message || "Failed to upload document",
-        status,
-      };
-    }
-
-    return { data: result as OrganizationDocument, status };
+    return send<OrganizationDocument>(
+      "/organization/documents",
+      { method: "POST", body: formData },
+      "Failed to upload document",
+    );
   },
 
   /**
@@ -116,76 +108,37 @@ export const organizationApi = {
    * GET /api/v1/organization/documents/list
    */
   listDocuments: async () => {
-    const response = await fetch(`${API_URL}/organization/documents/list`, {
-      method: "GET",
-      headers: getAuthHeaders(),
-      credentials: "include",
-    });
-
-    const status = response.status;
-    const text = await response.text();
-    const result = parseResponse(text, "/organization/documents/list");
-
-    if (!response.ok) {
-      const errorResult = result as ApiErrorResponse;
-      return {
-        error:
-          typeof errorResult?.detail === "string"
-            ? errorResult.detail
-            : errorResult?.message || "Failed to get documents",
-        status,
-      };
-    }
+    const result = await send<ApiSuccessResponse<OrganizationDocument>>(
+      "/organization/documents/list",
+      { method: "GET" },
+      "Failed to get documents",
+    );
+    if (result.error !== undefined) return result;
 
     // API might return array directly or wrapped in object
-    const successResult = result as ApiSuccessResponse<OrganizationDocument>;
+    const successResult = result.data;
     const items = Array.isArray(successResult)
       ? successResult
-      : successResult &&
-          typeof successResult === "object" &&
-          "items" in successResult
+      : successResult && typeof successResult === "object" && "items" in successResult
         ? (successResult as { items: OrganizationDocument[] }).items
         : [];
-    return { data: items as OrganizationDocument[], status };
+    return { data: items as OrganizationDocument[], status: result.status };
   },
 
   /**
    * Get a document with pre-signed URL
    * GET /api/v1/organization/documents/{document_id}/get
    */
-  getDocument: async (documentId: string | number) => {
-    const response = await fetch(
-      `${API_URL}/organization/documents/${documentId}/get`,
-      {
-        method: "GET",
-        headers: getAuthHeaders(),
-        credentials: "include",
-      },
-    );
-
-    const status = response.status;
-    const text = await response.text();
-    const result = parseResponse(
-      text,
+  getDocument: async (documentId: string | number) =>
+    send<OrganizationDocument>(
       `/organization/documents/${documentId}/get`,
-    );
-
-    if (!response.ok) {
-      const errorResult = result as ApiErrorResponse;
-      return {
-        error:
-          typeof errorResult?.detail === "string"
-            ? errorResult.detail
-            : errorResult?.message || "Failed to get document",
-        status,
-      };
-    }
-
-    return { data: result as OrganizationDocument, status };
-  },
+      { method: "GET" },
+      "Failed to get document",
+    ),
 
   /**
-   * Update document metadata (and optionally overwrite file)
+   * Update document metadata (and optionally overwrite file). This is the re-upload path:
+   * declared fields are sent too so the verification checks re-run.
    * PATCH /api/v1/organization/documents/{document_id}/update
    */
   updateDocument: async (
@@ -201,36 +154,13 @@ export const organizationApi = {
     if (data.file) {
       formData.append("file", data.file);
     }
+    appendDeclaredFields(formData, data.declared_fields);
 
-    const response = await fetch(
-      `${API_URL}/organization/documents/${documentId}/update`,
-      {
-        method: "PATCH",
-        headers: getAuthHeaders(),
-        body: formData,
-        credentials: "include",
-      },
-    );
-
-    const status = response.status;
-    const text = await response.text();
-    const result = parseResponse(
-      text,
+    return send<OrganizationDocument>(
       `/organization/documents/${documentId}/update`,
+      { method: "PATCH", body: formData },
+      "Failed to update document",
     );
-
-    if (!response.ok) {
-      const errorResult = result as ApiErrorResponse;
-      return {
-        error:
-          typeof errorResult?.detail === "string"
-            ? errorResult.detail
-            : errorResult?.message || "Failed to update document",
-        status,
-      };
-    }
-
-    return { data: result as OrganizationDocument, status };
   },
 
   /**
@@ -238,33 +168,12 @@ export const organizationApi = {
    * DELETE /api/v1/organization/documents/{document_id}/delete
    */
   deleteDocument: async (documentId: string | number) => {
-    const response = await fetch(
-      `${API_URL}/organization/documents/${documentId}/delete`,
-      {
-        method: "DELETE",
-        headers: getAuthHeaders(),
-        credentials: "include",
-      },
+    const result = await send<unknown>(
+      `/organization/documents/${documentId}/delete`,
+      { method: "DELETE" },
+      "Failed to delete document",
     );
-
-    const status = response.status;
-
-    if (!response.ok) {
-      const text = await response.text();
-      const result = parseResponse(
-        text,
-        `/organization/documents/${documentId}/delete`,
-      );
-      const errorResult = result as ApiErrorResponse;
-      return {
-        error:
-          typeof errorResult?.detail === "string"
-            ? errorResult.detail
-            : errorResult?.message || "Failed to delete document",
-        status,
-      };
-    }
-
-    return { data: { success: true }, status };
+    if (result.error !== undefined) return result;
+    return { data: { success: true }, status: result.status };
   },
 };

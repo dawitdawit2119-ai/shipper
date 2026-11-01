@@ -1,9 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { shipmentDocumentsApi } from "../api/shipment-documents.api";
+import type { DeclaredFields } from "@/components/verification/types";
 
 type UploadShipmentDocumentPayload = {
   document_type: string;
   file: File;
+  declared_fields?: DeclaredFields;
 };
 
 export function useUploadShipmentDocument(shipId: number) {

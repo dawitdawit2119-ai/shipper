@@ -599,5 +599,32 @@
     "next_agent_assigned": "የአብነቱ የጉምሩክ አስተላላፊ ተመድቧል።",
     "next_insurance_added": "ኢንሹራንስ ወደ ዋጋ ማቅረቢያው ተጨምሯል።",
     "open_shipment": "ጭነቱን ክፈት"
+  },
+  "declared": {
+    "title": "የሰነድ መረጃ",
+    "hint": "በሰነዱ ላይ እንደተጻፈው በትክክል ያስገቡ።",
+    "bl_number": "የቢል ኦፍ ሌዲንግ ቁጥር",
+    "consignee_name": "የተቀባዩ (Consignee) ስም",
+    "vessel_name": "የመርከብ ስም",
+    "port_of_loading": "የመጫኛ ወደብ",
+    "optional": "(አማራጭ)",
+    "container_numbers": "የኮንቴይነር ቁጥሮች",
+    "container_numbers_hint": "ከዚህ ጭነት ኮንቴይነሮች ተሞልቷል። ሰነዱ የተለየ ከሆነ ያስተካክሉ።",
+    "container_n": "ኮንቴይነር {{n}}",
+    "add_container": "ኮንቴይነር ጨምር",
+    "remove_container": "ኮንቴይነር አስወግድ",
+    "check_digit_wrong": "የማረጋገጫ አሃዙ የተሳሳተ ይመስላል። እባክዎ ቁጥሩን እንደገና ያረጋግጡ።",
+    "format_wrong": "4 ፊደላት እና 7 አሃዞች መሆን አለበት (ለምሳሌ MSKU1234565)።",
+    "duplicate": "ሁለት ጊዜ ተዘርዝሯል።",
+    "not_on_ship": "በዚህ ጭነት ላይ የለም።",
+    "total_gross_weight": "ጠቅላላ ክብደት (ኪ.ግ)",
+    "containers_total": "በዚህ ጭነት ላይ ያሉ ኮንቴይነሮች ({{containers}})፦ {{total}} ኪ.ግ",
+    "weight_differs": "ከኮንቴይነሮቹ ጠቅላላ ክብደት ከ5% በላይ ይለያል።",
+    "errors": {
+      "required": "ይህ መስክ ያስፈልጋል።",
+      "containers_required": "ቢያንስ አንድ የኮንቴይነር ቁጥር ያስገቡ።",
+      "weight_positive": "ከ0 በላይ የሆነ ክብደት ያስገቡ።",
+      "fix_fields": "እባክዎ ምልክት የተደረገባቸውን መስኮች ያስተካክሉ።"
+    }
   }
 }

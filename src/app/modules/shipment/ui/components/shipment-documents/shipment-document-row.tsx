@@ -27,7 +27,8 @@ import { useDocumentPreviewContext } from "@/components/providers/DocumentPrevie
 import { extToMimeType } from "@/lib/utils/document-utils";
 import { useTranslation } from "react-i18next";
 import { documentReviewState } from "../../../server/types/shipment-document";
-import { DocumentReviewBadge } from "./document-review-status";
+import { VerificationStatusBadge } from "@/components/verification/verification-status-badge";
+import { VerificationIssues } from "@/components/verification/verification-issues";
 
 /* ----------------------------------------
    Hard-coded document type labels
@@ -111,6 +112,19 @@ export function ShipmentDocumentRow({
     ) : reviewState === "pending" ? (
       <p className="text-xs text-muted-foreground">{t("shipment:doc_review.pending_hint")}</p>
     ) : null;
+  // Failed / warning checks from automatic verification (absent on old uploads).
+  const verificationNote =
+    reviewState === "pending" ? (
+      <VerificationIssues
+        verification={doc.verification}
+        compact
+        className="mt-1"
+        onFix={canModify && onReplace ? () => onReplace(doc.document_type) : undefined}
+      />
+    ) : null;
+  const statusBadge = (
+    <VerificationStatusBadge verification={doc.verification} documentStatus={doc.status} />
+  );
 
   if (compact) {
     return (
@@ -133,10 +147,9 @@ export function ShipmentDocumentRow({
             >
               {fileName}
             </p>
-            <div className="mt-1">
-              <DocumentReviewBadge state={reviewState} />
-            </div>
+            <div className="mt-1">{statusBadge}</div>
             {rejectionNote}
+            {verificationNote}
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
             <Button
@@ -206,10 +219,11 @@ export function ShipmentDocumentRow({
           <div className="space-y-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <p className="font-medium">{label}</p>
-              <DocumentReviewBadge state={reviewState} />
+              {statusBadge}
             </div>
             <p className="text-sm text-muted-foreground truncate">{fileName}</p>
             {rejectionNote}
+            {verificationNote}
           </div>
 
           {/* Actions */}

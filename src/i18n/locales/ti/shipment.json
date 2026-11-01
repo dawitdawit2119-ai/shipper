@@ -582,5 +582,32 @@
     "next_agent_assigned": "ወኪል ጉምሩክ ናይቲ ኣብነት ተመዲቡ።",
     "next_insurance_added": "ኢንሹራንስ ናብ ዋጋ ምቕራብ ተወሲኹ።",
     "open_shipment": "ጽዕነት ክፈት"
+  },
+  "declared": {
+    "title": "ሓበሬታ ሰነድ",
+    "hint": "ከምቲ ኣብቲ ሰነድ ዘሎ ብልክዕ ጽሓፉ።",
+    "bl_number": "ቁጽሪ ቢል ኦፍ ሌዲንግ",
+    "consignee_name": "ስም ተቐባሊ (Consignee)",
+    "vessel_name": "ስም መርከብ",
+    "port_of_loading": "ወደብ ምጽዓን",
+    "optional": "(ኣማራጺ)",
+    "container_numbers": "ቁጽርታት ኮንቴነር",
+    "container_numbers_hint": "ካብ ኮንቴነራት እዚ ጽዕነት ተመሊኡ። እቲ ሰነድ ዝተፈልየ እንተኾይኑ ኣስተኻኽሉ።",
+    "container_n": "ኮንቴነር {{n}}",
+    "add_container": "ኮንቴነር ወስኹ",
+    "remove_container": "ኮንቴነር ኣውጽኡ",
+    "check_digit_wrong": "ናይ ምርግጋጽ ኣሃዝ ጌጋ ይመስል። በጃኹም ነዚ ቁጽሪ ደጊምኩም ኣረጋግጹ።",
+    "format_wrong": "4 ፊደላትን 7 ኣሃዛትን ክኸውን ኣለዎ (ንኣብነት MSKU1234565)።",
+    "duplicate": "ክልተ ግዜ ተዘርዚሩ።",
+    "not_on_ship": "ኣብዚ ጽዕነት የለን።",
+    "total_gross_weight": "ጠቕላላ ክብደት (ኪ.ግ)",
+    "containers_total": "ኮንቴነራት እዚ ጽዕነት ({{containers}})፦ {{total}} ኪ.ግ",
+    "weight_differs": "ካብ ጠቕላላ ክብደት ኮንቴነራት ልዕሊ 5% ይፈላለ።",
+    "errors": {
+      "required": "እዚ ቦታ የድሊ እዩ።",
+      "containers_required": "እንተወሓደ ሓደ ቁጽሪ ኮንቴነር ኣእትዉ።",
+      "weight_positive": "ካብ 0 ዝዓቢ ክብደት ኣእትዉ።",
+      "fix_fields": "በጃኹም ዝተመልከቱ ቦታታት ኣስተኻኽሉ።"
+    }
   }
 }

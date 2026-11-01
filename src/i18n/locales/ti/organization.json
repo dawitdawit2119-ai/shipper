@@ -69,5 +69,93 @@
     "entity_type": "ዓይነት ኣካል",
     "status": "ኩነታት",
     "uploaded_date": "ዝተጸዓነ ዕለት"
+  },
+  "verification": {
+    "status": {
+      "pending_review": "ግምገማ ይጽበ",
+      "auto_approved": "ብኣውቶማቲክ ጸዲቑ",
+      "approved": "ጸዲቑ",
+      "rejected": "ተነጺጉ"
+    },
+    "risk": {
+      "label": "ሓደጋ",
+      "low": "ትሑት",
+      "medium": "ማእከላይ",
+      "high": "ልዑል"
+    },
+    "uploaded": "ሰነድ ተጻዒኑ",
+    "checking": "ሰነድኩም ይረጋገጽ ኣሎ…",
+    "gave_up": "ምርመራ ገና ኣይተወደአን። ውጽኢቱ ኣብ ዝርዝር ሰነዳት ክርአ እዩ።",
+    "fail_hint": "በጃኹም ኣብ ታሕቲ ዘለዉ ጸገማት ኣስተኻኺልኩም ደጊምኩም ጸዓኑ።",
+    "warn_hint": "በጃኹም ኣብ ታሕቲ ዘለዉ ነጥብታት ደጊምኩም ኣረጋግጹ።",
+    "auto_approved_hint": "ሰነድኩም ጸዲቑ እዩ።",
+    "pending_hint": "ጸገም ኣይተረኽበን። ኣገልግሎት ዓማዊል ቀልጢፎም ክገምግምዎ እዮም።",
+    "passed_count": "ካብ {{total}} ምርመራታት {{passed}} ሓሊፎም",
+    "fix_and_reupload": "ኣስተኻኺልኩም ደጊምኩም ጸዓኑ",
+    "done": "ተወዲኡ",
+    "rejected_reason": "ተነጺጉ፦ {{reason}}",
+    "rejected_no_reason": "ብኣገልግሎት ዓማዊል ተነጺጉ።",
+    "issues": "{{count}} ጸገማት",
+    "issues_one": "{{count}} ጸገም",
+    "issues_other": "{{count}} ጸገማት",
+    "detail": {
+      "missing": "ዝጎደሉ",
+      "extra": "ተወሳኺ",
+      "invalid": "ዘይቅኑዕ",
+      "duplicates": "ዝተደገሙ"
+    },
+    "checks": {
+      "required_fields": {
+        "fail": "ገለ ኣገደስቲ ሓበሬታ ጎዲሉ ኣሎ። ኩሉ መላእ ደጊምኩም ጸዓኑ።"
+      },
+      "expiry_valid": {
+        "fail": "ግዜ ናይቲ ሰነድ ሓሊፉ እዩ።",
+        "warn": "ግዜ ናይቲ ሰነድ ኣብ ውሽጢ 30 መዓልቲ ይወድእ።"
+      },
+      "tin_format": {
+        "fail": "TIN ብልክዕ 10 ኣሃዛት ክኸውን ኣለዎ።"
+      },
+      "name_matches_org": {
+        "fail": "እቲ ስም ምስ ዝተመዝገበ ስም ትካልኩም ኣይሰማማዕን።",
+        "warn": "እቲ ስም ምስ ስም ትካልኩም ብኸፊል ጥራይ ይሰማማዕ።"
+      },
+      "container_check_digit": {
+        "fail": "ሓደ ወይ ልዕሊኡ ቁጽሪ ኮንቴነር ዘይቅኑዕ ናይ ምርግጋጽ ኣሃዝ ኣለዎ።",
+        "warn": "ገለ ቁጽርታት ኮንቴነር ዘይቅኑዕ ክኾኑ ይኽእሉ።"
+      },
+      "containers_match_ship": {
+        "fail": "ቁጽርታት ኮንቴነር ምስ ኮንቴነራት እዚ ጽዕነት ኣይሰማምዑን።",
+        "warn": "ገለ ቁጽርታት ኮንቴነር ካብ እዚ ጽዕነት ይፈላለዩ።"
+      },
+      "weights_match_ship": {
+        "fail": "ጠቕላላ ክብደት ካብ ኮንቴነራት እዚ ጽዕነት ልዕሊ 5% ይፈላለ።",
+        "warn": "ጠቕላላ ክብደት ካብ ኮንቴነራት እዚ ጽዕነት ቁሩብ ይፈላለ።"
+      },
+      "bl_unique": {
+        "fail": "እዚ ቁጽሪ ቢል ኦፍ ሌዲንግ ኣብ ካልእ ጽዕነት ተጠቒሙሉ እዩ።"
+      }
+    }
+  },
+  "declared": {
+    "title": "ሓበሬታ ሰነድ",
+    "hint": "ከምቲ ኣብቲ ሰነድ ዘሎ ብልክዕ ጽሓፉ።",
+    "licence_number": "ቁጽሪ ንግዳዊ ፍቓድ",
+    "tin": "መለለዪ ቁጽሪ ግብሪ ከፋሊ (TIN)",
+    "tin_hint": "10 ኣሃዛት",
+    "registered_name": "ዝተመዝገበ ስም ትካል",
+    "expiry_date": "ዕለት ምውዳእ",
+    "expiry_date_optional": "ዕለት ምውዳእ (ኣማራጺ)",
+    "id_number": "ቁጽሪ መንነት",
+    "full_name": "ምሉእ ስም",
+    "expired_warning": "እዚ ዕለት ሓሊፉ እዩ። ግዜኡ ዝሓለፎ ሰነድ ተቐባልነት የብሉን።",
+    "expiring_soon": "እዚ ሰነድ ኣብ ውሽጢ 30 መዓልቲ ግዜኡ ይወድእ።",
+    "reupload_notice": "ምስትኽኻልኩም ናብቲ ሕጂ ዝጸዓንኩምዎ ሰነድ ይለኣኽ። ሓድሽ ፋይል እንተዘይሓሪኹም እቲ ቀዳማይ ፋይል ይጸንሕ።",
+    "errors": {
+      "required": "እዚ ቦታ የድሊ እዩ።",
+      "tin_format": "TIN ብልክዕ 10 ኣሃዛት ክኸውን ኣለዎ።",
+      "date_required": "ዕለት ኣእትዉ።",
+      "date_invalid": "ቅኑዕ ዕለት ኣእትዉ።",
+      "fix_fields": "በጃኹም ዝተመልከቱ ቦታታት ኣስተኻኽሉ።"
+    }
   }
 }

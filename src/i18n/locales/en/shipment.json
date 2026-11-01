@@ -611,5 +611,32 @@
     "next_agent_assigned": "The template's clearing agent was assigned.",
     "next_insurance_added": "Insurance was added to the quote.",
     "open_shipment": "Open shipment"
+  },
+  "declared": {
+    "title": "Document details",
+    "hint": "Type these exactly as they appear on the document.",
+    "bl_number": "Bill of Lading number",
+    "consignee_name": "Consignee name",
+    "vessel_name": "Vessel name",
+    "port_of_loading": "Port of loading",
+    "optional": "(optional)",
+    "container_numbers": "Container numbers",
+    "container_numbers_hint": "Pre-filled from this shipment's containers. Edit them if the document differs.",
+    "container_n": "Container {{n}}",
+    "add_container": "Add container",
+    "remove_container": "Remove container",
+    "check_digit_wrong": "Check digit looks wrong. Please double-check this number.",
+    "format_wrong": "Expected 4 letters and 7 digits (e.g. MSKU1234565).",
+    "duplicate": "Listed twice.",
+    "not_on_ship": "Not on this shipment.",
+    "total_gross_weight": "Total gross weight (kg)",
+    "containers_total": "Containers on this shipment ({{containers}}): {{total}} kg",
+    "weight_differs": "Differs by more than 5% from the containers' total.",
+    "errors": {
+      "required": "This field is required.",
+      "containers_required": "Enter at least one container number.",
+      "weight_positive": "Enter a weight greater than 0.",
+      "fix_fields": "Please correct the highlighted fields."
+    }
   }
 }
